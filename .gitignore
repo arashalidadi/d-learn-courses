@@ -1,0 +1,4 @@
+_debug/
+*.part
+__pycache__/
+.venv/
