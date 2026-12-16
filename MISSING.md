@@ -8,7 +8,7 @@
   - `An_Introduction_to_Statistical_Learning_with_Applications_in_Python.pdf`
   - `Lean_Analytics_Use_Data_to_Build_a_Better_Startup_Faster_OReilly.pdf`
 - ویدیوها طبق قاعده دانلود نمی‌شوند؛ فقط لینک‌شان در course-map.json و README هر جلسه ثبت است.
-- عکس‌صفحه‌های جلسه‌های بخش‌های ۱ تا ۹ و پیوست‌های pool ریشهٔ Drive هنوز دانلود نشده‌اند (در صف کار، نه مفقود).
+- پیوست‌های pool ریشهٔ Drive (۳۷ فایل) دانلود شد. فقط عکس‌صفحه‌های متنی جلسه‌های بخش‌های ۱ تا ۹ (۱۱۱ فایل) هنوز دانلود نشده‌اند (در صف کار، نه مفقود).
 - دو پیوست بدون جلسهٔ قطعی: `UBER-Express-3.xlsx` و `Data_Storytelling_FA.zip` — در `course-files/10-آمار-و-تحلیل-کسب-و-کار/پیوست‌های-بدون-جلسه-قطعی/` نگه‌داری شده‌اند.
 
 ## پس از دسترسی زندهٔ سایت (کلید رله)
