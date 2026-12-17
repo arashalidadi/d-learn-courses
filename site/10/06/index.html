@@ -1,0 +1,1620 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/10/06/">
+      
+      
+        <link rel="prev" href="../05/">
+      
+      
+        <link rel="next" href="../07/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ 06 — توزیع نرمال و قضیه حد مرکزی - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#06" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ 06 — توزیع نرمال و قضیه حد مرکزی
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    درسنامهٔ تحلیل داده با پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    10
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 01 — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 02 — مطالعه مشاهده‌ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 03 — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 04 — ضرورت شناخت کسب‌وکار و تعریف سیستم اندازه‌گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 05 — معیارهای ارزیابی سیستم اندازه‌گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 06 — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 06 — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۳: پرسش آغازین و مثال قد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴–۵: تعریف و فرمول توزیع نرمال
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۹: مدل ریاضی بودن، دو پارامتر و قاعدهٔ ۶۸–۹۵–۹۹.۷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۰–۱۲: قضیه حد مرکزی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۳: نمونه‌های کاربردی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 07 — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 08 — مقدمه‌ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 09 — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 10 — نمونه‌های واقعی از کاربرد Difference-in-Difference در کسب‌وکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 11 — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 12 — مقدمه‌ای بر A/B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 13 — حل مسئله و رگرسیون در A/B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 14 — بررسی نمونه‌های واقعی در A/B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 15 — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 16 — رفع اشکال رگرسیون در A/B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 17 — مدل‌های دسته‌بندی (رگرسیون لجستیک، درخت تصمیم و نزدیک‌ترین k-همسایه)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 18 — یادگیری بدون نظارت: تحلیل مؤلفه‌های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 19 — یادگیری بدون نظارت: خوشه‌بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 20 — کارگاه حل تمرین برای دسته‌بندی، تحلیل مولفه‌های اصلی و خوشه‌بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 21 — کارگاه حل تمرین برای دسته‌بندی، تحلیل مولفه‌های اصلی و خوشه‌بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 22 — داستان‌گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 23 — داستان‌گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۳: پرسش آغازین و مثال قد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴–۵: تعریف و فرمول توزیع نرمال
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۹: مدل ریاضی بودن، دو پارامتر و قاعدهٔ ۶۸–۹۵–۹۹.۷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۰–۱۲: قضیه حد مرکزی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۳: نمونه‌های کاربردی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="06">جلسهٔ 06 — توزیع نرمال و قضیه حد مرکزی<a class="headerlink" href="#06" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> آمار و تحلیل کسب‌وکار (بخش ۱۰ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1GzmKyON-O3LTXqkzzTFpcxv760U8B1qd/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> pyda14-normal-dist.zip (شامل اسلایدهای «توزیع نرمال و قضیه حد مرکزی» با ۱۳ اسلاید و فایل کد central-limit-theorem.py)</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل جلسه (اسلایدها و کد central-limit-theorem.py) نوشته شده است و هر ادعا به شمارهٔ اسلاید ارجاع دارد.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>جلسه با یک پرسش بنیادی شروع می‌شود: چرا بسیاری از متغیرهای تصادفی طبیعت و حتی شاخص‌های کسب‌وکار، پس از اندازه‌گیری، توزیعی زنگوله‌ای با گرایش به مرکز پیدا می‌کنند؟ (اسلاید ۲).</li>
+<li>با مثال قد ۱۰۰۰ مرد یک شهر، زنگوله‌ای بودن منحنی فراوانی تشریح می‌شود: افراد نزدیک قد متوسط بیشترند و افراد بسیار کوتاه یا بلند کمترند (اسلاید ۳).</li>
+<li>توزیع نرمال (Normal Distribution) یا توزیع گاوسی معرفی می‌شود و پنج ویژگی آن فهرست می‌شود: تک‌قله، متقارن، برابری میانگین/میانه/نما، کمتر بودن داده‌های دور از مرکز و ادامهٔ دنباله‌ها (اسلاید ۴).</li>
+<li>فرمول تابع تراکم توزیع نرمال همراه با تعریف μ و σ و مقادیر تقریبی π و e ارائه می‌شود (اسلاید ۵).</li>
+<li>تأکید می‌شود توزیع نرمال «یک مدل ریاضی» است و داده‌های واقعی لزوماً دقیقاً از آن پیروی نمی‌کنند، هرچند تقریب خوبی است (اسلایدهای ۶ و ۹).</li>
+<li>ترسیم توزیع نرمال تنها با دو پارامتر (میانگین و انحراف معیار) ممکن است و نمودار درصدی نواحی ±1σ تا ±3σ ترسیم می‌شود (اسلاید ۷).</li>
+<li>قاعدهٔ تجربی ۶۸–۹۵–۹۹.۷ درصد معرفی می‌شود: حدود ۶۸٪ داده در فاصلهٔ یک انحراف معیار، ۹۵٪ در فاصلهٔ دو انحراف معیار و ۹۹.۷٪ در فاصلهٔ سه انحراف معیار از میانگین (اسلاید ۸).</li>
+<li>قضیه حد مرکزی با دو مجموعه نمودار نشان داده می‌شود: توزیع میانگین N پرتاب تاس برای N=1 تا ۱۰۰، و توزیع میانگین نمونه از دو توزیع غیرنرمال (نمایی و یکنواخت) با n=1، 5 و 30 که در همهٔ موارد به توزیع نرمال میل می‌کند (اسلایدهای ۱۰ تا ۱۲).</li>
+<li>فایل کد جلسه این پدیده را شبیه‌سازی می‌کند: میانگینِ ۱۰۰۰ مشاهدهٔ نمایی را ۱۰۰۰ بار محاسبه می‌کند و هیستوگرام میانگین‌ها را رسم می‌کند.</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۳: پرسش آغازین و مثال قد<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید عنوان جلسه است: «توزیع نرمال و قضیه حد مرکزی — علیرضا کدیور» با لوگوی دانشگاه صنعتی شریف (اسلاید ۱).</p>
+<p><img alt="اسلاید ۱" src="../../slides-png/s06/page-01.png" /></p>
+<p><img alt="اسلاید ۲" src="../../slides-png/s06/page-02.png" /></p>
+<p>اسلاید ۲ پرسش اصلی جلسه را طرح می‌کند: «چرا بسیاری از متغیرهای تصادفی در طبیعت یا حتی بعضی از شاخص‌های کسب‌وکار، وقتی اندازه‌گیری و ثبت می‌شوند، توزیعی دارای گرایش به مرکز و کم‌وبیش متقارن شبیه زنگوله پیدا می‌کنند؟» زیر پرسش، هیستوگرامی با حدود ۱۵ میلهٔ آبی‌خاکستری کشیده شده که از هر دو سو به‌تدریج بالا می‌رود، نزدیک مرکز به قله می‌رسد و به‌طور متقارن پایین می‌آید (اسلاید ۲).</p>
+<p><img alt="اسلاید ۳" src="../../slides-png/s06/page-03.png" /></p>
+<p>اسلاید ۳ با مثال قد پاسخ را ملموس می‌کند: «تصور کنید قد ۱۰۰۰ نفر از مردان شهر را اندازه‌گیری کرده‌ایم و منحنی فراوانی افراد در بازه‌های مختلف قد را رسم می‌کنیم. احتمالاً تعداد افراد نزدیک به قد متوسط بیشتر است؛ افراد بسیار کوتاه‌تر یا بلندتر از متوسط نیز وجود دارند، اما تعدادشان کمتر است. این منحنی علی‌القاعده باید شکلی شبیه یک زنگوله پیدا کند.» روی هیستوگرام اسلاید، بلندترین میله‌ها نزدیک مرکز قرار دارند (اسلاید ۳).</p>
+<h3 id="_4">اسلایدهای ۴–۵: تعریف و فرمول توزیع نرمال<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۴" src="../../slides-png/s06/page-04.png" /></p>
+<p>اسلاید ۴ توزیع نرمال را معرفی می‌کند: «این شکل را توزیع نرمال (Normal Distribution) می‌نامیم. نام دیگر آن توزیع گاوسی (Gaussian Distribution) است که از نام ریاضی‌دان آلمانی، کارل فریدریش گاوس (Carl Friedrich Gauss)، گرفته شده است.» روی شکل، منحنی زنگوله‌ای سبز با خط عمودی مرکزی (میانگین) کشیده شده است. پنج ویژگی مهم روی اسلاید فهرست شده است (اسلاید ۴):</p>
+<ul>
+<li><strong>تک‌قله است:</strong> بیشترین تراکم داده‌ها در حوالی مرکز قرار دارد.</li>
+<li><strong>متقارن است:</strong> شکل سمت چپ و راست مرکز، قرینهٔ یکدیگر است.</li>
+<li><strong>میانگین، میانه و نما برابرند:</strong> در توزیع نرمال ایدئال، این سه شاخص در مرکز توزیع قرار می‌گیرند.</li>
+<li><strong>داده‌های دور از مرکز کمترند:</strong> هرچه از مرکز فاصله بگیریم، تراکم مشاهدات کاهش می‌یابد.</li>
+<li><strong>دنباله‌های توزیع ادامه دارند:</strong> مقادیر بسیار دور از مرکز ممکن‌اند، اما احتمال وقوع آن‌ها کم است.</li>
+</ul>
+<p><img alt="اسلاید ۵" src="../../slides-png/s06/page-05.png" /></p>
+<p>اسلاید ۵ فرمول تابع تراکم توزیع نرمال را می‌دهد (اسلاید ۵):</p>
+<p>$$f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$</p>
+<ul>
+<li>μ میانگین x و σ انحراف معیار x است؛ π ≈ 3.14159 و e ≈ 2.71828.</li>
+<li>روی شکل، همان منحنی زنگوله‌ای سبز با خط مرکزی تکرار شده است.</li>
+</ul>
+<h3 id="_5">اسلایدهای ۶–۹: مدل ریاضی بودن، دو پارامتر و قاعدهٔ ۶۸–۹۵–۹۹.۷<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۶" src="../../slides-png/s06/page-06.png" /></p>
+<p>اسلاید ۶ یک هشدار مهم دارد: «نکتهٔ مهم این است که توزیع نرمال یک مدل ریاضی است. داده‌های واقعی لزوماً دقیقاً از این مدل پیروی نمی‌کنند؛ اگرچه در بسیاری موارد تقریب بسیار خوبی از آن است» (اسلاید ۶؛ همین نکته در اسلاید ۹ تکرار می‌شود).</p>
+<p><img alt="اسلاید ۷" src="../../slides-png/s06/page-07.png" /></p>
+<p>اسلاید ۷ می‌گوید: «توزیع نرمال تنها با تعیین مقدار میانگین و انحراف معیار (یعنی تنها با مشخص کردن دو پارامتر) قابل ترسیم است.» نمودار اسلاید، منحنی زنگوله‌ای با محور عمودی Frequency of score (۰.۰ تا ۰.۴) و محور افقی Standard deviations (σ) از −3σ تا +3σ است؛ پیکان Mean به قله در ۰ اشاره می‌کند و نواحی زیر منحنی با آبیِ به‌تدریج روشن‌تر از مرکز رنگ‌آمیزی و درصدها روی آن‌ها نوشته شده است: 34.1% در هر سمتِ مرکز، 13.6% در هر سمت، 2.1% در هر سمت و 0.1% در دنباله‌های بیرون از ±3σ (اسلاید ۷).</p>
+<p><img alt="اسلاید ۸" src="../../slides-png/s06/page-08.png" /></p>
+<p>اسلاید ۸ همان نمودار را با سه جملهٔ کلاسیک قاعدهٔ تجربی جمع‌بندی می‌کند (اسلاید ۸):</p>
+<ul>
+<li>حدود <strong>۶۸٪</strong> در فاصلهٔ یک انحراف معیار از میانگین قرار دارند؛</li>
+<li>حدود <strong>۹۵٪</strong> در فاصلهٔ دو انحراف معیار از میانگین قرار دارند؛</li>
+<li>حدود <strong>۹۹.۷٪</strong> در فاصلهٔ سه انحراف معیار از میانگین قرار دارند.</li>
+</ul>
+<p><img alt="اسلاید ۹" src="../../slides-png/s06/page-09.png" /></p>
+<p>اسلاید ۹ یادآوریِ «مدل ریاضی بودن توزیع نرمال» را تکرار می‌کند و بدون شکل است (اسلاید ۹).</p>
+<h3 id="_6">اسلایدهای ۱۰–۱۲: قضیه حد مرکزی<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۰" src="../../slides-png/s06/page-10.png" /></p>
+<p>اسلاید ۱۰ فقط عنوان «قضیه حد مرکزی» را دارد و بخش دوم جلسه را باز می‌کند (اسلاید ۱۰).</p>
+<p><img alt="اسلاید ۱۱" src="../../slides-png/s06/page-11.png" /></p>
+<p>اسلاید ۱۱ «توزیع متوسط مقادیر N پرتاب تاس» را با شش هیستوگرام در آرایش ۳×۲ نشان می‌دهد (اسلاید ۱۱):</p>
+<ul>
+<li><strong>N=1 dice:</strong> توزیع یکنواخت تخت روی ۱ تا ۶؛</li>
+<li><strong>N=2 dice:</strong> توزیع پله‌ای متقارن با قلهٔ حدود 0.17 در مرکز؛</li>
+<li><strong>N=5 dice:</strong> شکل زنگوله‌ای پله‌ای با قلهٔ حدود 0.10؛</li>
+<li><strong>N=10 dice:</strong> زنگوله‌ای با قلهٔ کمی بالاتر از 0.06؛</li>
+<li><strong>N=50 dice:</strong> زنگوله‌ای باریک‌تر با قلهٔ حدود 0.031؛</li>
+<li><strong>N=100 dice:</strong> باریک‌ترین زنگوله با قلهٔ حدود 0.022.</li>
+</ul>
+<p>با بزرگ‌شدن N، توزیعِ میانگین‌ها باریک‌تر و بلندتر می‌شود و به توزیع نرمالی حول میانگین تاس (۳.۵) نزدیک می‌شود (اسلاید ۱۱).</p>
+<p><img alt="اسلاید ۱۲" src="../../slides-png/s06/page-12.png" /></p>
+<p>اسلاید ۱۲ «توزیع میانگین مشاهدات از توزیع‌های غیر نرمال» را نشان می‌دهد و دو ردیف نمودار دارد (اسلاید ۱۲). عنوان انگلیسی روی اسلاید: «Central Limit Theorem: Standardized Sample Mean → N(0,1)».</p>
+<ul>
+<li><strong>ردیف اول — منبع Exponential(1):</strong> منحنی تراکم نمایی چوله به راست (از حدود ۱ در صفر به نزدیک صفر در ۶)؛ سپس هیستوگرام میانگین نمونه‌ها با اندازهٔ n=1 (کاملاً چوله)، n=5 (نزدیک زنگوله با کمی چولگی راست) و n=30 (تقریباً متقارن و منطبق بر منحنی قرمز N(0,1))؛ در همهٔ پنل‌ها محور افقی از −4 تا 4 است (میانگین نمونه استاندارد شده).</li>
+<li><strong>ردیف دوم — منبع Uniform(0,1):</strong> منبع تخت روی ۰ تا ۱؛ هیستوگرام میانگین‌ها با n=1 (تخت)، n=5 (زنگوله‌ای) و n=30 (زنگوله‌ای منطبق بر N(0,1))؛ برچسب محور افقی Standardized Sample Mean است.</li>
+<li>پانویس اسلاید منبع تصویر را نشان می‌دهد: treese41528.github.io — Section 1.1 Paradigms of Probability and Statistical Inference (STAT 418).</li>
+</ul>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+اسلایدهای ۱۱ و ۱۲ دقیقاً معنای قضیه حد مرکزی را نشان می‌دهند: میانگینِ n مشاهدهٔ مستقل با هر توزیعی (اینجا تاس، توزیع نمایی و توزیع یکنواخت)، وقتی n بزرگ می‌شود، توزیعی نزدیک به نرمال می‌گیرد؛ و میانگین نمونهٔ استانداردشده به توزیع نرمال استاندارد N(0,1) میل می‌کند. در پنل‌های n=1 تا n=30 همین میل گام‌به‌گام دیده می‌شود.</p>
+</blockquote>
+<h3 id="_7">اسلاید ۱۳: نمونه‌های کاربردی<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۳" src="../../slides-png/s06/page-13.png" /></p>
+<p>اسلاید پایانی فقط عنوان «نمونه‌های کاربردی» را دارد و محتوای متنی یا شکل دیگری روی آن نیست (اسلاید ۱۳).</p>
+<h2 id="_8">کدهای جلسه<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>فایل پیوست جلسه، central-limit-theorem.py، دقیقاً این محتوا را دارد:</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+N = 1000
+
+# x = np.random.uniform(0, 1, N)
+x = np.random.exponential(1, N)
+
+x
+plt.hist(x, bins = 20)
+plt.show()
+
+L = []
+
+for i in range(1000):
+    # x = np.random.uniform(0, 1, N)
+    x = np.random.exponential(1, N)
+    L.append(np.mean(x))
+
+
+plt.hist(L, bins = 20)
+plt.show()
+</code></pre>
+<ul>
+<li>بخش اول: ۱۰۰۰ مشاهده از توزیع نمایی (خط یکنواخت به‌صورت کامنت کنار گذاشته شده) و رسم هیستوگرام خام داده‌ها — این هیستوگرام چوله به راست است و شبیه ردیف اول اسلاید ۱۲ با n=1.</li>
+<li>بخش دوم: همین آزمایش ۱۰۰۰ بار تکرار می‌شود و در هر بار فقط میانگینِ ۱۰۰۰ مشاهده در فهرست <code>L</code> ذخیره می‌شود؛ سپس هیستوگرام میانگین‌ها رسم می‌شود — خروجی زنگوله‌ای و متقارن است؛ همان چیزی که قضیه حد مرکزی می‌گوید.</li>
+<li>کامنت‌های <code># x = np.random.uniform(0, 1, N)</code> امکان جابه‌جایی منبع داده با توزیع یکنواخت را می‌دهند تا نسخهٔ ردیف دوم اسلاید ۱۲ هم قابل آزمایش باشد.</li>
+</ul>
+<h2 id="_9">ریز مطالب تدریس‌شده<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ اسلاید</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱–۲</td>
+<td>عنوان و پرسش آغازین</td>
+<td>چرا توزیع‌های طبیعی و شاخص‌های کسب‌وکار زنگوله‌ای می‌شوند؟</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>مثال قد ۱۰۰۰ مرد</td>
+<td>افراد نزدیک متوسط بیشترند؛ شکل زنگوله</td>
+</tr>
+<tr>
+<td>۴</td>
+<td>تعریف توزیع نرمال</td>
+<td>نام‌گذاری گاوسی؛ پنج ویژگی: تک‌قله، متقارن، میانگین=میانه=نما، تراکم کم در حاشیه، دنبالهٔ ادامه‌دار</td>
+</tr>
+<tr>
+<td>۵</td>
+<td>فرمول نرمال</td>
+<td>f(x) = 1/(σ√(2π)) · e^(−(x−μ)²/(2σ²))</td>
+</tr>
+<tr>
+<td>۶، ۹</td>
+<td>مدل ریاضی بودن</td>
+<td>دادهٔ واقعی دقیقاً از مدل پیروی نمی‌کند؛ تقریب خوب است</td>
+</tr>
+<tr>
+<td>۷</td>
+<td>دو پارامتر</td>
+<td>ترسیم نرمال فقط با میانگین و انحراف معیار</td>
+</tr>
+<tr>
+<td>۸</td>
+<td>قاعدهٔ ۶۸–۹۵–۹۹.۷</td>
+<td>۶۸٪ در ±1σ، ۹۵٪ در ±2σ، ۹۹.۷٪ در ±3σ</td>
+</tr>
+<tr>
+<td>۱۰–۱۱</td>
+<td>قضیه حد مرکزی (تاس)</td>
+<td>توزیع میانگین N پرتاب تاس برای N=1..100؛ باریک‌تر و بلندتر شدن به‌سوی نرمال حول ۳.۵</td>
+</tr>
+<tr>
+<td>۱۲</td>
+<td>قضیه حد مرکزی (توزیع غیرنرمال)</td>
+<td>میانگین نمونه از نمایی و یکنواخت با n=1، 5، 30 به N(0,1) میل می‌کند؛ منبع تصویر: STAT 418</td>
+</tr>
+<tr>
+<td>۱۳</td>
+<td>نمونه‌های کاربردی</td>
+<td>فقط عنوان؛ محتوای دیگری روی اسلاید نیست</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_10">در این جلسه نیامده<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li>هیچ داده یا مجموعه‌دادهٔ واقعی در فایل جلسه نیست؛ همهٔ نمودارها شبیه‌سازی‌اند (تاس و توزیع‌های نظری نمایی/یکنواخت).</li>
+<li>هیچ محاسبهٔ عددی روی دادهٔ واقعی (مثلاً برازش نرمال به داده یا آزمون نرمال‌بودن) انجام نشده است.</li>
+<li>اسلاید ۱۳ با عنوان «نمونه‌های کاربردی» هیچ نمونه یا مثالی زیر آن ندارد؛ موضوع فقط نام برده شده است.</li>
+<li>استانداردسازی میانگین نمونه (فرمول z یا تفریق میانگین و تقسیم بر خطای معیار) فقط در عنوان انگلیسی اسلاید ۱۲ به‌صورت «Standardized Sample Mean → N(0,1)» آمده و فرمول آن نوشته نشده است.</li>
+<li>ارتباط مستقیم این جلسه با شاخص‌های کسب‌وکارِ معرفی‌شده در اسلاید ۲ مثالی ندارد؛ هیچ شاخص کسب‌وکاری مشخصی تحلیل نشده است.</li>
+</ul>
+<h2 id="_11">تمرین‌های جلسه<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>در اسلایدها تمرین مستقلی داده نشده است؛ اما فایل کد جلسه خودش تمرین قابل اجرا است:</p>
+<ol>
+<li><strong>اجرای central-limit-theorem.py:</strong> با توزیع نمایی اجرا کنید و هیستوگرام میانگین‌ها را با هیستوگرام دادهٔ خام مقایسه کنید؛ سپس خط فعال را به <code>np.random.uniform(0, 1, N)</code> تغییر دهید و تفاوت خروجی را بررسی کنید (تطابق با دو ردیف اسلاید ۱۲).</li>
+<li><strong>پرسش اسلاید ۲:</strong> برای یکی از شاخص‌های کسب‌وکار (مثلاً زمان مکالمه یا مبلغ سفارش) استدلال کنید که چرا پس از اندازه‌گیری توزیعی زنگوله‌ای یا چوله می‌گیرد.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../05/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ 05 — معیارهای ارزیابی سیستم اندازه‌گیری (متریک)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ 05 — معیارهای ارزیابی سیستم اندازه‌گیری (متریک)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../07/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ 07 — آزمون فرض و p-value">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ 07 — آزمون فرض و p-value
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

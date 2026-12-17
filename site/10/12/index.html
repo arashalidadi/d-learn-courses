@@ -1,0 +1,1962 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/10/12/">
+      
+      
+        <link rel="prev" href="../11/">
+      
+      
+        <link rel="next" href="../13/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ 12 — مقدمه‌ای بر A/B test - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#12-ab-test" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ 12 — مقدمه‌ای بر A/B test
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    درسنامهٔ تحلیل داده با پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    10
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 01 — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 02 — مطالعه مشاهده‌ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 03 — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 04 — ضرورت شناخت کسب‌وکار و تعریف سیستم اندازه‌گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 05 — معیارهای ارزیابی سیستم اندازه‌گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 06 — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 07 — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 08 — مقدمه‌ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 09 — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 10 — نمونه‌های واقعی از کاربرد Difference-in-Difference در کسب‌وکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 11 — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 12 — مقدمه‌ای بر A/B test
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 12 — مقدمه‌ای بر A/B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۳: عنوان جلسه و نقشهٔ راه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴–۷: پرسش علّی، مقایسهٔ خام و نتیجهٔ به‌ظاهر متناقض
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۱۰: نمادگذاری ریاضی و پیامدهای بالقوه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۳: تجزیهٔ تفاوت مشاهده‌شده و سوگیری انتخاب
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۴–۱۶: گمارش تصادفی مسئله را حل می‌کند
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#star" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۲۳: دو مورد واقعی — برنامه‌های آموزشی و آزمایش STAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۶: مطالعهٔ شبه‌آزمایشی اندازهٔ کلاس
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۷–۳۰: تحلیل رگرسیونی آزمایش‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#star_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۱–۳۴: خروجی رگرسیون STAR و بسط‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۵–۳۹: آزمایش‌های طبیعی و قاعده‌های آستانه‌ای
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۰–۴۲: جریان آزمایش‌های طبیعت — سه مثال
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 13 — حل مسئله و رگرسیون در A/B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 14 — بررسی نمونه‌های واقعی در A/B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 15 — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 16 — رفع اشکال رگرسیون در A/B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 17 — مدل‌های دسته‌بندی (رگرسیون لجستیک، درخت تصمیم و نزدیک‌ترین k-همسایه)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 18 — یادگیری بدون نظارت: تحلیل مؤلفه‌های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 19 — یادگیری بدون نظارت: خوشه‌بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 20 — کارگاه حل تمرین برای دسته‌بندی، تحلیل مولفه‌های اصلی و خوشه‌بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 21 — کارگاه حل تمرین برای دسته‌بندی، تحلیل مولفه‌های اصلی و خوشه‌بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 22 — داستان‌گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ 23 — داستان‌گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۳: عنوان جلسه و نقشهٔ راه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴–۷: پرسش علّی، مقایسهٔ خام و نتیجهٔ به‌ظاهر متناقض
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۱۰: نمادگذاری ریاضی و پیامدهای بالقوه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۳: تجزیهٔ تفاوت مشاهده‌شده و سوگیری انتخاب
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۴–۱۶: گمارش تصادفی مسئله را حل می‌کند
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#star" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۲۳: دو مورد واقعی — برنامه‌های آموزشی و آزمایش STAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۶: مطالعهٔ شبه‌آزمایشی اندازهٔ کلاس
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۷–۳۰: تحلیل رگرسیونی آزمایش‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#star_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۱–۳۴: خروجی رگرسیون STAR و بسط‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۵–۳۹: آزمایش‌های طبیعی و قاعده‌های آستانه‌ای
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۰–۴۲: جریان آزمایش‌های طبیعت — سه مثال
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="12-ab-test">جلسهٔ 12 — مقدمه‌ای بر A/B test<a class="headerlink" href="#12-ab-test" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> آمار و تحلیل کسب‌وکار (بخش ۱۰ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1Oaevx55z1BqCum2zSByuwVCVyWxNHOvQ/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Experimental-Ideal-pyda-1405.pdf (۴۲ اسلاید)</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل جلسه (اسلایدهای Experimental-Ideal-pyda-1405.pdf) نوشته شده است و هر ادعا به شمارهٔ اسلاید ارجاع دارد.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>جلسه با عنوان «The Experimental Ideal — Aban 1405» و نقشهٔ راه چهاربخشی آغاز می‌شود: مسئلهٔ انتخاب (The Selection Problem)، گمارش تصادفی (Random Assignment)، تحلیل رگرسیونی آزمایش‌ها (Regression Analysis of Experiments) و آزمایش‌های طبیعی (Natural Experiments) (اسلایدهای ۱ و ۲).</li>
+<li>بخش اول با یک پرسش علّی ساده شروع می‌شود — «آیا بیمارستان‌ها مردم را سالم‌تر می‌کنند؟» — و با مقایسهٔ خام دادهٔ NHIS نشان می‌دهد غیربستری‌شده‌ها به‌طور میانگین سالم‌ترند؛ نتیجهٔ به‌ظاهر متناقض «رفتن به بیمارستان مردم را بیمارتر می‌کند!» (اسلایدهای ۳ تا ۷).</li>
+<li>با نمادگذاری پیامدهای بالقوه، تفاوت میانگین‌های مشاهده‌شده به دو جمله تجزیه می‌شود: اثر درمان بر درمان‌شده‌ها به‌اضافهٔ سوگیری انتخاب؛ و توضیح داده می‌شود که سوگیری منفی می‌تواند اثر مثبت درمان را کامل بپوشاند (اسلایدهای ۸ تا ۱۳).</li>
+<li>بخش دوم نشان می‌دهد گمارش تصادفی با مستقل کردن D_i از پیامدهای بالقوه، مسئلهٔ انتخاب را حل می‌کند؛ با دو مثال واقعی: ارزیابی برنامه‌های آموزشی یارانه‌ای و آزمایش تصادفی Tennessee STAR برای اثر اندازهٔ کلاس (اسلایدهای ۱۴ تا ۲۳).</li>
+<li>در ادامه، با مثال سقف اندازهٔ کلاس در اسرائیل، ایدهٔ شبه‌آزمایش (quasi-experiment) معرفی می‌شود: بهره‌گیری از تغییراتِ «تقریباً تصادفی» بدون آزمایش واقعی (اسلایدهای ۲۴ تا ۲۶).</li>
+<li>بخش سوم، تحلیل آزمایش‌ها را در قالب رگرسیون فرمول‌بندی می‌کند (Y_i = α + ρD_i + η_i)، خروجی رگرسیون STAR را مرور و نقش اثرهای ثابت مدرسه و متغیرهای کنترل را در افزایش دقت برآورد توضیح می‌دهد (اسلایدهای ۲۷ تا ۳۴).</li>
+<li>بخش پایانی به آزمایش‌های طبیعی و طراحی شکست رگرسیونی (RD) می‌پردازد و با سه مثال واقعی — آستانهٔ وزن تولد ۱٬۵۰۰ گرم، آستانهٔ پذیرش مدارس اشباع، و تمدید بیمهٔ بیکاری در اتریش — جمع می‌شود (اسلایدهای ۳۵ تا ۴۲).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۳: عنوان جلسه و نقشهٔ راه<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید نخست، اسلاید عنوان است: «The Experimental Ideal» با تاریخ Aban 1405 (اسلاید ۱).</p>
+<p><img alt="اسلاید ۱" src="../../slides-png/s11/page-01.png" /></p>
+<p><img alt="اسلاید ۲" src="../../slides-png/s11/page-02.png" /></p>
+<p>نقشهٔ راه جلسه چهار بخش دارد (اسلاید ۲):</p>
+<ol>
+<li>The Selection Problem (مسئلهٔ انتخاب)</li>
+<li>Random Assignment (گمارش تصادفی)</li>
+<li>Regression Analysis of Experiments (تحلیل رگرسیونی آزمایش‌ها)</li>
+<li>Natural Experiments (آزمایش‌های طبیعی)</li>
+</ol>
+<p><img alt="اسلاید ۳" src="../../slides-png/s11/page-03.png" /></p>
+<p>اسلاید ۳ اسلاید عنوانِ بخش اول، «The Selection Problem»، است.</p>
+<h3 id="_4">اسلایدهای ۴–۷: پرسش علّی، مقایسهٔ خام و نتیجهٔ به‌ظاهر متناقض<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۴" src="../../slides-png/s11/page-04.png" /></p>
+<p><img alt="اسلاید ۵" src="../../slides-png/s11/page-05.png" /></p>
+<p><img alt="اسلاید ۶" src="../../slides-png/s11/page-06.png" /></p>
+<p>اسلاید ۴ نقش آزمایش‌ها را در کشف اثرهای علّی مطرح می‌کند و با یک مثال ساده شروع می‌شود: «آیا بیمارستان‌ها مردم را سالم‌تر می‌کنند؟» چون کسانی که به بیمارستان بستری می‌شوند خدمات ارزشمند زیادی دریافت می‌کنند، پاسخ این پرسش به‌احتمال زیاد «بله» به نظر می‌رسد (اسلاید ۴).</p>
+<p>رویکرد طبیعیِ یک فرد تجربه‌گرا، مقایسهٔ وضعیت سلامت کسانی است که به بیمارستان رفته‌اند با کسانی که نرفته‌اند. پیمایش ملی سلامت آمریکا (NHIS) اطلاعاتی برای این مقایسه دارد؛ شامل دو پرسش: «در ۱۲ ماه گذشته، آیا پاسخ‌دهنده یک شب در بیمارستان بستری بوده است؟» برای شناسایی مراجعان اخیر بیمارستان، و «وضعیت کلی سلامت خود را چگونه ارزیابی می‌کنید: عالی، خیلی خوب، خوب، متوسط یا ضعیف؟» (اسلاید ۵).</p>
+<p>جدول اسلاید ۶ میانگین وضعیت سلامت (با تخصیص ۱ به سلامت ضعیف و ۵ به سلامت عالی) را در دو گروه نشان می‌دهد:</p>
+<table>
+<thead>
+<tr>
+<th>گروه</th>
+<th>حجم نمونه</th>
+<th>میانگین وضعیت سلامت</th>
+<th>خطای معیار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hospital (بستری‌شده)</td>
+<td>7,774</td>
+<td>3.21</td>
+<td>0.014</td>
+</tr>
+<tr>
+<td>No hospital (نبستری‌شده)</td>
+<td>90,049</td>
+<td>3.93</td>
+<td>0.003</td>
+</tr>
+</tbody>
+</table>
+<p>تفاوت میانگین‌ها برابر ۰٫۷۲ است؛ تفاوتی بزرگ و بسیار معنادار به نفع غیربستری‌شده‌ها، با آمارهٔ t برابر 58.9 (اسلاید ۶).</p>
+<p><img alt="اسلاید ۷" src="../../slides-png/s11/page-07.png" /></p>
+<p>اسلاید ۷ نتیجه را چنین صورت‌بندی می‌کند: «این نتیجه نشان می‌دهد که رفتن به بیمارستان مردم را بیمارتر می‌کند!» اسلاید می‌افزاید این پاسخ ناممکن نیست، اما به‌سادگی می‌توان دید که چرا نباید این مقایسه را به چهره پذیرفت؛ در پایان، عبارت آبی‌رنگ «Discuss!» برای بحث کلاسی آمده است (اسلاید ۷).</p>
+<h3 id="_5">اسلایدهای ۸–۱۰: نمادگذاری ریاضی و پیامدهای بالقوه<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۸" src="../../slides-png/s11/page-08.png" /></p>
+<p><img alt="اسلاید ۹" src="../../slides-png/s11/page-09.png" /></p>
+<p><img alt="اسلاید ۱۰" src="../../slides-png/s11/page-10.png" /></p>
+<p>برای توصیف دقیق‌تر مسئله، درمان بیمارستانی با یک متغیر تصادفی دودویی D_i = {0, 1} نشان داده می‌شود و پیامد مورد علاقه — سنجهٔ وضعیت سلامت — با Y_i. پرسش این است که آیا Y_i تحت تأثیر مراقبت بیمارستانی قرار می‌گیرد (اسلاید ۸).</p>
+<p>برای هر فرد دو پیامد بالقوه تعریف می‌شود (اسلاید ۹):</p>
+<ul>
+<li>Y_1i اگر D_i = 1 (اگر به بیمارستان برود)؛</li>
+<li>Y_0i اگر D_i = 0 (اگر به بیمارستان نرود).</li>
+</ul>
+<p>به بیانی دیگر، Y_0i وضعیت سلامت فرد در صورت نرفتن به بیمارستان است، صرف‌نظر از اینکه واقعاً رفته یا نه؛ و Y_1i وضعیت سلامت او در صورت رفتن. تفاوت Y_1i و Y_0i را می‌توان اثر علّی رفتن به بیمارستان برای فرد i دانست (اسلاید ۹).</p>
+<p>پیامد مشاهده‌شده بر حسب پیامدهای بالقوه چنین نوشته می‌شود: Y_i = Y_0i + (Y_1i − Y_0i)D_i. چون هرگز هر دو پیامد بالقوه را برای یک نفر نمی‌بینیم، برای آموختن اثرهای بستری‌شدن ناگزیریم میانگین سلامتِ بستری‌شده‌ها و نبستری‌شده‌ها را مقایسه کنیم (اسلاید ۱۰).</p>
+<h3 id="_6">اسلایدهای ۱۱–۱۳: تجزیهٔ تفاوت مشاهده‌شده و سوگیری انتخاب<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۱" src="../../slides-png/s11/page-11.png" /></p>
+<p><img alt="اسلاید ۱۲" src="../../slides-png/s11/page-12.png" /></p>
+<p><img alt="اسلاید ۱۳" src="../../slides-png/s11/page-13.png" /></p>
+<p>مقایسهٔ میانگین سلامت به‌شرط وضعیت بستری، به‌طور رسمی با اثر علّی میانگین از طریق این معادله پیوند می‌خورد (اسلاید ۱۱):</p>
+<p>E[Y_i|D_i = 1] − E[Y_i|D_i = 0] = [E[Y_1i|D_i = 1] − E[Y_0i|D_i = 1]] + [E[Y_0i|D_i = 1] − E[Y_0i|D_i = 0]]</p>
+<p>که جملهٔ اول «تفاوت مشاهده‌شده در میانگین سلامت» است و دو جزء آن به‌ترتیب «اثر درمان بر درمان‌شده‌ها» (Average treatment effect on the treated) و «سوگیری انتخاب» (Selection bias) نام دارند (اسلاید ۱۱).</p>
+<p>اسلاید ۱۲ نشان می‌دهد جملهٔ E[Y_1i|D_i = 1] − E[Y_0i|D_i = 1] = E[Y_1i − Y_0i|D_i = 1] همان میانگین اثر علّی بستری‌شدن بر کسانی است که بستری شده‌اند؛ اما تفاوت مشاهده‌شدهٔ وضعیت سلامت، علاوه بر این اثر علّی، جمله‌ای به نام «سوگیری انتخاب» را نیز به آن می‌افزاید (اسلاید ۱۲).</p>
+<p>اسلاید ۱۳ ادامهٔ بحث: چون بیماران بیشتر از سالم‌ها به‌دنبال درمان می‌روند، کسانی که بستری شده‌اند مقادیر بدتری از Y_0i دارند و در نتیجه در این مثال سوگیری انتخاب منفی است. سوگیری انتخاب ممکن است آن‌قدر بزرگ باشد (در قدر مطلق) که اثر مثبت درمان را کاملاً بپوشاند. هدف بیشتر پژوهش‌های تجربی، غلبه بر سوگیری انتخاب و در نتیجه گفتن چیزی دربارهٔ اثر علّی متغیری مانند D_i است (اسلاید ۱۳).</p>
+<h3 id="_7">اسلایدهای ۱۴–۱۶: گمارش تصادفی مسئله را حل می‌کند<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۴" src="../../slides-png/s11/page-14.png" /></p>
+<p><img alt="اسلاید ۱۵" src="../../slides-png/s11/page-15.png" /></p>
+<p><img alt="اسلاید ۱۶" src="../../slides-png/s11/page-16.png" /></p>
+<p>اسلاید ۱۴ اسلاید عنوان بخش دوم، «Random Assignment»، است.</p>
+<p>گمارش تصادفی D_i مسئلهٔ انتخاب را حل می‌کند، زیرا گمارش تصادفی D_i را مستقل از پیامدهای بالقوه می‌سازد و در نتیجه (اسلاید ۱۵):</p>
+<p>E[Y_i|D_i = 1] − E[Y_i|D_i = 0] = E[Y_1i|D_i = 1] − E[Y_0i|D_i = 0] = E[Y_1i|D_i = 1] − E[Y_0i|D_i = 1]</p>
+<p>با فرض گمارش تصادفی، این رابطه باز هم ساده‌تر می‌شود (اسلاید ۱۶):</p>
+<p>E[Y_1i|D_i = 1] − E[Y_0i|D_i = 1] = E[Y_1i − Y_0i|D_i = 1] = E[Y_1i − Y_0i]</p>
+<p>یعنی اثر بستری‌شدنِ گمارش‌شدهٔ تصادفی بر بستری‌شده‌ها، همان اثر بستری‌شدن بر یک بیمارِ انتخاب‌شده به‌طور تصادفی است (اسلاید ۱۶).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+اسلایدهای این جلسه اصطلاح «A/B test» را به کار نمی‌برند؛ اما همین منطقِ گمارش تصادفی که در اسلایدهای ۱۵ و ۱۶ ساخته می‌شود، هستهٔ آزمون A/B است: در آزمون A/B نیز کاربران به‌طور تصادفی به دو نسخهٔ A و B گمارش می‌شوند تا تفاوت مشاهده‌شده در متریک‌ها بتواند به تفاوت دو نسخه نسبت داده شود و نه به تفاوت‌های پیشینی کاربران (همان «سوگیری انتخاب» اسلایدهای ۱۱ تا ۱۳). عنوانِ این جلسه در برنامهٔ دوره «مقدمه‌ای بر A/B test» است و اسلایدها مبنای نظری آن را می‌سازند.</p>
+</blockquote>
+<h3 id="star">اسلایدهای ۱۷–۲۳: دو مورد واقعی — برنامه‌های آموزشی و آزمایش STAR<a class="headerlink" href="#star" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۷" src="../../slides-png/s11/page-17.png" /></p>
+<p><img alt="اسلاید ۱۸" src="../../slides-png/s11/page-18.png" /></p>
+<p>اسلاید ۱۷ می‌پرسد تمثیل بستری‌شدن ما چقدر واقعی است: آزمایش‌ها اغلب چیزهایی را آشکار می‌کنند که بر پایهٔ مقایسه‌های ساده چنین به نظر نمی‌رسند. «مورد ۱»، ارزیابی برنامه‌های آموزشی یارانه‌ای دولت است: برنامه‌هایی که ترکیبی از آموزش کلاسی و آموزش شغلی (on-the-job) را برای گروه‌هایی از کارگران محروم — مانند بیکاران بلندمدت، معتادان و سابقه‌دارهای قضایی — فراهم می‌کنند (اسلاید ۱۷).</p>
+<p>«مورد ۲» یک مطالعهٔ تصادفی پیشگام در حوزهٔ آموزش است: آزمایش Tennessee STAR که برای برآورد اثر کلاس‌های کوچک‌تر در دبستان طراحی شد. مطابق اسلاید، مطالعات متعدد تولید آموزش با داده‌های غیرآزمایشی نشان می‌دهند که رابطهٔ کم یا هیچ رابطه‌ای بین اندازهٔ کلاس و یادگیری دانش‌آموزان وجود ندارد (اسلاید ۱۸).</p>
+<p><img alt="اسلاید ۱۹" src="../../slides-png/s11/page-19.png" /></p>
+<p><img alt="اسلاید ۲۰" src="../../slides-png/s11/page-20.png" /></p>
+<p><img alt="اسلاید ۲۱" src="../../slides-png/s11/page-21.png" /></p>
+<p>آزمایش STAR برای یک هم‌زمان (cohort) از دانش‌آموزان کلاس آمادگی در سال‌های 1985–86 اجرا شد؛ مطالعه چهار سال ادامه یافت تا هم‌زمان اصلی به کلاس سوم رسید. آزمایش دانش‌آموزان را به یکی از سه درمان گمارش کرد (اسلاید ۱۹):</p>
+<ul>
+<li>کلاس‌های کوچک با ۱۳ تا ۱۷ کودک؛</li>
+<li>کلاس‌های عادی با ۲۲ تا ۲۵ کودک و یک معلم کمکِ پاره‌وقت (آرایش معمول)؛</li>
+<li>کلاس‌های عادی با یک معلم کمکِ تمام‌وقت.</li>
+</ul>
+<p>مدارسی که در هر پایه دست‌کم سه کلاس داشتند می‌توانستند در آزمایش شرکت کنند (اسلاید ۱۹).</p>
+<p>نخستین پرسشی که دربارهٔ هر آزمایش تصادفی باید پرسید این است که آیا تصادفی‌سازی ویژگی‌های افراد را میان گروه‌های درمان به‌خوبی متوازن کرده است یا نه. برای سنجش این موضوع، مقایسهٔ پیامدهای پیش از درمان یا دیگر کوواریت‌ها میان گروه‌ها مرسوم است (اسلاید ۲۰).</p>
+<p>جدول توازن اسلاید ۲۱ این مقایسه را برای متغیرهای مختلف نشان می‌دهد (ستون‌ها: کلاس کوچک Small، کلاس عادی Regular، کلاس عادی با معلم کمک Regular/Aide؛ و ستون p-value برای برابری میان گروه‌ها):</p>
+<table>
+<thead>
+<tr>
+<th>متغیر</th>
+<th>Small</th>
+<th>Regular</th>
+<th>Regular/Aide</th>
+<th>P-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free lunch</td>
+<td>.47</td>
+<td>.48</td>
+<td>.50</td>
+<td>.09</td>
+</tr>
+<tr>
+<td>White/Asian</td>
+<td>.68</td>
+<td>.67</td>
+<td>.66</td>
+<td>.26</td>
+</tr>
+<tr>
+<td>Age in 1985</td>
+<td>5.44</td>
+<td>5.43</td>
+<td>5.42</td>
+<td>.32</td>
+</tr>
+<tr>
+<td>Attrition rate</td>
+<td>.49</td>
+<td>.52</td>
+<td>.53</td>
+<td>.02</td>
+</tr>
+<tr>
+<td>اندازهٔ کلاس در آمادگی (Class size in kindergarten)</td>
+<td>15.10</td>
+<td>22.40</td>
+<td>22.80</td>
+<td>.00</td>
+</tr>
+<tr>
+<td>صدک نمره در آمادگی (Percentile score in kindergarten)</td>
+<td>54.70</td>
+<td>48.90</td>
+<td>50.00</td>
+<td>.00</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="اسلاید ۲۲" src="../../slides-png/s11/page-22.png" /></p>
+<p><img alt="اسلاید ۲۳" src="../../slides-png/s11/page-23.png" /></p>
+<p>چون تصادفی‌سازی سوگیری انتخاب را حذف می‌کند، تفاوت پیامدها میان گروه‌های درمان، میانگین اثر علّی اندازهٔ کلاس را (نسبت به کلاس‌های عادی با معلم کمکِ پاره‌وقت) نشان می‌دهد. در عمل، تفاوت میانگین‌ها بین گروه درمان و کنترل را می‌توان از رگرسیون نمره‌های آزمون روی دامی‌های (dummies) هر گروه درمان به‌دست آورد (اسلاید ۲۲).</p>
+<p>مطالعهٔ STAR همچنین دشواری لجستیکی، طول مدت و هزینهٔ بالقوهٔ بالاِ آزمایش‌های تصادفی را برجسته می‌کند: در بسیاری موارد چنین آزمایش‌هایی عملی نیستند و در موارد دیگر پاسخ را زودتر از آن می‌خواهیم. در چنین موقعیت‌هایی می‌توان به‌دنبال بهره‌گیری از منابع ارزان‌تر و دردسترس‌ترِ تغییر (variation) بود (اسلاید ۲۳).</p>
+<h3 id="_8">اسلایدهای ۲۴–۲۶: مطالعهٔ شبه‌آزمایشی اندازهٔ کلاس<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۲۴" src="../../slides-png/s11/page-24.png" /></p>
+<p><img alt="اسلاید ۲۵" src="../../slides-png/s11/page-25.png" /></p>
+<p><img alt="اسلاید ۲۶" src="../../slides-png/s11/page-26.png" /></p>
+<p>امید این است که آزمایش‌های «طبیعی» یا شبه‌آزمایش‌هایی بیابیم که با تغییر متغیر مورد علاقه — در حالی که عوامل دیگر متوازن می‌مانند — آزمایش تصادفی را تقلید کنند. مطابق اسلاید، آیا همیشه می‌توان آزمایش طبیعی قانع‌کننده‌ای یافت؟ البته که نه! یک مطالعهٔ شبه‌آزمایشی دربارهٔ اندازهٔ کلاس نشان می‌دهد داده‌های غیرآزمایشی را می‌توان با روحیهٔ آزمایشی تحلیل کرد (اسلاید ۲۴).</p>
+<p>این مطالعه بر این واقعیت تکیه دارد که در اسرائیل اندازهٔ کلاس سقف ۴۰ دارد؛ بنابراین کودکی در هم‌زمان (cohort) پایهٔ پنجم با ۴۰ دانش‌آموز به کلاسی ۴۰ نفره می‌رود، اما کودکی در هم‌زمانِ ۴۱ نفری به کلاسی فقط به نصف آن اندازه می‌رود، چون هم‌زمان شکسته می‌شود. چون دانش‌آموزان هم‌زمان‌های ۴۰ و ۴۱ نفری در ابعاد دیگر — مانند توانایی و پیشینهٔ خانوادگی — محتمل است مشابه باشند، می‌توان تفاوت بین ۴۰ و ۴۱ دانش‌آموزِ ثبت‌نام‌شده را «تقریباً تصادفی‌گمارده‌شده» (as good as randomly assigned) تلقی کرد (اسلاید ۲۵).</p>
+<p>این مطالعه دانش‌آموزان پایه‌هایی با ثبت‌نام بالای و پایین آستانه‌های بوروکراتیک اندازهٔ کلاس را مقایسه کرد تا برآوردهای خوش‌کنترل از اثر تغییر شدید اندازهٔ کلاس را — بدون آزمایش واقعی — بسازد. نتایج به پیوندی قوی بین اندازهٔ کلاس و پیشرفت اشاره می‌کرد؛ در تضاد آشکار با تحلیل‌های ساده‌نگرانه بر پایهٔ مقایسهٔ سادهٔ ثبت‌نام‌کردگان در کلاس‌های بزرگ‌تر و کوچک‌تر (اسلاید ۲۶).</p>
+<h3 id="_9">اسلایدهای ۲۷–۳۰: تحلیل رگرسیونی آزمایش‌ها<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۲۷" src="../../slides-png/s11/page-27.png" /></p>
+<p><img alt="اسلاید ۲۸" src="../../slides-png/s11/page-28.png" /></p>
+<p><img alt="اسلاید ۲۹" src="../../slides-png/s11/page-29.png" /></p>
+<p><img alt="اسلاید ۳۰" src="../../slides-png/s11/page-30.png" /></p>
+<p>اسلاید ۲۷ اسلاید عنوان بخش سوم، «Regression Analysis of Experiments»، است.</p>
+<p>رگرسیون ابزاری مفید برای مطالعهٔ پرسش‌های علّی، از جمله تحلیل داده‌های آزمایش‌هاست. فرض کنید اثر درمان برای همه یکسان باشد (اسلاید ۲۸):</p>
+<p>Y_i = α + ρD_i + η_i</p>
+<p>در این مدل، α برابر E(Y_0i)، ρ برابر (Y_1i − Y_0i) و η_i برابر Y_0i − E(Y_0i) است؛ یعنی η_i بخش تصادفی Y_0i است (اسلاید ۲۸).</p>
+<p>از این مدل برمی‌آید (اسلاید ۲۹):</p>
+<p>E[Y_i|D_i = 1] − E[Y_i|D_i = 0] = ρ + E[η_i|D_i = 1] − E[η_i|D_i = 0]</p>
+<p>که در آن ρ برچسب «اثر درمان» و جملهٔ دوم برچسب «سوگیری انتخاب» دارد. بنابراین سوگیری انتخاب، همبستگی میان جملهٔ خطای رگرسیون و رگرسور است (اسلاید ۲۹).</p>
+<p>این همبستگی بازتاب تفاوت پیامدهای بالقوهٔ بدون‌درمان میان کسانی است که درمان می‌گیرند و کسانی که نمی‌گیرند (اسلاید ۳۰):</p>
+<p>E[η_i|D_i = 1] − E[η_i|D_i = 0] = E[Y_0i|D_i = 1] − E[Y_0i|D_i = 0]</p>
+<p>در آزمایش STAR که در آن D_i به‌طور تصادفی گمارش می‌شود، جملهٔ سوگیری انتخاب حذف می‌شود و رگرسیون Y_i روی D_i اثر علّی مورد علاقه، یعنی ρ، را برآورد می‌کند (اسلاید ۳۰).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+اسلاید ۳۷ نام «طراحی شکست رگرسیونی» (Regression Discontinuity یا RD) را می‌آورد. در متن اسلایدها از این روش فقط تعریف کلی و شرط استفاده آمده است (اسلایدهای ۳۷ تا ۳۹): اگر قاعده‌ای آستانه‌ای وجود داشته باشد که یک سمتِ آستانه درمان بگیرد و سمت دیگر نگیرد، و ویژگی‌های مشاهده‌شده و نامشاهدۀ افراد اطراف آستانه بسیار به هم شبیه باشند، می‌توان مقایسهٔ افراد دو سمتِ نزدیک آستانه را «گویی تصادفی» دانست و از آن برای برآورد اثر درمان استفاده کرد — دقیقاً همان کاری که در مثال اسرائیل با آستانهٔ اندازهٔ کلاس ۴۰ انجام شد (اسلایدهای ۲۵ و ۲۶).</p>
+</blockquote>
+<h3 id="star_1">اسلایدهای ۳۱–۳۴: خروجی رگرسیون STAR و بسط‌ها<a class="headerlink" href="#star_1" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۳۱" src="../../slides-png/s11/page-31.png" /></p>
+<p><img alt="اسلاید ۳۲" src="../../slides-png/s11/page-32.png" /></p>
+<p><img alt="اسلاید ۳۳" src="../../slides-png/s11/page-33.png" /></p>
+<p><img alt="اسلاید ۳۴" src="../../slides-png/s11/page-34.png" /></p>
+<p>جدول «Regression Output» اسلاید ۳۱، برآورد چهار رگرسیون را در ستون‌های (۱) تا (۴) نشان می‌دهد (هر خانه شامل برآورد و خطای معیار در پرانتز است):</p>
+<table>
+<thead>
+<tr>
+<th>متغیر توضیحی</th>
+<th>(1)</th>
+<th>(2)</th>
+<th>(3)</th>
+<th>(4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>کلاس کوچک (Small class)</td>
+<td>4.82 (2.19)</td>
+<td>5.37 (1.26)</td>
+<td>5.36 (1.21)</td>
+<td>5.37 (1.19)</td>
+</tr>
+<tr>
+<td>کلاس عادی با معلم کمک (Regular/aide class)</td>
+<td>.12 (2.23)</td>
+<td>.29 (1.13)</td>
+<td>.53 (1.09)</td>
+<td>.31 (1.07)</td>
+</tr>
+<tr>
+<td>White/Asian</td>
+<td>—</td>
+<td>—</td>
+<td>8.35 (1.35)</td>
+<td>8.44 (1.36)</td>
+</tr>
+<tr>
+<td>Girl</td>
+<td>—</td>
+<td>—</td>
+<td>4.48 (.63)</td>
+<td>4.39 (.63)</td>
+</tr>
+<tr>
+<td>Free lunch</td>
+<td>—</td>
+<td>—</td>
+<td>−13.15 (.77)</td>
+<td>−13.07 (.77)</td>
+</tr>
+<tr>
+<td>White teacher</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>−.57 (2.10)</td>
+</tr>
+<tr>
+<td>Teacher experience</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>.26 (.10)</td>
+</tr>
+<tr>
+<td>Teacher Master's degree</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>−0.51 (1.06)</td>
+</tr>
+<tr>
+<td>اثر ثابت مدرسه (School fixed effects)</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>.01</td>
+<td>.25</td>
+<td>.31</td>
+<td>.31</td>
+</tr>
+</tbody>
+</table>
+<p>اسلایدهای بعدی، این جدول را تفسیر می‌کنند. گمارش به کلاس‌های اندازهٔ مختلف درون مدارس تصادفی بود اما بین مدارس نه؛ دانش‌آموزان مدارس از انواع مختلف (مثلاً شهری در برابر روستایی) احتمال کمی متفاوت برای گمارش به کلاس کوچک داشتند. برای تعدیل این موضوع، برخی مدل‌های رگرسیونی اثر ثابت مدرسه (school fixed effects)، یعنی یک عرض از مبدأ جداگانه برای هر مدرسه در دادهٔ STAR، را شامل می‌شوند (اسلاید ۳۲).</p>
+<p>سایر کنترل‌های جدول، ویژگی‌های دانش‌آموز مانند نژاد، سن و وضعیت free lunch را توصیف می‌کنند. پیش‌تر دیدیم که این ویژگی‌های فردی میان انواع کلاس متوازن‌اند؛ یعنی به‌طور نظام‌مند با گمارش اندازهٔ کلاس دانش‌آموز رابطه ندارند. اگر این کنترل‌ها با درمان همبسته نباشند، برآورد ρ را تغییر نمی‌دهند (اسلاید ۳۳).</p>
+<p>با این حال، گنجاندن متغیرهای کنترل ممکن است برآوردهای دقیق‌تری از اثر علّی مورد علاقه بسازد: گنجاندن کنترل‌ها واریانس پسماند را کاهش می‌دهد و این به‌نوبهٔ خود خطای معیار برآوردهای رگرسیون را پایین می‌آورد. به‌طور مشابه، خطاهای معیارِ برآورد ρ با گنجاندن اثرهای ثابت مدرسه نیز کم می‌شود، چون این‌ها هم بخش مهمی از واریانس عملکرد دانش‌آموزان را توضیح می‌دهند (اسلاید ۳۴).</p>
+<h3 id="_10">اسلایدهای ۳۵–۳۹: آزمایش‌های طبیعی و قاعده‌های آستانه‌ای<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۳۵" src="../../slides-png/s11/page-35.png" /></p>
+<p><img alt="اسلاید ۳۶" src="../../slides-png/s11/page-36.png" /></p>
+<p><img alt="اسلاید ۳۷" src="../../slides-png/s11/page-37.png" /></p>
+<p><img alt="اسلاید ۳۸" src="../../slides-png/s11/page-38.png" /></p>
+<p><img alt="اسلاید ۳۹" src="../../slides-png/s11/page-39.png" /></p>
+<p>اسلاید ۳۵ اسلاید عنوان بخش چهارم، «Natural Experiments»، است.</p>
+<p>رویکرد آزمایشی این الزام را دارد که پژوهشگر بتواند درمان مورد علاقه را به افرادِ مطالعه گمارش کند؛ برای بسیاری از پرسش‌های مهم در اقتصاد این کار ممکن نیست — نه عملاً و نه از نظر اخلاقی. شناسایی مکانیسمی از این دست می‌تواند با «جریان آزمایش‌هایی که طبیعت پیوسته از آزمایشگاه عظیم خودش بیرون می‌دهد» یاری شود (اسلاید ۳۶).</p>
+<p>آزمایش طبیعی رخداد یا موقعیتی است که تحت کنترل افرادِ مطالعه نیست و تغییری در متغیر مورد علاقه می‌سازد که «گویی» تصادفی گمارش شده است. طراحی شکست رگرسیونی (RD) یکی از روش‌های اصلی تجربی برای برآورد اثرهای علّی از آزمایش‌های طبیعی است (اسلاید ۳۷).</p>
+<p>این طراحی بر وجود قاعده‌های آستانه‌ای استوار است؛ برای مثال، افرادی که در یک سمت آستانه‌اند درمان می‌گیرند و افرادی که در سمت دیگرند نمی‌گیرند. اگر ویژگی‌های مشاهده‌شده و نامشاهدۀ افراد اطراف آستانه بسیار به یکدیگر شبیه باشند، می‌توان از طراحی RD برای برآورد اثر درمان استفاده کرد (اسلاید ۳۸).</p>
+<p>آزمایش‌های طبیعی مکرر رخ می‌دهند: مثلاً بر اثر تغییر سیاست در برخی مناطق یک کشور، نمره‌های قطع پذیرش در تحصیلات عالی، یا آستانه‌های درآمد در نظام‌های مالیات و یارانه — وضعیت‌هایی که در آن‌ها برخی افراد در معرض مداخله‌اند و افراد مشابه دیگر نیستند. پس یک تصادفی‌بودنِ ناخواسته مردم را به گروه‌های کنترل و درمان می‌شکند و برای پژوهشگران فرصت‌هایی برای کشف روابط علّی فراهم می‌کند (اسلاید ۳۹).</p>
+<h3 id="_11">اسلایدهای ۴۰–۴۲: جریان آزمایش‌های طبیعت — سه مثال<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۴۰" src="../../slides-png/s11/page-40.png" /></p>
+<p><img alt="اسلاید ۴۱" src="../../slides-png/s11/page-41.png" /></p>
+<p><img alt="اسلاید ۴۲" src="../../slides-png/s11/page-42.png" /></p>
+<p><strong>مثال ۱ — سلامت:</strong> در حوزهٔ مراقبت سلامت، قاعده‌های آستانه‌ای برای تعیین زمان اجرای مداخلهٔ پزشکی مرسوم‌اند. برای مثال، نوزادانِ زیر ۱٬۵۰۰ گرم معمولاً کم‌وزنِ هنگام تولد دسته‌بندی می‌شوند و درمان پزشکی بیشتری دریافت می‌کنند. برای بررسی اینکه این مداخله‌ها تا چه اندازه جان کم‌وزن‌ها را نجات می‌دهند و کیفیت زندگی‌شان را بهتر می‌کنند، پیامدهای کودکان کمی بالای و پایین آستانهٔ ۱٬۵۰۰ گرم مقایسه شد. یافته: کودکانِ کمی زیر ۱٬۵۰۰ گرم نرخ مرگ‌ومیر یک‌سالهٔ پایین‌تری دارند، هرچند همبستگی مرگ‌ومیر و وزن تولد در داده منفی است (اسلاید ۴۰).</p>
+<p><strong>مثال ۲ — آموزش:</strong> پرسش دیگر، بازدهی برنامه‌های آموزشی خاص یا انواع خاصی از مدارس است. وقتی یک برنامه یا مدرسه اشباع (oversubscribed) می‌شود، معمولاً آستانهٔ پذیرشی وجود دارد که دانش‌آموزانِ بالای آستانه پذیرفته و پایین‌تر پذیرفته نمی‌شوند. چون دانش‌آموزانِ کمی بالاتر و پایین‌تر از مرز پذیرش را می‌توان بسیار مشابه هم انتظار داشت، می‌توان پیامدهای آیندهٔ پذیرفته‌شدگانِ حاشیه‌ای را با پیامدهای پذیرفته‌نشده‌ها به‌طور معتبر مقایسه کرد (اسلاید ۴۱).</p>
+<p><strong>مثال ۳ — بیمهٔ بیکاری در اتریش:</strong> پرسش سیاستی کلیدی این است که آیا تمدید دریافت بیمهٔ بیکاری به افزایش بیکاری می‌انجامد؟ در این مطالعه از تغییر ناشی از تمدید گستردهٔ مزایای بیمهٔ بیکاری در اتریش در اواخر دههٔ ۱۹۸۰ استفاده شد — تمدیدی که دریافت مزایا را از ۷ ماه به ۴ سال رساند و شامل کارگران بالای ۵۰ سال ساکن مناطق معینی بود. افراد در دو سمت آستانهٔ سن، و نیز افراد نزدیک به مرز جغرافیایی مناطقِ درمان، مقایسه شدند و نتیجه این بود که مدت بیکاری ۱۵ هفته افزایش یافت (اسلاید ۴۲).</p>
+<h2 id="_12">کدهای جلسه<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>فایل جلسه (Experimental-Ideal-pyda-1405.pdf) هیچ کد، نوت‌بوک یا مجموعه‌داده‌ای ندارد؛ محتوای این جلسه مفهومی است و همهٔ آن در ۴۲ اسلاید ارائه شده است. تنها عددِ اجراییِ مرتبط با تحلیل داده، جدول‌های آماری داخل اسلایدهاست (جدول NHIS در اسلاید ۶، جدول توازن STAR در اسلاید ۲۱ و جدول خروجی رگرسیون در اسلاید ۳۱).</p>
+<h2 id="_13">ریز مطالب تدریس‌شده<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ اسلاید</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱–۲</td>
+<td>عنوان و نقشهٔ راه</td>
+<td>The Experimental Ideal — Aban 1405؛ چهار بخش: مسئلهٔ انتخاب، گمارش تصادفی، رگرسیون آزمایش‌ها، آزمایش‌های طبیعی</td>
+</tr>
+<tr>
+<td>۳–۷</td>
+<td>مسئلهٔ انتخاب با مثال بیمارستان</td>
+<td>مقایسهٔ خام NHIS: تفاوت میانگین سلامت ۰٫۷۲ به نفع غیربستری‌ها با t برابر 58.9؛ نتیجهٔ به‌ظاهر متناقض «بیمارستان مردم را بیمارتر می‌کند!»</td>
+</tr>
+<tr>
+<td>۸–۱۰</td>
+<td>نمادگذاری پیامدهای بالقوه</td>
+<td>Y_i = Y_0i + (Y_1i − Y_0i)D_i؛ هرگز هر دو پیامد بالقوه برای یک فرد دیده نمی‌شود</td>
+</tr>
+<tr>
+<td>۱۱–۱۳</td>
+<td>تجزیهٔ تفاوت مشاهده‌شده</td>
+<td>تفاوت مشاهده‌شده = اثر درمان بر درمان‌شده‌ها + سوگیری انتخاب؛ سوگیری منفی می‌تواند اثر مثبت را کامل بپوشاند</td>
+</tr>
+<tr>
+<td>۱۴–۱۶</td>
+<td>گمارش تصادفی</td>
+<td>استقلال D_i از پیامدهای بالقوه؛ تفاوت گروه‌ها = E[Y_1i − Y_0i]</td>
+</tr>
+<tr>
+<td>۱۷–۱۸</td>
+<td>دو مورد واقعی</td>
+<td>مورد ۱: برنامه‌های آموزشی یارانه‌ای؛ مورد ۲: آزمایش Tennessee STAR برای اثر اندازهٔ کلاس</td>
+</tr>
+<tr>
+<td>۱۹–۲۳</td>
+<td>آزمایش STAR</td>
+<td>سه درمان (کوچک ۱۳–۱۷، عادی ۲۲–۲۵ با معلم کمک پاره‌وقت، عادی با معلم کمک تمام‌وقت)؛ بررسی توازن گروه‌ها؛ برآورد از رگرسیون روی دامی‌ها؛ هزینه و طول مدت آزمایش‌ها</td>
+</tr>
+<tr>
+<td>۲۴–۲۶</td>
+<td>شبه‌آزمایش اندازهٔ کلاس</td>
+<td>سقف ۴۰ دانش‌آموز در اسرائیل؛ هم‌زمان ۴۰ و ۴۱ «تقریباً تصادفی»؛ نتیجه: پیوند قوی اندازهٔ کلاس و پیشرفت</td>
+</tr>
+<tr>
+<td>۲۷–۳۰</td>
+<td>رگرسیون آزمایش‌ها</td>
+<td>Y_i = α + ρD_i + η_i؛ سوگیری انتخاب = همبستگی خطا با رگرسور؛ در STAR حذف می‌شود و ρ برآورد می‌شود</td>
+</tr>
+<tr>
+<td>۳۱–۳۴</td>
+<td>خروجی رگرسیون و بسط‌ها</td>
+<td>اثر کلاس کوچک بین ۴٫۸۲ تا ۵٫۳۷ صدک؛ اثر ثابت مدرسه و کنترل‌ها برآورد ρ را تغییر نمی‌دهند اما خطاهای معیار را کم می‌کنند</td>
+</tr>
+<tr>
+<td>۳۵–۳۹</td>
+<td>آزمایش‌های طبیعی و RD</td>
+<td>تعریف آزمایش طبیعی؛ طراحی شکست رگرسیونی و قاعده‌های آستانه‌ای؛ تصادفی‌بودنِ ناخواسته</td>
+</tr>
+<tr>
+<td>۴۰–۴۲</td>
+<td>سه مثال طبیعت</td>
+<td>آستانهٔ ۱٬۵۰۰ گرم وزن تولد؛ آستانهٔ پذیرش مدارس اشباع؛ اتریش: تمدید بیمهٔ بیکاری از ۷ ماه به ۴ سال و افزایش ۱۵ هفته‌ای مدت بیکاری</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_14">در این جلسه نیامده<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>اصطلاح «A/B test» در متن هیچ‌یک از ۴۲ اسلاید نیامده است؛ محتوای جلسه با عنوان «The Experimental Ideal» مفاهیم آزمایش، تصادفی‌سازی و سوگیری انتخاب را می‌سازد (اسلایدهای ۱ تا ۴۲).</li>
+<li>هیچ کد، نوت‌بوک، مجموعه‌داده یا دستور اجرای تحلیلی در فایل جلسه نیست؛ محتوای جلسه کاملاً مفهومی و با جدول‌های آماری آماده است.</li>
+<li>جزئیات فنی طراحی شکست رگرسیونی (RD) تدریس نشده است؛ از این روش فقط تعریف کلی و شرط استفاده (شباهت افراد اطراف آستانه) گفته شده است (اسلایدهای ۳۷ تا ۳۹).</li>
+<li>پاسخ بحث کلاسی «Discuss!» در اسلاید ۷ در همان اسلاید داده نشده است؛ پاسخ بعداً در قالب نمادگذاری ریاضی و تجزیهٔ تفاوت مشاهده‌شده باز می‌شود (اسلایدهای ۸ تا ۱۳).</li>
+<li>محاسبهٔ حجم نمونه، توان آماری یا انتخاب متریک برای آزمایش‌ها در اسلایدها نیامده است.</li>
+<li>نتایج شبه‌آزمایش اسرائیل فقط کیفی بیان شده است («پیوند قوی بین اندازهٔ کلاس و پیشرفت») و جدول یا عددی از برآوردها ارائه نشده است (اسلاید ۲۶).</li>
+<li>«مورد ۱» (ارزیابی برنامه‌های آموزشی یارانه‌ای) فقط معرفی شده است و نتیجه یا عددی از آن در اسلایدها نیست (اسلاید ۱۷).</li>
+</ul>
+<h2 id="_15">تمرین‌های جلسه<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p>تمرین صریح این جلسه در فایل، فقط بحث کلاسی عبارت «Discuss!» است:</p>
+<ol>
+<li><strong>بحث کلاسی اسلاید ۷:</strong> نتیجهٔ مقایسهٔ خام NHIS می‌گوید «رفتن به بیمارستان مردم را بیمارتر می‌کند». اسلاید می‌پرسد این پاسخ را چرا نباید به چهره پذیرفت؟ در اسلاید ۷ پاسخ داده نمی‌شود؛ پاسخ در ادامهٔ جلسه با نمادگذاری پیامدهای بالقوه و تجزیهٔ تفاوت مشاهده‌شده به «اثر درمان + سوگیری انتخاب» ساخته می‌شود (اسلایدهای ۸ تا ۱۳): بیماران بیشتر از سالم‌ها به‌دنبال درمان می‌روند، پس سوگیری انتخاب منفی است و می‌تواند اثر مثبت درمان را کامل بپوشاند (اسلاید ۱۳).</li>
+</ol>
+<p>جز این، هیچ تمرین دیگری در ۴۲ اسلاید جلسه ثبت نشده است.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../11/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ 11 — مدلسازی آماری و تحلیل رگرسیون (۲)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ 11 — مدلسازی آماری و تحلیل رگرسیون (۲)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../13/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ 13 — حل مسئله و رگرسیون در A/B Test">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ 13 — حل مسئله و رگرسیون در A/B Test
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

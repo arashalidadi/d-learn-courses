@@ -1,977 +1,5 @@
 {
-  "course": {
-    "title": "دورهٔ آموزشی تحلیل داده با پایتون",
-    "site": "https://d-learn.ir/courses/pyda01",
-    "repo_branch": "main"
-  },
-  "sections": [
-    {
-      "no": 1,
-      "title": "چشم‌انداز دوره",
-      "folder": "01-چشم‌انداز-دوره",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "تحلیل داده چه هست؟ چه نیست؟",
-          "slug": "s1-p1-7",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/s1-p1-7/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)",
-          "slug": "%d8%aa%d8%ad%d9%84%db%8c%d9%84%d8%8c-%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87-%d9%88-%d8%a7%d8%b3%d8%aa%d9%86%d8%aa%d8%a7%d8%ac-%d8%a2%d9%85%d8%a7%d8%b1%db%8c-%d8%a8%d8%b1%d8%b1%d8%b3%db%8c-%db%8c%da%a9",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%aa%d8%ad%d9%84%db%8c%d9%84%d8%8c-%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87-%d9%88-%d8%a7%d8%b3%d8%aa%d9%86%d8%aa%d8%a7%d8%ac-%d8%a2%d9%85%d8%a7%d8%b1%db%8c-%d8%a8%d8%b1%d8%b1%d8%b3%db%8c-%db%8c%da%a9/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "منابعی برای مطالعه بیشتر",
-          "slug": "s1-p3-7",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/s1-p3-7/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 2,
-      "title": "مقدمه‌‌ای بر کامپیوتر و برنامه‌نویسی",
-      "folder": "02-مقدمه‌‌ای-بر-کامپیوتر-و-برنامه‌نویسی",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "حافظه و پردازش",
-          "slug": "w2-s1-p1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w2-s1-p1/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "ساختار سلسله مراتبی و انتزاع عملکردی",
-          "slug": "%d8%b3%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d9%85%d8%b1%d8%a7%d8%aa%d8%a8%db%8c-%d9%88-%d8%a7%d9%86%d8%aa%d8%b2%d8%a7%d8%b9-%d8%b9%d9%85%d9%84%da%a9%d8%b1%d8%af%db%8c",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%b3%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d9%85%d8%b1%d8%a7%d8%aa%d8%a8%db%8c-%d9%88-%d8%a7%d9%86%d8%aa%d8%b2%d8%a7%d8%b9-%d8%b9%d9%85%d9%84%da%a9%d8%b1%d8%af%db%8c/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "عملگرها و مقدارهای پایه",
-          "slug": "w2-s2-p3",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w2-s2-p3/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 3,
-      "title": "تفکر الگوریتمی و پیچیدگی محاسباتی",
-      "folder": "03-تفکر-الگوریتمی-و-پیچیدگی-محاسباتی",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "متغیر، شرط و حلقه در پایتون",
-          "slug": "w2-s2-p1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w2-s2-p1/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "توضیحاتی درباره پاسخ به تمرین‌ها و فرایند تصحیح خودکار",
-          "slug": "w2-s2-info",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w2-s2-info/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "آزمون‌وخطا و تقریب",
-          "slug": "w2-s2-p2-2",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w2-s2-p2-2/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 4,
-          "title": "حل تمرین و رفع اشکال",
-          "slug": "extra-s1-l",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/extra-s1-l/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 5,
-          "title": "مرور مباحث گذشته",
-          "slug": "w4-s1-p1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w4-s1-p1/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 4,
-      "title": "توابع و مقدارهای پیمایش‌پذیر",
-      "folder": "04-توابع-و-مقدارهای-پیمایش‌پذیر",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "تابع بازگشتی، رشته و متد",
-          "slug": "w4-s2-p2",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w4-s2-p2/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "رشته و تابع بازگشتی",
-          "slug": "w4-s02-p01",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w4-s02-p01/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "چندتایی و لیست",
-          "slug": "w4-s02-p02",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w4-s02-p02/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 4,
-          "title": "مجموعه، دیکشنری و روش‌های پرکاربرد",
-          "slug": "w5-s2-p1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/w5-s2-p1/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 5,
-      "title": "رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده",
-      "folder": "05-رویکرد-ماژولار-در-تفکر-محاسباتی-و-مصورسازی-داده",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "فراخوانی ماژول و کار با اعداد شبه تصادفی",
-          "slug": "%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86%db%8c-%d9%85%d8%a7%da%98%d9%88%d9%84-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%a7%d8%b9%d8%af%d8%a7%d8%af-%d8%b4%d8%a8%d9%87-%d8%aa%d8%b5%d8%a7%d8%af%d9%81",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86%db%8c-%d9%85%d8%a7%da%98%d9%88%d9%84-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%a7%d8%b9%d8%af%d8%a7%d8%af-%d8%b4%d8%a8%d9%87-%d8%aa%d8%b5%d8%a7%d8%af%d9%81/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "محاسبات برداری با کتابخانه numpy",
-          "slug": "%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d8%a7%d8%aa-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-numpy",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d8%a7%d8%aa-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-numpy/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "مصورسازی داده، انتقال پیام، استدلال و تبیین",
-          "slug": "%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87%d8%8c-%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d9%84-%d9%be%db%8c%d8%a7%d9%85%d8%8c-%d8%a7%d8%b3%d8%aa%d8%af%d9%84%d8%a7%d9%84-%d9%88",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87%d8%8c-%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d9%84-%d9%be%db%8c%d8%a7%d9%85%d8%8c-%d8%a7%d8%b3%d8%aa%d8%af%d9%84%d8%a7%d9%84-%d9%88/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 4,
-          "title": "مصورسازی داده با کتابخانه matplotlib",
-          "slug": "%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-matplotlib",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-matplotlib/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 5,
-          "title": "مصورسازی داده با کتابخانه seaborn (بخش اول)",
-          "slug": "%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-seaborn-%d8%a8%d8%ae%d8%b4-%d8%a7%d9%88%d9%84",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-seaborn-%d8%a8%d8%ae%d8%b4-%d8%a7%d9%88%d9%84/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 6,
-          "title": "مصورسازی داده با کتابخانه seaborn (بخش دوم)",
-          "slug": "%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-seaborn-%d8%a8%d8%ae%d8%b4-%d8%af%d9%88%d9%85",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-seaborn-%d8%a8%d8%ae%d8%b4-%d8%af%d9%88%d9%85/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 7,
-          "title": "شبیه‌سازی مونت کارلو",
-          "slug": "%d8%b4%d8%a8%db%8c%d9%87%d8%b3%d8%a7%d8%b2%db%8c-%d9%85%d9%88%d9%86%d8%aa-%da%a9%d8%a7%d8%b1%d9%84%d9%88",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%b4%d8%a8%db%8c%d9%87%d8%b3%d8%a7%d8%b2%db%8c-%d9%85%d9%88%d9%86%d8%aa-%da%a9%d8%a7%d8%b1%d9%84%d9%88/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 8,
-          "title": "تغییر متغیر و استفاده از لگاریتم",
-          "slug": "%d8%aa%d8%ba%db%8c%db%8c%d8%b1-%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d9%88-%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-%d9%84%da%af%d8%a7%d8%b1%db%8c%d8%aa%d9%85",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%aa%d8%ba%db%8c%db%8c%d8%b1-%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d9%88-%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-%d9%84%da%af%d8%a7%d8%b1%db%8c%d8%aa%d9%85/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 9,
-          "title": "توضیحاتی درباره ماهیت داده",
-          "slug": "%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa%db%8c-%d8%af%d8%b1%d8%a8%d8%a7%d8%b1%d9%87-%d9%85%d8%a7%d9%87%db%8c%d8%aa-%d8%af%d8%a7%d8%af%d9%87",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa%db%8c-%d8%af%d8%b1%d8%a8%d8%a7%d8%b1%d9%87-%d9%85%d8%a7%d9%87%db%8c%d8%aa-%d8%af%d8%a7%d8%af%d9%87/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 10,
-          "title": "مشاهده، متغیر و جدول",
-          "slug": "%d9%85%d8%b4%d8%a7%d9%87%d8%af%d9%87%d8%8c-%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d9%88-%d8%ac%d8%af%d9%88%d9%84",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d9%87%d8%8c-%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d9%88-%d8%ac%d8%af%d9%88%d9%84/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 11,
-          "title": "کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)",
-          "slug": "%da%a9%d8%af%d9%86%d9%88%db%8c%d8%b3%db%8c-%d9%85%d8%a7%da%98%d9%88%d9%84%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-%d9%87%d9%88%d8%b4-%d9%85%d8%b5%d9%86%d9%88",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%a9%d8%af%d9%86%d9%88%db%8c%d8%b3%db%8c-%d9%85%d8%a7%da%98%d9%88%d9%84%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-%d9%87%d9%88%d8%b4-%d9%85%d8%b5%d9%86%d9%88/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 6,
-      "title": "پردازش و تبدیل داده با کتابخانه pandas",
-      "folder": "06-پردازش-و-تبدیل-داده-با-کتابخانه-pandas",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده",
-          "slug": "%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d9%85%d8%ad%db%8c%d8%b7-jupyternotebook-%d9%88-jupyterlab-%d8%a8%d8%b1%d8%a7%db%8c-%d8%aa%d8%ad%d9%84%db%8c%d9%84-%d8%af%d8%a7%d8%af%d9%87",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d9%85%d8%ad%db%8c%d8%b7-jupyternotebook-%d9%88-jupyterlab-%d8%a8%d8%b1%d8%a7%db%8c-%d8%aa%d8%ad%d9%84%db%8c%d9%84-%d8%af%d8%a7%d8%af%d9%87/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "ورود داده با فرمت‌های csv و xlsx در پایتون",
-          "slug": "%d9%88%d8%b1%d9%88%d8%af-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%d9%81%d8%b1%d9%85%d8%aa%d9%87%d8%a7%db%8c-csv-%d9%88-xlsx-%d8%af%d8%b1-%d9%be%d8%a7%db%8c%d8%aa%d9%88%d9%86",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%88%d8%b1%d9%88%d8%af-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%d9%81%d8%b1%d9%85%d8%aa%d9%87%d8%a7%db%8c-csv-%d9%88-xlsx-%d8%af%d8%b1-%d9%be%d8%a7%db%8c%d8%aa%d9%88%d9%86/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "آشنایی با امکانات کتابخانه pandas برای پردازش داده‌های جدولی",
-          "slug": "%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-%d8%a7%d9%85%da%a9%d8%a7%d9%86%d8%a7%d8%aa-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-pandas-%d8%a8%d8%b1%d8%a7%db%8c-%d9%be%d8%b1%d8%af%d8%a7",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-%d8%a7%d9%85%da%a9%d8%a7%d9%86%d8%a7%d8%aa-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-pandas-%d8%a8%d8%b1%d8%a7%db%8c-%d9%be%d8%b1%d8%af%d8%a7/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 4,
-          "title": "توضیحات و کار با series",
-          "slug": "%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-series",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-series/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 5,
-          "title": "توضیحات و کار با dataframe",
-          "slug": "%d8%aa%d9%88%d8%b6%d9%8a%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-dataframe",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%aa%d9%88%d8%b6%d9%8a%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-dataframe/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 6,
-          "title": "معرفی و مرور cheatsheet و شروع تحلیل داده",
-          "slug": "%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d9%88-%d9%85%d8%b1%d9%88%d8%b1-cheatsheet-%d9%88-%d8%b4%d8%b1%d9%88%d8%b9-%d8%aa%d8%ad%d9%84%db%8c%d9%84-%d8%af%d8%a7%d8%af%d9%87",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d9%88-%d9%85%d8%b1%d9%88%d8%b1-cheatsheet-%d9%88-%d8%b4%d8%b1%d9%88%d8%b9-%d8%aa%d8%ad%d9%84%db%8c%d9%84-%d8%af%d8%a7%d8%af%d9%87/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 7,
-          "title": "پردازش برداری، چرا و چگونه؟",
-          "slug": "%d9%be%d8%b1%d8%af%d8%a7%d8%b2%d8%b4-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c%d8%8c-%da%86%d8%b1%d8%a7-%d9%88-%da%86%da%af%d9%88%d9%86%d9%87%d8%9f",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%be%d8%b1%d8%af%d8%a7%d8%b2%d8%b4-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c%d8%8c-%da%86%d8%b1%d8%a7-%d9%88-%da%86%da%af%d9%88%d9%86%d9%87%d8%9f/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 8,
-          "title": "توضیحات و کار با groupby, reshaping , pivot tables",
-          "slug": "%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-groupby-reshaping-pivot-tables",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-groupby-reshaping-pivot-tables/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 9,
-          "title": "ادامه با pivot tables، انواع ترکیب داده ها با pandas",
-          "slug": "%d8%a7%d8%af%d8%a7%d9%85%d9%87-%d8%a8%d8%a7-pivot-tables%d8%8c-%d8%a7%d9%86%d9%88%d8%a7%d8%b9-%d8%aa%d8%b1%da%a9%db%8c%d8%a8-%d8%af%d8%a7%d8%af%d9%87-%d9%87%d8%a7-%d8%a8%d8%a7-pandas",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%a7%d8%af%d8%a7%d9%85%d9%87-%d8%a8%d8%a7-pivot-tables%d8%8c-%d8%a7%d9%86%d9%88%d8%a7%d8%b9-%d8%aa%d8%b1%da%a9%db%8c%d8%a8-%d8%af%d8%a7%d8%af%d9%87-%d9%87%d8%a7-%d8%a8%d8%a7-pandas/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 10,
-          "title": "کارگاه حل تمرین – شناخت و بررسی اولیه داده",
-          "slug": "%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%b4%d9%86%d8%a7%d8%ae%d8%aa-%d9%88-%d8%a8%d8%b1%d8%b1%d8%b3%db%8c-%d8%a7%d9%88%d9%84%db%8c%d9%87-%d8%af%d8%a7",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%b4%d9%86%d8%a7%d8%ae%d8%aa-%d9%88-%d8%a8%d8%b1%d8%b1%d8%b3%db%8c-%d8%a7%d9%88%d9%84%db%8c%d9%87-%d8%af%d8%a7/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 11,
-          "title": "کارگاه حل تمرین – مرور مفاهیم pivot_table",
-          "slug": "%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d9%85%d8%b1%d9%88%d8%b1-%d9%85%d9%81%d8%a7%d9%87%db%8c%d9%85-pivot_table",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d9%85%d8%b1%d9%88%d8%b1-%d9%85%d9%81%d8%a7%d9%87%db%8c%d9%85-pivot_table/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 12,
-          "title": "کارگاه حل تمرین – ترکیب داده‌ها",
-          "slug": "%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%aa%d8%b1%da%a9%db%8c%d8%a8-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%aa%d8%b1%da%a9%db%8c%d8%a8-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 13,
-          "title": "کار با داده‌های بانک رفاه ایرانیان (بخش اول)",
-          "slug": "%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%a8%d8%a7%d9%86%da%a9-%d8%b1%d9%81%d8%a7%d9%87-%d8%a7%db%8c%d8%b1%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%a8%d8%ae",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%a8%d8%a7%d9%86%da%a9-%d8%b1%d9%81%d8%a7%d9%87-%d8%a7%db%8c%d8%b1%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%a8%d8%ae/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 14,
-          "title": "کار با داده‌های بانک رفاه ایرانیان (بخش دوم)",
-          "slug": "%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%a8%d8%a7%d9%86%da%a9-%d8%b1%d9%81%d8%a7%d9%87-%d8%a7%db%8c%d8%b1%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%a8%d8%ae-2",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%a8%d8%a7%d9%86%da%a9-%d8%b1%d9%81%d8%a7%d9%87-%d8%a7%db%8c%d8%b1%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%a8%d8%ae-2/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 7,
-      "title": "نظرسنجی میان‌دوره",
-      "folder": "07-نظرسنجی-میان‌دوره",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "نظرسنجی",
-          "slug": "%d9%86%d8%b8%d8%b1%d8%b3%d9%86%d8%ac%db%8c-2",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%86%d8%b8%d8%b1%d8%b3%d9%86%d8%ac%db%8c-2/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 8,
-      "title": "کارگاه مدیریت نسخه‌های کد (git)",
-      "folder": "08-کارگاه-مدیریت-نسخه‌های-کد-(git)",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "گیت چیست و چطور کار می‌کند؟",
-          "slug": "%da%af%db%8c%d8%aa-%da%86%db%8c%d8%b3%d8%aa-%d9%88-%da%86%d8%b7%d9%88%d8%b1-%da%a9%d8%a7%d8%b1-%d9%85%db%8c%da%a9%d9%86%d8%af%d8%9f",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%da%af%db%8c%d8%aa-%da%86%db%8c%d8%b3%d8%aa-%d9%88-%da%86%d8%b7%d9%88%d8%b1-%da%a9%d8%a7%d8%b1-%d9%85%db%8c%da%a9%d9%86%d8%af%d8%9f/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "شاخه و ادغام با گیت",
-          "slug": "%d8%b4%d8%a7%d8%ae%d9%87-%d9%88-%d8%a7%d8%af%d8%ba%d8%a7%d9%85-%d8%a8%d8%a7-%da%af%db%8c%d8%aa",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%b4%d8%a7%d8%ae%d9%87-%d9%88-%d8%a7%d8%af%d8%ba%d8%a7%d9%85-%d8%a8%d8%a7-%da%af%db%8c%d8%aa/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 9,
-      "title": "آشنایی با SQL",
-      "folder": "09-آشنایی-با-SQL",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "معرفی ساختار پایگاه‌های داده، کوئری‌نویسی با زبان SQL در محیط پایتون",
-          "slug": "%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d8%b3%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d9%be%d8%a7%db%8c%da%af%d8%a7%d9%87%d9%87%d8%a7%db%8c-%d8%af%d8%a7%d8%af%d9%87%d8%8c-%da%a9%d9%88%d8%a6%d8%b1%db%8c",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d8%b3%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d9%be%d8%a7%db%8c%da%af%d8%a7%d9%87%d9%87%d8%a7%db%8c-%d8%af%d8%a7%d8%af%d9%87%d8%8c-%da%a9%d9%88%d8%a6%d8%b1%db%8c/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 2,
-          "title": "استخراج و خواندن داده‌ها از دیتابیس",
-          "slug": "%d8%a7%d8%b3%d8%aa%d8%ae%d8%b1%d8%a7%d8%ac-%d9%88-%d8%ae%d9%88%d8%a7%d9%86%d8%af%d9%86-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7-%d8%a7%d8%b2-%d8%af%db%8c%d8%aa%d8%a7%d8%a8%db%8c%d8%b3",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%a7%d8%b3%d8%aa%d8%ae%d8%b1%d8%a7%d8%ac-%d9%88-%d8%ae%d9%88%d8%a7%d9%86%d8%af%d9%86-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7-%d8%a7%d8%b2-%d8%af%db%8c%d8%aa%d8%a7%d8%a8%db%8c%d8%b3/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 3,
-          "title": "شرط‌ها و گروهبندی در SQL",
-          "slug": "%d8%b4%d8%b1%d8%b7%d9%87%d8%a7-%d9%88-%da%af%d8%b1%d9%88%d9%87%d8%a8%d9%86%d8%af%db%8c-%d8%af%d8%b1-sql",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%b4%d8%b1%d8%b7%d9%87%d8%a7-%d9%88-%da%af%d8%b1%d9%88%d9%87%d8%a8%d9%86%d8%af%db%8c-%d8%af%d8%b1-sql/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 4,
-          "title": "محدود کردن خروجی و pagination",
-          "slug": "%d9%85%d8%ad%d8%af%d9%88%d8%af-%da%a9%d8%b1%d8%af%d9%86-%d8%ae%d8%b1%d9%88%d8%ac%db%8c-%d9%88-pagination",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%ad%d8%af%d9%88%d8%af-%da%a9%d8%b1%d8%af%d9%86-%d8%ae%d8%b1%d9%88%d8%ac%db%8c-%d9%88-pagination/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 5,
-          "title": "معرفی انواع join table",
-          "slug": "%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d8%a7%d9%86%d9%88%d8%a7%d8%b9-join-table",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d8%a7%d9%86%d9%88%d8%a7%d8%b9-join-table/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 6,
-          "title": "نحوه کار با داده‌های حجیم و آشنایی با parquet و DockDB",
-          "slug": "%d9%86%d8%ad%d9%88%d9%87-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%ad%d8%ac%db%8c%d9%85-%d9%88-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-parquet",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%86%d8%ad%d9%88%d9%87-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%ad%d8%ac%db%8c%d9%85-%d9%88-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-parquet/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 7,
-          "title": "پارتیشن‌بندی داده‌ parquet",
-          "slug": "%d9%be%d8%a7%d8%b1%d8%aa%db%8c%d8%b4%d9%86%d8%a8%d9%86%d8%af%db%8c-%d8%af%d8%a7%d8%af%d9%87-parquet",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%be%d8%a7%d8%b1%d8%aa%db%8c%d8%b4%d9%86%d8%a8%d9%86%d8%af%db%8c-%d8%af%d8%a7%d8%af%d9%87-parquet/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 8,
-          "title": "حل چند تمرین برای آشنایی بیشتر",
-          "slug": "%d8%ad%d9%84-%da%86%d9%86%d8%af-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%a8%d8%b1%d8%a7%db%8c-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%db%8c%d8%b4%d8%aa%d8%b1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%ad%d9%84-%da%86%d9%86%d8%af-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%a8%d8%b1%d8%a7%db%8c-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%db%8c%d8%b4%d8%aa%d8%b1/",
-          "status": "pending_site_check",
-          "files": []
-        },
-        {
-          "no": 9,
-          "title": "مطالب تکمیلی parquet",
-          "slug": "%d9%85%d8%b7%d8%a7%d9%84%d8%a8-%d8%aa%da%a9%d9%85%db%8c%d9%84%db%8c-parquet",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b7%d8%a7%d9%84%d8%a8-%d8%aa%da%a9%d9%85%db%8c%d9%84%db%8c-parquet/",
-          "status": "pending_site_check",
-          "files": []
-        }
-      ]
-    },
-    {
-      "no": 10,
-      "title": "آمار و تحلیل کسب و کار",
-      "folder": "10-آمار-و-تحلیل-کسب-و-کار",
-      "lessons": [
-        {
-          "no": 1,
-          "title": "اهمیت مفاهیم پایه در آمار",
-          "slug": "%d8%a7%d9%87%d9%85%db%8c%d8%aa-%d9%85%d9%81%d8%a7%d9%87%db%8c%d9%85-%d9%be%d8%a7%db%8c%d9%87-%d8%af%d8%b1-%d8%a2%d9%85%d8%a7%d8%b1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d8%a7%d9%87%d9%85%db%8c%d8%aa-%d9%85%d9%81%d8%a7%d9%87%db%8c%d9%85-%d9%be%d8%a7%db%8c%d9%87-%d8%af%d8%b1-%d8%a2%d9%85%d8%a7%d8%b1/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1MYRkwRKbmDKmhKLzZm_sLBy4Mi0PnX7i/view?usp=sharing",
-          "files": [
-            {
-              "name": "pyda_13-stats-intro-1.pdf",
-              "size": 2353261
-            },
-            {
-              "name": "درس-01-اهمیت-مفاهیم-پایه-در-آمار.html",
-              "size": 12909
-            },
-            {
-              "name": "درس-01-اهمیت-مفاهیم-پایه-در-آمار.md",
-              "size": 1300
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 2,
-          "title": "مطالعه مشاهده‌ای و تجربی",
-          "slug": "%d9%85%d8%b7%d8%a7%d9%84%d8%b9%d9%87-%d9%85%d8%b4%d8%a7%d9%87%d8%af%d9%87%d8%a7%db%8c-%d9%88-%d8%aa%d8%ac%d8%b1%d8%a8%db%8c",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%b7%d8%a7%d9%84%d8%b9%d9%87-%d9%85%d8%b4%d8%a7%d9%87%d8%af%d9%87%d8%a7%db%8c-%d9%88-%d8%aa%d8%ac%d8%b1%d8%a8%db%8c/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1bkwdwvYbIPK2gkfzVQ4pUwMgVwfzervj/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-02-مطالعه-مشاهده‌ای-و-تجربی.html",
-              "size": 3429
-            },
-            {
-              "name": "درس-02-مطالعه-مشاهده‌ای-و-تجربی.md",
-              "size": 609
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 3,
-          "title": "متغیر تصادفی و توزیع آماری",
-          "slug": "%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d8%aa%d8%b5%d8%a7%d8%af%d9%81%db%8c-%d9%88-%d8%aa%d9%88%d8%b2%db%8c%d8%b9-%d8%a2%d9%85%d8%a7%d8%b1%db%8c",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d8%aa%d8%b5%d8%a7%d8%af%d9%81%db%8c-%d9%88-%d8%aa%d9%88%d8%b2%db%8c%d8%b9-%d8%a2%d9%85%d8%a7%d8%b1%db%8c/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1PzE0hUK4VfphlAUxvLVbTPErRA6puiDE/view?usp=sharing",
-          "files": [
-            {
-              "name": "lorenz-curve-gini-index.xlsx",
-              "size": 17937
-            },
-            {
-              "name": "درس-03-متغیر-تصادفی-و-توزیع-آماری.html",
-              "size": 4953
-            },
-            {
-              "name": "درس-03-متغیر-تصادفی-و-توزیع-آماری.md",
-              "size": 819
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 4,
-          "title": "ضرورت شناخت کسب‌وکار و تعریف سیستم اندازه‌گیری (متریک)",
-          "slug": "metric-definition",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/metric-definition/",
-          "duration": null,
-          "video_url": "https://drive.google.com/drive/folders/1AXyXdS1b_DjvSMSJTjP-8p2WMbcnzHFh",
-          "files": [
-            {
-              "name": "درس-04-ضرورت-شناخت-کسب‌وکار-و-تعریف-سیستم-اندازه‌گیری-(متریک).html",
-              "size": 4982
-            },
-            {
-              "name": "درس-04-ضرورت-شناخت-کسب‌وکار-و-تعریف-سیستم-اندازه‌گیری-(متریک).md",
-              "size": 812
-            }
-          ],
-          "books_attached": [
-            "Lean_Analytics_Use_Data_to_Build_a_Better_Startup_Faster_OReilly.pdf"
-          ],
-          "status": "files_collected"
-        },
-        {
-          "no": 5,
-          "title": "معیارهای ارزیابی سیستم اندازه‌گیری (متریک)",
-          "slug": "metric-evaluation",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/metric-evaluation/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1LMWutTZgAkv1y_VuSVHXxG1uGuzIHS2_/view?usp=sharing",
-          "files": [
-            {
-              "name": "Business-Metrics-pyda.pdf",
-              "size": 120481
-            },
-            {
-              "name": "درس-05-معیارهای-ارزیابی-سیستم-اندازه‌گیری-(متریک).html",
-              "size": 5605
-            },
-            {
-              "name": "درس-05-معیارهای-ارزیابی-سیستم-اندازه‌گیری-(متریک).md",
-              "size": 905
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 6,
-          "title": "توزیع نرمال و قضیه حد مرکزی",
-          "slug": "normal-distribution",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/normal-distribution/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1GzmKyON-O3LTXqkzzTFpcxv760U8B1qd/view?usp=sharing",
-          "files": [
-            {
-              "name": "pyda14-normal-dist.zip",
-              "size": 390609
-            },
-            {
-              "name": "درس-06-توزیع-نرمال-و-قضیه-حد-مرکزی.html",
-              "size": 4935
-            },
-            {
-              "name": "درس-06-توزیع-نرمال-و-قضیه-حد-مرکزی.md",
-              "size": 687
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 7,
-          "title": "آزمون فرض و p-value",
-          "slug": "hypothesis-pvalue",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/hypothesis-pvalue/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1n0Vn1gZyWYr9fkBqm23awtaAEOWWaHWh/view?usp=sharing",
-          "files": [
-            {
-              "name": "pyda_15-hypothesis-tests-and-p-value.pdf",
-              "size": 1779948
-            },
-            {
-              "name": "درس-07-آزمون-فرض-و-p-value.html",
-              "size": 4964
-            },
-            {
-              "name": "درس-07-آزمون-فرض-و-p-value.md",
-              "size": 703
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 8,
-          "title": "مقدمه‌ای بر یادگیری آماری",
-          "slug": "stas-learning",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/stas-learning/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1iOw6SmxtbQv-i49nEsX8gjPtQ8b7mjPH/view?usp=sharing",
-          "files": [
-            {
-              "name": "pyda_16-statslearning-intro.pdf",
-              "size": 899372
-            },
-            {
-              "name": "درس-08-مقدمه‌ای-بر-یادگیری-آماری.html",
-              "size": 6488
-            },
-            {
-              "name": "درس-08-مقدمه‌ای-بر-یادگیری-آماری.md",
-              "size": 1108
-            }
-          ],
-          "books_attached": [
-            "An_Introduction_to_Statistical_Learning_with_Applications_in_Python.pdf"
-          ],
-          "status": "files_collected"
-        },
-        {
-          "no": 9,
-          "title": "مدلسازی آماری و تحلیل رگرسیون (۱)",
-          "slug": "regression-1",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/regression-1/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1fdZxAho5jt9MdsK8G1VQTIvHsI6GmtDY/view?usp=sharing",
-          "files": [
-            {
-              "name": "pyda_17-statslearning.pdf",
-              "size": 3755872
-            },
-            {
-              "name": "درس-09-مدلسازی-آماری-و-تحلیل-رگرسیون-(۱).html",
-              "size": 4945
-            },
-            {
-              "name": "درس-09-مدلسازی-آماری-و-تحلیل-رگرسیون-(۱).md",
-              "size": 640
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 10,
-          "title": "مدلسازی آماری و تحلیل رگرسیون (۲)",
-          "slug": "regression-2",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/regression-2/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1c6aI_mWl7XFc3bk1YEuJU3CftGc73b_J/view?usp=sharing",
-          "files": [
-            {
-              "name": "Regression2.zip",
-              "size": 2879975
-            },
-            {
-              "name": "درس-10-مدلسازی-آماری-و-تحلیل-رگرسیون-(۲).html",
-              "size": 4928
-            },
-            {
-              "name": "درس-10-مدلسازی-آماری-و-تحلیل-رگرسیون-(۲).md",
-              "size": 676
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 11,
-          "title": "مقدمه‌ای بر A/B test",
-          "slug": "ab-test-01",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/ab-test-01/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1Oaevx55z1BqCum2zSByuwVCVyWxNHOvQ/view?usp=sharing",
-          "files": [
-            {
-              "name": "Experimental-Ideal-pyda-1405.pdf",
-              "size": 379441
-            },
-            {
-              "name": "درس-11-مقدمه‌ای-بر-AB-test.html",
-              "size": 4995
-            },
-            {
-              "name": "درس-11-مقدمه‌ای-بر-AB-test.md",
-              "size": 669
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 12,
-          "title": "حل مسئله و رگرسیون در A/B Test",
-          "slug": "ab-test-02",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/ab-test-02/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1R1GfuU8ZF6ZBKLULiOE_wlW01dWwc4Jj/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-12-حل-مسئله-و-رگرسیون-در-AB-Test.html",
-              "size": 3432
-            },
-            {
-              "name": "درس-12-حل-مسئله-و-رگرسیون-در-AB-Test.md",
-              "size": 498
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 13,
-          "title": "بررسی نمونه‌های واقعی در A/B Test",
-          "slug": "ab-test-03",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/ab-test-03/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1LOLnn1IYqGmFXd5pl0mTk13zD0RCxg5g/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-13-بررسی-نمونه‌های-واقعی-در-AB-Test.html",
-              "size": 3435
-            },
-            {
-              "name": "درس-13-بررسی-نمونه‌های-واقعی-در-AB-Test.md",
-              "size": 506
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 14,
-          "title": "آشنایی با تحلیل Difference-in-Difference",
-          "slug": "did-method",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/did-method/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1VvfG2h41b89kU5uzKnxRUo01Irq2_3lg/view?usp=sharing",
-          "files": [
-            {
-              "name": "Difference_in_Differences_Lecture_Notes_Final-2.pdf",
-              "size": 322791
-            },
-            {
-              "name": "درس-14-دوره-آموزشی-تحلیل-داده-با-پایتون.md",
-              "size": 410
-            },
-            {
-              "name": "درس-جدید-04-آشنایی-با-تحلیل-Difference-in-Difference.md",
-              "size": 742
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 15,
-          "title": "نمونه‌های واقعی از کاربرد Difference-in-Difference در کسب‌وکار",
-          "slug": "did-business-cases",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/did-business-cases/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/16XFHbumtIQZfNGYnDluLKN-9TOFJlgZi/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-15-دوره-آموزشی-تحلیل-داده-با-پایتون.md",
-              "size": 418
-            },
-            {
-              "name": "درس-جدید-05-نمونه‌های-واقعی-از-کاربرد-Difference-in-Difference-در-کسب‌و‌کار.md",
-              "size": 819
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 16,
-          "title": "رفع اشکال رگرسیون در A/B test",
-          "slug": "project-ab-test-2",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/project-ab-test-2/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/14cWs7PO-XEmafjfCp2BacBh0XYRox2Wm/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-16-دوره-آموزشی-تحلیل-داده-با-پایتون.md",
-              "size": 417
-            },
-            {
-              "name": "درس-جدید-06-رفع-اشکال-رگرسیون-در-AB-test.md",
-              "size": 746
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 17,
-          "title": "رفع اشکال پروژه تحلیل داده‌های فروشگاه اینترنتی Olist",
-          "slug": "project-clinic",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/project-clinic/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/14Zcj1F4i5D9lqPAclTmpKnxHxoud8Hmd/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-17-دوره-آموزشی-تحلیل-داده-با-پایتون.md",
-              "size": 414
-            },
-            {
-              "name": "درس-جدید-07-رفع-اشکال-پروژه-تحلیل-داده‌های-فروشگاه-اینترنتی-Olist.md",
-              "size": 817
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 18,
-          "title": "معرفی پروژه پایانی",
-          "slug": "introduce-final-project",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/introduce-final-project/",
-          "duration": null,
-          "video_url": "https://drive.google.com/file/d/1Rrv6H_QWmh1uQFWU_a-Tdl3Hpcxr8MjX/view?usp=sharing",
-          "files": [
-            {
-              "name": "درس-18-دوره-آموزشی-تحلیل-داده-با-پایتون.md",
-              "size": 423
-            },
-            {
-              "name": "درس-جدید-08-معرفی-پروژه-پایانی.md",
-              "size": 738
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 19,
-          "title": "مدل‌های دسته‌بندی: رگرسیون لجستیک، درخت تصمیم و نزدیک‌ترین k-همسایه",
-          "slug": "classification-models",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/classification-models/",
-          "duration": "1:13:48",
-          "video_url": "https://drive.google.com/file/d/1Gck1EnFs0qIPTc14DcpKGpmV-5gqcBp9/preview",
-          "files": [
-            {
-              "name": "logistic-regression.py",
-              "size": 2583
-            },
-            {
-              "name": "pyda_19-classification.pdf",
-              "size": 2708779
-            },
-            {
-              "name": "درس-جدید-25-مدل‌های-دسته‌بندی--رگرسیون-لجستیک،-درخت-تصمیم-و-نزدیکترین-k-.md",
-              "size": 897
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 20,
-          "title": "یادگیری بدون نظارت: تحلیل مؤلفه‌های اصلی و کاهش ابعاد داده",
-          "slug": "dimensionality-reduction",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/dimensionality-reduction/",
-          "duration": "00:35:54",
-          "video_url": "https://drive.google.com/file/d/1h8Gnh6orD1V0wYGLbwH2SBR2tAH9tuQb/preview",
-          "files": [
-            {
-              "name": "pyda_20_unsupervised_learning_pca_and_dimentionality_reduction.pdf",
-              "size": 1216055
-            },
-            {
-              "name": "درس-جدید-26-یادگیری-بدون-نظارت--تحلیل-مؤلفه‌های-اصلی-و-کاهش-ابعاد-داده.md",
-              "size": 878
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        },
-        {
-          "no": 21,
-          "title": "یادگیری بدون نظارت: خوشه‌بندی",
-          "slug": "clustering",
-          "url": "https://d-learn.ir/courses/pyda01/lesson/clustering/",
-          "duration": "1:16:29",
-          "video_url": "https://drive.google.com/file/d/1h8bO4Y2alwV_7V3nQ7ECec_-p2D-JBqS/preview",
-          "files": [
-            {
-              "name": "Customer-Churn.csv",
-              "size": 131728
-            },
-            {
-              "name": "kmeans-clustering.py",
-              "size": 3561
-            },
-            {
-              "name": "pyda_21-unsupervised-learning-clustering.pdf",
-              "size": 4044310
-            },
-            {
-              "name": "telecom_churn_analytics.ipynb",
-              "size": 16276086
-            },
-            {
-              "name": "درس-جدید-27-یادگیری-بدون-نظارت--خوشه‌بندی.md",
-              "size": 775
-            }
-          ],
-          "books_attached": [],
-          "status": "files_collected"
-        }
-      ]
-    }
-  ],
+  "course": "https://d-learn.ir/courses/pyda/",
   "meta": {
     "generated": "2026-12-16",
     "site_live_check": "pending_relay_key",
@@ -979,6 +7,1012 @@
       "عکس‌صفحه‌های سایت از Drive خوانده شده‌اند؛ دادهٔ زندهٔ سایت پس از رسیدن کلید رله تطبیق می‌شود.",
       "ویدیوها طبق قاعده دانلود نشده‌اند و فقط لینک‌شان ثبت است.",
       "دو کتاب مرجع عمداً از مخزن کنار گذاشته شده‌اند."
-    ]
-  }
+    ],
+    "site_verified_on": "2026-12-17 22:56",
+    "source": "live site fetch (tools/fetch_dlearn.py)",
+    "note": "ساختار ۱۳ بخشی و ۸۱ جلسه‌ای از سایت زنده؛ بخش ۱۰ و ۱۲ و ۱۳ پروژه/نظرسنجی‌اند."
+  },
+  "sections": [
+    {
+      "no": 1,
+      "title": "چشم انداز دوره",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "تحلیل داده چه هست؟ چه نیست؟",
+          "url": "https://d-learn.ir/courses/undefined/lesson/s1-p1-7/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1_InXSV0txQ4-eqNr_gepveh5v4Zg8HGW/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%aa%d8%ad%d9%84%db%8c%d9%84%d8%8c-%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87-%d9%88-%d8%a7%d8%b3%d8%aa%d9%86%d8%aa%d8%a7%d8%ac-%d8%a2%d9%85%d8%a7%d8%b1%db%8c-%d8%a8%d8%b1%d8%b1%d8%b3%db%8c-%db%8c%da%a9/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1pyWvZ5kefoY-b5YgtNF1T9AAF-32QShI/view?usp=sharing",
+          "files": [
+            "pyda_01_event_intro.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "منابعی برای مطالعه بیشتر",
+          "url": "https://d-learn.ir/courses/undefined/lesson/s1-p3-7/",
+          "duration": "",
+          "video_url": null,
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": "مقدمه ای بر کامپیوتر و برنامه نویسی",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "حافظه و پردازش",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w2-s1-p1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1HxnxGMGilVfy6voljbAydxTxvW1Z43qB/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "ساختار سلسله مراتبی و انتزاع عملکردی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%b3%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d8%b3%d9%84%d8%b3%d9%84%d9%87-%d9%85%d8%b1%d8%a7%d8%aa%d8%a8%db%8c-%d9%88-%d8%a7%d9%86%d8%aa%d8%b2%d8%a7%d8%b9-%d8%b9%d9%85%d9%84%da%a9%d8%b1%d8%af%db%8c/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1fJFXvsnMx9cSBRrwoMvpDJaQf6ZZa1eJ/view?usp=sharing",
+          "files": [
+            "pyda_02_computer_intro.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "عملگرها و مقدارهای پایه",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w2-s2-p3/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/18LpyhpxcAQ8ZJ017yMA6rxXIeBxjJr8X/view?usp=sharing",
+          "files": [
+            "pyda_03_python_intro.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "title": "تفکر الگوریتمی و پیچیدگی محاسباتی",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "متغیر، شرط و حلقه در پایتون",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w2-s2-p1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1FGNCGH7WmwyrAUIAgKr5ZYtzzoUmiMx8/view?usp=sharing",
+          "files": [
+            "pyda-intropython.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w2-s2-info/",
+          "duration": "",
+          "video_url": null,
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "آزمون وخطا و تقریب",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w2-s2-p2-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Ao8z4p3nECRMHbafVHJtYGURjBGys5pc/view?usp=sharing",
+          "files": [
+            "pyda_05_approximation_guess__check_algorithms-1.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 4,
+          "title": "حل تمرین و رفع اشکال",
+          "url": "https://d-learn.ir/courses/undefined/lesson/extra-s1-l/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1-B6YCTGx8DPfe3CE-jq5DZ5DGq75Rb5Q/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 5,
+          "title": "مرور مباحث گذشته",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w4-s1-p1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1UKRDL2G4L2MQgp4tHYeOEAqfQjPVfqjr/view?usp=sharing",
+          "files": [
+            "revision.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "title": "توابع و مقدارهای پیمایش پذیر",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "تابع بازگشتی، رشته و متد",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w4-s2-p2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1A9kmKxo5Sm61NG2GC9LSXyQ_u9fqbM94/view?usp=sharing",
+          "files": [
+            "pyda_06_iterables.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "رشته و تابع بازگشتی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w4-s02-p01/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/11z1Tk1sdN6Op_yF-jGLSaRRl3yq1hcCo/view?usp=sharing",
+          "files": [
+            "Stringfunctioan.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "چندتایی و لیست",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w4-s02-p02/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1xRT6Hno6nmnCFG531b9iJqq5jrm_jInl/view?usp=sharing",
+          "files": [
+            "Listtuples.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 4,
+          "title": "مجموعه، دیکشنری و روش های پرکاربرد",
+          "url": "https://d-learn.ir/courses/undefined/lesson/w5-s2-p1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1ru7RSjBANZnEs-k0XhFbBauu49RU_Vza/view?usp=sharing",
+          "files": [
+            "Iterateable.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "title": "رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "فراخوانی ماژول و کار با اعداد شبه تصادفی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86%db%8c-%d9%85%d8%a7%da%98%d9%88%d9%84-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%a7%d8%b9%d8%af%d8%a7%d8%af-%d8%b4%d8%a8%d9%87-%d8%aa%d8%b5%d8%a7%d8%af%d9%81/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1e-WWvQNUX5O0GP297c7QntD9vznkCHCZ/view?usp=sharing",
+          "files": [
+            "Modules.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "محاسبات برداری با کتابخانه numpy",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d8%a7%d8%aa-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-numpy/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1SXTPOVfLUEGFIN3mweKA-Y84WD7Bt13S/view?usp=sharing",
+          "files": [
+            "Numpy.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "مصورسازی داده، انتقال پیام، استدلال و تبیین",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87%d8%8c-%d8%a7%d9%86%d8%aa%d9%82%d8%a7%d9%84-%d9%be%db%8c%d8%a7%d9%85%d8%8c-%d8%a7%d8%b3%d8%aa%d8%af%d9%84%d8%a7%d9%84-%d9%88/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1dnnLrH-4flo8F0d8b0SqYMp5hicL71Md/view?usp=sharing",
+          "files": [
+            "pyda_10-data-visualization-and-reasoning.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 4,
+          "title": "مصورسازی داده با کتابخانه matplotlib",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-matplotlib/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1h7XY6WqnpKmTauWQfkl4xPl4LOFhWVF5/view?usp=sharing",
+          "files": [
+            "Plotting-in-Python-by-matplotlib-pylab.py"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 5,
+          "title": "مصورسازی داده با کتابخانه seaborn (بخش اول)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-seaborn-%d8%a8%d8%ae%d8%b4-%d8%a7%d9%88%d9%84/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1_CjtsiGgSsKgyhEbma90dUdVbxDshzKf/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 6,
+          "title": "مصورسازی داده با کتابخانه seaborn (بخش دوم)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b5%d9%88%d8%b1%d8%b3%d8%a7%d8%b2%db%8c-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-seaborn-%d8%a8%d8%ae%d8%b4-%d8%af%d9%88%d9%85/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/112il_gHnctf6YEENx_bGcdXJdINriEDz/view?usp=sharing",
+          "files": [
+            "seaborn_numpy_showcase.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 7,
+          "title": "شبیه سازی مونت کارلو",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%b4%d8%a8%db%8c%d9%87%d8%b3%d8%a7%d8%b2%db%8c-%d9%85%d9%88%d9%86%d8%aa-%da%a9%d8%a7%d8%b1%d9%84%d9%88/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1F1ol6c8FzY6Sxqqp7BSt1eoN1yTy6DWD/view?usp=sharing",
+          "files": [
+            "pyda_11-monte-carlo-simulation.pdf",
+            "MonteCarlo_area.py"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 8,
+          "title": "تغییر متغیر و استفاده از لگاریتم",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%aa%d8%ba%db%8c%db%8c%d8%b1-%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d9%88-%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-%d9%84%da%af%d8%a7%d8%b1%db%8c%d8%aa%d9%85/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1WTFfxNLSqj49H48T8P7VOlPWMEaBDdZn/view?usp=sharing",
+          "files": [
+            "log_transformation.py"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 9,
+          "title": "توضیحاتی درباره ماهیت داده",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa%db%8c-%d8%af%d8%b1%d8%a8%d8%a7%d8%b1%d9%87-%d9%85%d8%a7%d9%87%db%8c%d8%aa-%d8%af%d8%a7%d8%af%d9%87/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1fRFmpLJtM_Ujx6Oz0cbpZjEp1n3SyY15/view?usp=sharing",
+          "files": [
+            "pyda_12-what-is-data.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 10,
+          "title": "مشاهده، متغیر و جدول",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d9%87%d8%8c-%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d9%88-%d8%ac%d8%af%d9%88%d9%84/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1HI0ZUMaHVz9HWz1AiHlFZwRPagUnPYan/view?usp=sharing",
+          "files": [
+            "insurance_branches_pdata.xlsx"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 11,
+          "title": "کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%a9%d8%af%d9%86%d9%88%db%8c%d8%b3%db%8c-%d9%85%d8%a7%da%98%d9%88%d9%84%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-%d9%87%d9%88%d8%b4-%d9%85%d8%b5%d9%86%d9%88/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1njOgx2Y02bnFTQzzes8BtUfJxwhws3oo/view?usp=sharing",
+          "files": [
+            "irna_search_results.py"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "title": "پردازش و تبدیل داده با کتابخانه pandas",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d9%85%d8%ad%db%8c%d8%b7-jupyternotebook-%d9%88-jupyterlab-%d8%a8%d8%b1%d8%a7%db%8c-%d8%aa%d8%ad%d9%84%db%8c%d9%84-%d8%af%d8%a7%d8%af%d9%87/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1uuO56mvDMcHvxX4a2D8J3YVHSnRopVG7/view?usp=sharing",
+          "files": [
+            "Notebook_intro.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "ورود داده با فرمت های csv و xlsx در پایتون",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%88%d8%b1%d9%88%d8%af-%d8%af%d8%a7%d8%af%d9%87-%d8%a8%d8%a7-%d9%81%d8%b1%d9%85%d8%aa%d9%87%d8%a7%db%8c-csv-%d9%88-xlsx-%d8%af%d8%b1-%d9%be%d8%a7%db%8c%d8%aa%d9%88%d9%86/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1vkSErcjE1UyzoMtkss01EERssBxFmxpR/view?usp=sharing",
+          "files": [
+            "Pandas_pyds1_part12.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-%d8%a7%d9%85%da%a9%d8%a7%d9%86%d8%a7%d8%aa-%da%a9%d8%aa%d8%a7%d8%a8%d8%ae%d8%a7%d9%86%d9%87-pandas-%d8%a8%d8%b1%d8%a7%db%8c-%d9%be%d8%b1%d8%af%d8%a7/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/17_b42ozcjvlLSCJAhGVw2J_WTaWRK8u0/view?usp=sharing",
+          "files": [
+            "Pandas_pyds1_part3.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 4,
+          "title": "توضیحات و کار با series",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-series/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/19uCEUqzs01rS0mo_xW1CiMQ8hzc_7xGx/view?usp=sharing",
+          "files": [
+            "Pandas_pyds_D2_part1.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 5,
+          "title": "توضیحات و کار با dataframe",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%aa%d9%88%d8%b6%d9%8a%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-dataframe/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1JYAauKlpZcB2lu0T-iXKnql3dyK2JQOL/view?usp=sharing",
+          "files": [
+            "Pandas_pyds_D2_part2.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 6,
+          "title": "معرفی و مرور cheatsheet و شروع تحلیل داده",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d9%88-%d9%85%d8%b1%d9%88%d8%b1-cheatsheet-%d9%88-%d8%b4%d8%b1%d9%88%d8%b9-%d8%aa%d8%ad%d9%84%db%8c%d9%84-%d8%af%d8%a7%d8%af%d9%87/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Hn8fGb_FsEMNRQT9reMRPWu2W4uuOOrS/view?usp=sharing",
+          "files": [
+            "Pandas_pyds_D2_part3.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 7,
+          "title": "پردازش برداری، چرا و چگونه؟",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%be%d8%b1%d8%af%d8%a7%d8%b2%d8%b4-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c%d8%8c-%da%86%d8%b1%d8%a7-%d9%88-%da%86%da%af%d9%88%d9%86%d9%87%d8%9f/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1aTwBcqDzvN6VcjwDi9ol45yJs0yt4nMo/view?usp=sharing",
+          "files": [
+            "pyda1405_D3_part1.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 8,
+          "title": "توضیحات و کار با groupby, reshaping , pivot tables",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%aa%d9%88%d8%b6%db%8c%d8%ad%d8%a7%d8%aa-%d9%88-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-groupby-reshaping-pivot-tables/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1iG3tv1hUcUeZjSe4AssxUJGSiNv11xUv/view?usp=sharing",
+          "files": [
+            "pyda1405_D3_part2.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 9,
+          "title": "ادامه با pivot tables، انواع ترکیب داده ها با pandas",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%a7%d8%af%d8%a7%d9%85%d9%87-%d8%a8%d8%a7-pivot-tables%d8%8c-%d8%a7%d9%86%d9%88%d8%a7%d8%b9-%d8%aa%d8%b1%da%a9%db%8c%d8%a8-%d8%af%d8%a7%d8%af%d9%87-%d9%87%d8%a7-%d8%a8%d8%a7-pandas/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1HSaG_cYow12F3fjtvIhAEZn2K4rDNIPQ/view?usp=sharing",
+          "files": [
+            "pyda1405_D3_part3.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 10,
+          "title": "کارگاه حل تمرین – شناخت و بررسی اولیه داده",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%b4%d9%86%d8%a7%d8%ae%d8%aa-%d9%88-%d8%a8%d8%b1%d8%b1%d8%b3%db%8c-%d8%a7%d9%88%d9%84%db%8c%d9%87-%d8%af%d8%a7/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1mSKVV6BVfdF1WchyXlhAUf_MYzlpCweK/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 11,
+          "title": "کارگاه حل تمرین – مرور مفاهیم pivot_table",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d9%85%d8%b1%d9%88%d8%b1-%d9%85%d9%81%d8%a7%d9%87%db%8c%d9%85-pivot_table/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Wew9Usqud-FckGZE4mZvTwnvTKka-F-S/view?usp=sharing",
+          "files": [
+            "Pyda1405_D4_Code.txt"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 12,
+          "title": "کارگاه حل تمرین – ترکیب داده ها",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87-%d8%ad%d9%84-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%aa%d8%b1%da%a9%db%8c%d8%a8-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/13Sv_a2f4YJJlDpONbrfMSRExmxpn15Bh/view?usp=sharing",
+          "files": [
+            "pyda1405_D4.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 13,
+          "title": "کار با داده های بانک رفاه ایرانیان (بخش اول)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%a8%d8%a7%d9%86%da%a9-%d8%b1%d9%81%d8%a7%d9%87-%d8%a7%db%8c%d8%b1%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%a8%d8%ae/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Ev8jGtxzLrf1ncc1C63JDtBhDdcVNMpQ/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 14,
+          "title": "کار با داده های بانک رفاه ایرانیان (بخش دوم)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%a8%d8%a7%d9%86%da%a9-%d8%b1%d9%81%d8%a7%d9%87-%d8%a7%db%8c%d8%b1%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%a8%d8%ae-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1ZlpOs4sqAFMwK6Pc338ED0LMIveiQTVs/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "title": "نظرسنجی میان دوره",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "نظرسنجی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%86%d8%b8%d8%b1%d8%b3%d9%86%d8%ac%db%8c-2/",
+          "duration": "",
+          "video_url": null,
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "title": "کارگاه مدیریت نسخه های کد (git)",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "گیت چیست و چطور کار می کند؟",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%da%af%db%8c%d8%aa-%da%86%db%8c%d8%b3%d8%aa-%d9%88-%da%86%d8%b7%d9%88%d8%b1-%da%a9%d8%a7%d8%b1-%d9%85%db%8c%da%a9%d9%86%d8%af%d8%9f/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1a5IXrqwsAbQhKa1WjOncjcfx92H8sUdf/view?usp=sharing",
+          "files": [
+            "Git.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "شاخه و ادغام با گیت",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%b4%d8%a7%d8%ae%d9%87-%d9%88-%d8%a7%d8%af%d8%ba%d8%a7%d9%85-%d8%a8%d8%a7-%da%af%db%8c%d8%aa/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1-dLE0zpGUy8OvL2DBEM2K58Je0qCckFa/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "title": "آشنایی با SQL",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d8%b3%d8%a7%d8%ae%d8%aa%d8%a7%d8%b1-%d9%be%d8%a7%db%8c%da%af%d8%a7%d9%87%d9%87%d8%a7%db%8c-%d8%af%d8%a7%d8%af%d9%87%d8%8c-%da%a9%d9%88%d8%a6%d8%b1%db%8c/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1ezXZe7oyMJiKntv34RwQrfFwvbixkDW5/view?usp=sharing",
+          "files": [
+            "Data-Representation-·-آشنایی-با-SQL.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "استخراج و خواندن داده ها از دیتابیس",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%a7%d8%b3%d8%aa%d8%ae%d8%b1%d8%a7%d8%ac-%d9%88-%d8%ae%d9%88%d8%a7%d9%86%d8%af%d9%86-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7-%d8%a7%d8%b2-%d8%af%db%8c%d8%aa%d8%a7%d8%a8%db%8c%d8%b3/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/18ssiamCYjHvGNOUjeUt7hR9kL1QjSKKz/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "شرط ها و گروهبندی در SQL",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%b4%d8%b1%d8%b7%d9%87%d8%a7-%d9%88-%da%af%d8%b1%d9%88%d9%87%d8%a8%d9%86%d8%af%db%8c-%d8%af%d8%b1-sql/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1gR1uCfPmOKMgu5cuFObyAmV5pzcsbDeC/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 4,
+          "title": "محدود کردن خروجی و pagination",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%ad%d8%af%d9%88%d8%af-%da%a9%d8%b1%d8%af%d9%86-%d8%ae%d8%b1%d9%88%d8%ac%db%8c-%d9%88-pagination/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1N-avGZLm6gV_lfWFpqBPjdLqqnZHK--u/view?usp=sharing",
+          "files": [
+            "Data-Representation-·-آشنایی-با-SQL.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 5,
+          "title": "معرفی انواع join table",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b9%d8%b1%d9%81%db%8c-%d8%a7%d9%86%d9%88%d8%a7%d8%b9-join-table/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Wx_UZo58G4CdfKM2j-RWBbJS6JGYDTrU/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 6,
+          "title": "نحوه کار با داده های حجیم و آشنایی با parquet و DockDB",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%86%d8%ad%d9%88%d9%87-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%ad%d8%ac%db%8c%d9%85-%d9%88-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-parquet/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1DTMX9tIGE-I_cHCfG3OqiI4nFZa0ofaA/view?usp=sharing",
+          "files": [
+            "parquet_workshop.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 7,
+          "title": "نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%86%d8%ad%d9%88%d9%87-%da%a9%d8%a7%d8%b1-%d8%a8%d8%a7-%d8%af%d8%a7%d8%af%d9%87%d9%87%d8%a7%db%8c-%d8%ad%d8%ac%db%8c%d9%85-%d9%88-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%d8%a7-parquet-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1DTMX9tIGE-I_cHCfG3OqiI4nFZa0ofaA/view?usp=sharing",
+          "files": [
+            "parquet_workshop.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 8,
+          "title": "پارتیشن بندی داده parquet",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%be%d8%a7%d8%b1%d8%aa%db%8c%d8%b4%d9%86%d8%a8%d9%86%d8%af%db%8c-%d8%af%d8%a7%d8%af%d9%87-parquet/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1-QLcQEQbcHJZG8K3o84iX5MYCFYWy8B0/view?usp=sharing",
+          "files": [
+            "Parquet_lesson_materials.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 9,
+          "title": "حل چند تمرین برای آشنایی بیشتر",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%ad%d9%84-%da%86%d9%86%d8%af-%d8%aa%d9%85%d8%b1%db%8c%d9%86-%d8%a8%d8%b1%d8%a7%db%8c-%d8%a2%d8%b4%d9%86%d8%a7%db%8c%db%8c-%d8%a8%db%8c%d8%b4%d8%aa%d8%b1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1h3zN0h0Ywsd3ep_YAdIId3j8DTIZoLXh/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 10,
+          "title": "مطالب تکمیلی parquet",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b7%d8%a7%d9%84%d8%a8-%d8%aa%da%a9%d9%85%db%8c%d9%84%db%8c-parquet/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1KOCZdM2gOn-hh0fpXXTQbC0bMM_SfRy1/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 11,
+          "title": "مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/pandas-sql-polars-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/13EEHpHyCzOglqUIYCAL2JyW1k_M9BaV-/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 12,
+          "title": "مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/pandas-sql-polars/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1rNzzam1zm_QRrOQv0V5jPDi6No1M79Vm/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "title": "پروژه میان دوره",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist",
+          "url": "https://d-learn.ir/courses/undefined/lesson/project-clinic/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/14Zcj1F4i5D9lqPAclTmpKnxHxoud8Hmd/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "title": "آمار و تحلیل کسب و کار",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "اهمیت مفاهیم پایه در آمار",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d8%a7%d9%87%d9%85%db%8c%d8%aa-%d9%85%d9%81%d8%a7%d9%87%db%8c%d9%85-%d9%be%d8%a7%db%8c%d9%87-%d8%af%d8%b1-%d8%a2%d9%85%d8%a7%d8%b1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1MYRkwRKbmDKmhKLzZm_sLBy4Mi0PnX7i/view?usp=sharing",
+          "files": [
+            "pyda_13-stats-intro-1.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 2,
+          "title": "مطالعه مشاهده ای و تجربی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%b7%d8%a7%d9%84%d8%b9%d9%87-%d9%85%d8%b4%d8%a7%d9%87%d8%af%d9%87%d8%a7%db%8c-%d9%88-%d8%aa%d8%ac%d8%b1%d8%a8%db%8c/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1bkwdwvYbIPK2gkfzVQ4pUwMgVwfzervj/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 3,
+          "title": "متغیر تصادفی و توزیع آماری",
+          "url": "https://d-learn.ir/courses/undefined/lesson/%d9%85%d8%aa%d8%ba%db%8c%d8%b1-%d8%aa%d8%b5%d8%a7%d8%af%d9%81%db%8c-%d9%88-%d8%aa%d9%88%d8%b2%db%8c%d8%b9-%d8%a2%d9%85%d8%a7%d8%b1%db%8c/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1PzE0hUK4VfphlAUxvLVbTPErRA6puiDE/view?usp=sharing",
+          "files": [
+            "lorenz-curve-gini-index.xlsx"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 4,
+          "title": "ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/metric-definition/",
+          "duration": "",
+          "video_url": "https://drive.google.com/drive/folders/1AXyXdS1b_DjvSMSJTjP-8p2WMbcnzHFh",
+          "files": [
+            "Lean_Analytics_Use_Data_to_Build_a_Better_Startup_Faster_OReilly.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 5,
+          "title": "معیارهای ارزیابی سیستم اندازه گیری (متریک)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/metric-evaluation/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1LMWutTZgAkv1y_VuSVHXxG1uGuzIHS2_/view?usp=sharing",
+          "files": [
+            "Business-Metrics-pyda.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 6,
+          "title": "توزیع نرمال و قضیه حد مرکزی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/normal-distribution/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1GzmKyON-O3LTXqkzzTFpcxv760U8B1qd/view?usp=sharing",
+          "files": [
+            "pyda14-normal-dist.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 7,
+          "title": "آزمون فرض و p-value",
+          "url": "https://d-learn.ir/courses/undefined/lesson/hypothesis-pvalue/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1n0Vn1gZyWYr9fkBqm23awtaAEOWWaHWh/view?usp=sharing",
+          "files": [
+            "pyda_15-hypothesis-tests-and-p-value.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 8,
+          "title": "مقدمه ای بر یادگیری آماری",
+          "url": "https://d-learn.ir/courses/undefined/lesson/stas-learning/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1iOw6SmxtbQv-i49nEsX8gjPtQ8b7mjPH/view?usp=sharing",
+          "files": [
+            "pyda_16-statslearning-intro.pdf",
+            "An_Introduction_to_Statistical_Learning_with_Applications_in_Python.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 9,
+          "title": "مدلسازی آماری و تحلیل رگرسیون (۱)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/regression-1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1fdZxAho5jt9MdsK8G1VQTIvHsI6GmtDY/view?usp=sharing",
+          "files": [
+            "pyda_17-statslearning.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 10,
+          "title": "نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار",
+          "url": "https://d-learn.ir/courses/undefined/lesson/did-business-cases/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/16XFHbumtIQZfNGYnDluLKN-9TOFJlgZi/view?usp=sharing",
+          "files": [
+            "UBER-Express-3.xlsx"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 11,
+          "title": "مدلسازی آماری و تحلیل رگرسیون (۲)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/regression-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1c6aI_mWl7XFc3bk1YEuJU3CftGc73b_J/view?usp=sharing",
+          "files": [
+            "Regression2.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 12,
+          "title": "مقدمه ای بر A B test",
+          "url": "https://d-learn.ir/courses/undefined/lesson/ab-test-01/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Oaevx55z1BqCum2zSByuwVCVyWxNHOvQ/view?usp=sharing",
+          "files": [
+            "Experimental-Ideal-pyda-1405.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 13,
+          "title": "حل مسئله و رگرسیون در A B Test",
+          "url": "https://d-learn.ir/courses/undefined/lesson/ab-test-02/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1R1GfuU8ZF6ZBKLULiOE_wlW01dWwc4Jj/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 14,
+          "title": "بررسی نمونه های واقعی در A B Test",
+          "url": "https://d-learn.ir/courses/undefined/lesson/ab-test-03/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1LOLnn1IYqGmFXd5pl0mTk13zD0RCxg5g/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 15,
+          "title": "آشنایی با تحلیل Difference-in-Difference",
+          "url": "https://d-learn.ir/courses/undefined/lesson/did-method/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1VvfG2h41b89kU5uzKnxRUo01Irq2_3lg/view?usp=sharing",
+          "files": [
+            "Difference_in_Differences_Lecture_Notes_Final-2.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 16,
+          "title": "رفع اشکال رگرسیون در A B test",
+          "url": "https://d-learn.ir/courses/undefined/lesson/project-ab-test-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/14cWs7PO-XEmafjfCp2BacBh0XYRox2Wm/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 17,
+          "title": "مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه",
+          "url": "https://d-learn.ir/courses/undefined/lesson/classification-models/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Gck1EnFs0qIPTc14DcpKGpmV-5gqcBp9/view?usp=sharing",
+          "files": [
+            "pyda_19-classification.pdf",
+            "logistic-regression.py"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 18,
+          "title": "یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده",
+          "url": "https://d-learn.ir/courses/undefined/lesson/dimensionality-reduction/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1h8Gnh6orD1V0wYGLbwH2SBR2tAH9tuQb/view?usp=sharing",
+          "files": [
+            "pyda_20_unsupervised_learning_pca_and_dimentionality_reduction.pdf"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 19,
+          "title": "یادگیری بدون نظارت خوشه بندی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/clustering/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1h8bO4Y2alwV_7V3nQ7ECec_-p2D-JBqS/view?usp=sharing",
+          "files": [
+            "pyda_21-unsupervised-learning-clustering.pdf",
+            "kmeans-clustering.py"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 20,
+          "title": "کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/telecom-churn-1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1KYh518KOC8BlXKnnPSi4m3fAPYDhv637/view?usp=sharing",
+          "files": [
+            "Customer-Churn.csv",
+            "telecom_churn_analytics.ipynb"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 21,
+          "title": "کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/telecom-churn-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1nMlYhTo9hmRdrQkbgNzoZpMaA_sMvr7C/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 22,
+          "title": "داستان گویی با داده (بخش اول)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/pyda-storytelling-1/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1uKf35E981bqTvATOJ8CYriK0w-NgFkcj/view?usp=sharing",
+          "files": [
+            "Data_Storytelling_FA.zip"
+          ],
+          "books_attached": [],
+          "status": "site_verified"
+        },
+        {
+          "no": 23,
+          "title": "داستان گویی با داده (بخش دوم)",
+          "url": "https://d-learn.ir/courses/undefined/lesson/pyda-storytelling-2/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1vkArwfX6mYapHBl_K8yHzM2pxixwE1hf/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "title": "پروژه پایانی",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن",
+          "url": "https://d-learn.ir/courses/undefined/lesson/introduce-final-project/",
+          "duration": "",
+          "video_url": "https://drive.google.com/file/d/1Rrv6H_QWmh1uQFWU_a-Tdl3Hpcxr8MjX/view?usp=sharing",
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "title": "نظرسنجی پایان دوره",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "نظرسنجی",
+          "url": "https://d-learn.ir/courses/undefined/lesson/pyda-final/",
+          "duration": "",
+          "video_url": null,
+          "files": [],
+          "books_attached": [],
+          "status": "site_verified"
+        }
+      ]
+    }
+  ]
 }
