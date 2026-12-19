@@ -1,0 +1,4766 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/05/01/">
+      
+      
+        <link rel="prev" href="../../04/04/">
+      
+      
+        <link rel="next" href="../02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyda_07-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۴ «pyda_07 - modules»: عنوان، ستون‌های پیمانه‌نویسی و مسئلهٔ شاخص تودهٔ بدنی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_07-modules_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۵–۱۱ «pyda_07 - modules»: از برنامهٔ تک‌فایلی به برنامه‌نویسی پیمانه‌ای و مستندسازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_07-modules-pep-8-zen-of-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۲–۱۶ «pyda_07 - modules»: کتابخانه‌های دیگران، PEP-8 و Zen of Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_08-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۵ «pyda_08 - random»: عدد تصادفی، توزیع و عدد شبه‌تصادفی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_08-random_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۱۰ «pyda_08 - random»: دو الگوریتم تولید عدد شبه‌تصادفی و دورهٔ تکرار
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_08-random-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۵ «pyda_08 - random»: کتابخانهٔ random در پایتون و مسئلهٔ مضرب ۷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmimodulepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد bmiModule.py، خط‌های ۱–۲۴: ماژول شاخص تودهٔ بدنی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathmodulepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد mathModule.py، خط‌های ۲–۴۳: ماژول ریاضی با جست‌وجوی دوبخشی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۱–۱۰: اجرای فایل ماژول پیش از import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-import-attribute-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۱۲–۲۹: فراخوانی ماژول با import و دسترسی به attribute و method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-mathmodule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۳۱–۳۸: ماژول mathModule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-math-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۳۹–۶۵: کتابخانهٔ استاندارد math و شکل‌های مختلف import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۶۷–۸۸: مسیر کاری، نصب کتابخانه و زمان‌گیری با time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmi-code-bodypy-bmi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد bmi code body.py، خط‌های ۱–۲۰: حل مسئلهٔ BMI با استفاده از ماژول
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-pseudorandom-numberpy-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Generating Pseudorandom Number.py، خط‌های ۱–۲۳: متدهای کتابخانهٔ random
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-pseudorandom-numberpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Generating Pseudorandom Number.py، خط‌های ۲۹–۴۳: روش تحلیلی مسئلهٔ مضرب ۷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-pseudorandom-numberpy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Generating Pseudorandom Number.py، خط‌های ۴۶–۷۶: دو نسخهٔ شبیه‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyda_07-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۴ «pyda_07 - modules»: عنوان، ستون‌های پیمانه‌نویسی و مسئلهٔ شاخص تودهٔ بدنی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_07-modules_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۵–۱۱ «pyda_07 - modules»: از برنامهٔ تک‌فایلی به برنامه‌نویسی پیمانه‌ای و مستندسازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_07-modules-pep-8-zen-of-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۲–۱۶ «pyda_07 - modules»: کتابخانه‌های دیگران، PEP-8 و Zen of Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_08-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۵ «pyda_08 - random»: عدد تصادفی، توزیع و عدد شبه‌تصادفی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_08-random_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۱۰ «pyda_08 - random»: دو الگوریتم تولید عدد شبه‌تصادفی و دورهٔ تکرار
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyda_08-random-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۵ «pyda_08 - random»: کتابخانهٔ random در پایتون و مسئلهٔ مضرب ۷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmimodulepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد bmiModule.py، خط‌های ۱–۲۴: ماژول شاخص تودهٔ بدنی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathmodulepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد mathModule.py، خط‌های ۲–۴۳: ماژول ریاضی با جست‌وجوی دوبخشی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۱–۱۰: اجرای فایل ماژول پیش از import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-import-attribute-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۱۲–۲۹: فراخوانی ماژول با import و دسترسی به attribute و method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-mathmodule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۳۱–۳۸: ماژول mathModule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-math-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۳۹–۶۵: کتابخانهٔ استاندارد math و شکل‌های مختلف import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modluespy-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Modlues.py، خط‌های ۶۷–۸۸: مسیر کاری، نصب کتابخانه و زمان‌گیری با time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bmi-code-bodypy-bmi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد bmi code body.py، خط‌های ۱–۲۰: حل مسئلهٔ BMI با استفاده از ماژول
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-pseudorandom-numberpy-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Generating Pseudorandom Number.py، خط‌های ۱–۲۳: متدهای کتابخانهٔ random
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-pseudorandom-numberpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Generating Pseudorandom Number.py، خط‌های ۲۹–۴۳: روش تحلیلی مسئلهٔ مضرب ۷
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-pseudorandom-numberpy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد Generating Pseudorandom Number.py، خط‌های ۴۶–۷۶: دو نسخهٔ شبیه‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="01">جلسهٔ 01 — فراخوانی ماژول و کار با اعداد شبه تصادفی<a class="headerlink" href="#01" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده (بخش ۵ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1e-WWvQNUX5O0GP297c7QntD9vznkCHCZ/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Modules.zip — شامل دو فایل اسلاید «pyda_07 - modules.pdf» و «pyda_08 - random.pdf» و پنج فایل کد: Modlues.py، bmiModule.py، mathModule.py، bmi code body.py و Generating Pseudorandom Number.py</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل‌های جلسه نوشته شده است: دو فایل اسلاید «pyda_07 - modules» (۱۶ اسلاید) و «pyda_08 - random» (۱۵ اسلاید) و پنج فایل کد داخل Modules.zip. برای این جلسه رونوشت متنی slides-txt موجود نیست و مبنای نقل، لایهٔ pdftotext اسلایدهاست؛ متن قابل استخراج اسلاید ۱۳ «pyda_07» تنها پانویس آن است و در جای خود مشخص شده. ارجاع اسلایدها با شمارهٔ صفحه (همان شمارهٔ اسلاید) و ارجاع کدها با «نام فایل + شمارهٔ خط» است.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>بخش نخست جلسه با مسئلهٔ شاخص تودهٔ بدنی (BMI) آغاز می‌شود: فرمول BMI = وزن بر مجذور قد و جدول پنج وضعیت وزن از Severely Underweight تا Obese، همراه با نمونهٔ ورودی/خروجی در قالب دیکشنری (اسلایدهای ۳ و ۴ «pyda_07 - modules»).</li>
+<li>اشکال روش تک‌فایلی که همهٔ اجزا را در فضای گلوبال نگه می‌دارد، در دو محور بیان می‌شود: خوانایی پایین (Readability) و دشواری یافتن منشأ خطا (Maintainability) (اسلایدهای ۵ و ۶ «pyda_07 - modules»).</li>
+<li>راه‌حل، برنامه‌نویسی پیمانه‌ای (Modular Programming) است: تقسیم برنامه به قطعات با ورودی/خروجی مشخص و فراخوانی آن‌ها در بدنهٔ اصلی؛ این قطعات را می‌توان در فایل جداگانه به‌صورت ماژول ذخیره و با import فراخوانی کرد؛ اما بدون مستندسازی (Documentation) این مزیت کامل نمی‌شود (اسلایدهای ۷ تا ۱۱ «pyda_07 - modules»).</li>
+<li>در پایتون با اجرای فایل ماژول، import، دسترسی به attribute و method، تابع help، شکل‌های import ... as و from ... import (و از math import *)، تنظیم مسیر کاری با os و اشارهٔ کوتاه به نصب کتابخانه با pip/conda آشنا می‌شویم (فایل Modlues.py).</li>
+<li>دو ماژول bmiModule.py و mathModule.py با docstring نوشته شده‌اند و در فایل bmi code body.py تابع condition_find مسئلهٔ BMI را با فراخوانی همان ماژول حل می‌کند.</li>
+<li>بخش دوم جلسه به تولید اعداد شبه‌تصادفی می‌پردازد: تعریف عدد تصادفی، توزیع یکنواخت پرتاب تاس (برای هر رو ۱۶.۶۷٪)، قطعی بودن کامپیوتر و تعریف عدد شبه‌تصادفی (اسلایدهای ۲ تا ۴ «pyda_08 - random»).</li>
+<li>روش سخت‌افزاری تولید اعداد تصادفی هزینه‌بر، کند و فاقد قابلیت بازتولید (Reproducibility) است و مفهوم seed به‌عنوان اولین ورودیِ تعیین‌کنندهٔ خروجی معرفی می‌شود؛ سپس دو الگوریتم نرم‌افزاری «ارقام میانی مربع» و «همنوایی خطی» معرفی و مسئلهٔ دورهٔ تکرار طرح می‌شود (اسلایدهای ۵ تا ۱۰ «pyda_08 - random»).</li>
+<li>توابع تولید اعداد شبه‌تصادفی در پایتون در کتابخانهٔ random است: seed، choice، choices، sample، randint و random (اسلاید ۱۱ «pyda_08 - random» و Generating Pseudorandom Number.py، خط‌های ۱ تا ۲۳).</li>
+<li>مسئلهٔ احتمال «دست‌کم دو مضرب ۷ در هفت انتخاب تصادفی از بازهٔ 1000 تا 20000» با سه رویکرد حل می‌شود: تحلیلی با خروجی 0.26359735168355114، شبیه‌سازی با خروجی 0.26815 و محاسبهٔ سرانگشتی با خروجی 0.2635138663069198 (اسلایدهای ۱۲ تا ۱۵ «pyda_08 - random» و Generating Pseudorandom Number.py، خط‌های ۲۹ تا ۷۶).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="pyda_07-modules">اسلایدهای ۱–۴ «pyda_07 - modules»: عنوان، ستون‌های پیمانه‌نویسی و مسئلهٔ شاخص تودهٔ بدنی<a class="headerlink" href="#pyda_07-modules" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱ عنوان جلسه را با معادل انگلیسی «Modular Programming» نشان می‌دهد: «برنامه‌نویسی پیمانه‌ای و کتابخانه» به همراه نام مدرس، علیرضا کدیور. اسلاید ۲ سه واژهٔ کلیدی «Modularity»، «Documentation» و «Efficient Coding» را کنار هم می‌آورد (فقط نام برده شده).</p>
+<p>اسلاید ۳ صورت مسئلهٔ اصلی این بخش را می‌دهد: «شاخص توده بدنی Body Mass Index شاخصی برای مقایسه وزن و قد یک فرد است تا در آن وضعیت وزن فرد با توجه به قدش به صورت زیر محاسبه میشود»؛ فرمول اسلاید BMI برابر نسبت وزن (weight) به مجذور قد (height²) است. سپس اسلاید توضیح می‌دهد: «اگرچه وضعیت اضافه وزن فرد تنها با توجه به مقدار BMI تعیین نمیشود و عواملی مانند قومیت، سن و جنس نیز در آن موثرند، برای ساده کردن مسئله وضعیت اضافه وزن فرد را مطابق جدول زیر تنها تابعی از BMI وی فرض میکنیم»:</p>
+<table>
+<thead>
+<tr>
+<th>BMI (kg/m²)</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bmi &lt; 16.5</td>
+<td>Severely Underweight</td>
+</tr>
+<tr>
+<td>16.5 &lt;= bmi &lt; 18.5</td>
+<td>Underweight</td>
+</tr>
+<tr>
+<td>18.5 &lt;= bmi &lt; 25</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>25 &lt;= bmi &lt; 30</td>
+<td>Overweight</td>
+</tr>
+<tr>
+<td>30 &lt;= bmi</td>
+<td>Obese</td>
+</tr>
+</tbody>
+</table>
+<p>متن مسئله در ادامهٔ همان اسلاید چنین است: «قد و وزن تعدادی از افراد در یک دیکشنری به پوند و اینچ داده شده است. برنامهای بنویسید که وضعیت افراد را در یک دیکشنری دریافت کند و افرادی که در هر یک از شرایط قرار میگیرند را در یک دیکشنری گزارش کند. نمونهای از ورودی و خروجی مورد نظر در صفحه بعد آمده است.»</p>
+<p>اسلاید ۴ همین نمونهٔ ورودی/خروجی را نشان می‌دهد: ورودی bioinfo با سه کلید name (هفت نام از prsn1 تا prsn7)، height (هفت قد اینچی: 65، 70، 63، 62، 58، 56، 68) و weight (هفت وزن پوندی: 175، 172، 135، 140، 125، 134، 171)؛ و خروجی مورد نظر conditions که افراد را زیر کلید وضعیت‌ها دسته‌بندی می‌کند: Overweight برای prsn1، prsn4، prsn5 و prsn7؛ Normal برای prsn2 و prsn3؛ و Obese برای prsn6.</p>
+<h3 id="pyda_07-modules_1">اسلایدهای ۵–۱۱ «pyda_07 - modules»: از برنامهٔ تک‌فایلی به برنامه‌نویسی پیمانه‌ای و مستندسازی<a class="headerlink" href="#pyda_07-modules_1" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۵ یک روش برای حل این مسئله را معرفی می‌کند: «نوشتن تمامی اجزای مورد نیاز متن برنامه در یک فایل و تعریف متغیرها هر زمان به آنها نیاز پیدا کردیم در (فضای گلوبال) برنامه است» و در پایان می‌پرسد: «این روش چه اشکالاتی دارد؟». اسلاید ۶ همان طرح را با دو پاسخ تکرار می‌کند:</p>
+<ul>
+<li>«این برنامهنویسی طولانی، سخت‌خوان و سخت‌فهم است. در حالیکه یک برنامه باید تا حد امکان ساده باشد چراکه در غیر این صورت امکان کاری تیمی وجود نخواهد داشت (Readability.)»</li>
+<li>«در صورت بروز اشکال، شناسایی منشأ و برطرف کردن آن نیازمند آزمون و خطای زیادی است چون منشأهای بروز خطا در آن تا حد امکان محدود نشده است (Maintainability.)»</li>
+</ul>
+<p>اسلاید ۷ ایدهٔ راه‌حل را می‌دهد: «برای حل این مشکلات ایده‌ای تحت عنوان برنامه‌نویسی پیمانه‌ای (Modular Programming) توسعه پیدا کرده است.» طبق تعریف اسلاید، «در برنامهنویسی پیمانهای، برنامه به قطعاتی با کارایی مشخص با ورودی و خروجی تعیینشده مانند A، B و C تقسیم میشود و بدنۀ اصلی متن برنامه (Body of Code) با فراخوانی آنها و اتصال ورودی‌ها و خروجی‌هایشان به یکدیگر نوشته میشود.» مزیت‌هایی که اسلاید برمی‌شمارد: «این شیوه از پیچیدگی برنامه میکاهد و آن را ساده میکند و از بازنویسی فرایندها و تکرار آنها در برنامه جلوگیری میکند و بدین ترتیب منشأهای بروز خطا را محدود می‌کند و تعمیرپذیری آن را امکانپذیرتر میکند.» و تأکید پایانی: «فراموش نکنید سادگی و قابل فهم بودن برنامه کامپیوتری به خودی خود حائز اهمیت است و پرداختن به آن در برنامهنویسی موضوعیت دارد.»</p>
+<p>اسلاید ۸ این قطعات را به فایل جداگانه پیوند می‌زند: «شما میتوانید قطعات ابتدایی برنامه مانند A، B و C را در قالب فایلهای جداگانه ذخیره کنید و تحت عنوان یک کتابخانه یا ماژول (Module) در برنامه فراخوانی یا import کنیم تا همۀ امکانات آن مانند یکباره در دسترس قرار گیرد.»</p>
+<p>اسلایدهای ۹ و ۱۰ پیامد این رویکرد را می‌گویند: «رویکرد پیمانه‌ای در برنامهنویسی، امکان رشد و توسعه برنامه را به صورت فردی و به طریق اولی به صورت تیمی فراهم میکند.» و اسلاید ۱۰ همین جمله را با اشارهٔ «البته یک شرط هم دارد …» تکرار می‌کند. اسلاید ۱۱ آن شرط را روشن می‌کند: «استفاده از رویکرد پیمانهای بدون مستندسازی (Documentation) مزیت لازم را ایجاد نمیکند و به رشد و توسعه و دست به دست شدن برنامه منتهی نمیشود.»</p>
+<h3 id="pyda_07-modules-pep-8-zen-of-python">اسلایدهای ۱۲–۱۶ «pyda_07 - modules»: کتابخانه‌های دیگران، PEP-8 و Zen of Python<a class="headerlink" href="#pyda_07-modules-pep-8-zen-of-python" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۲ با عنوان «استفاده از ماژولها و کتابخانههایی که دیگران نوشتهاند!» یک ابر واژه از نام کتابخانه‌ها نشان می‌دهد؛ در مرکز آن واژهٔ Python و در پیرامون آن نام‌هایی مانند scrapy، math، utils، pandas، numpy، seaborn، stats، scales، grid و matplot دیده می‌شود (فقط نام برده شده).</p>
+<p>متن قابل استخراج اسلاید ۱۳ تنها پانویس «آموزش مقدماتی علوم داده با پایتون» است؛ (متن این اسلاید در دسترس نیست) و محتوای اصلی آن در استخراج متنی نیامده است.</p>
+<p>اسلاید ۱۴ به سبک‌نویسی می‌پردازد: «به این نمونه برنامه توجه کنید. تعدادی از توصیههای PEP-8 در آن رعایت نشده و باعث ناخوانایی شده است. میتوانید حدس بزنید چه مواردی؟» (برنامهٔ نمونهٔ مورد اشاره در استخراج متنی نیامده است). اسلاید ۱۵ نسخهٔ اصلاح‌شده را معرفی می‌کند: «این برنامه همان کار برنامه قبلی را اما با رعایت توصیههای PEP-8 انجام میدهد و خوانا و قابل فهمتر است. چه تفاوتهایی مشاهده میکنید؟»</p>
+<p>اسلاید ۱۶ متن کامل «The Zen of Python, by Tim Peters» را در برابر دستور <code>import this</code> نشان می‌دهد:</p>
+<pre><code class="language-text">The Zen of Python, by Tim Peters   &lt;&lt;&lt; import this
+
+Beautiful is better than ugly.
+Explicit is better than implicit.
+Simple is better than complex.
+Complex is better than complicated.
+Flat is better than nested.
+Sparse is better than dense.
+Readability counts.
+Special cases aren't special enough to break the rules.
+Although practicality beats purity.
+Errors should never pass silently.
+Unless explicitly silenced.
+In the face of ambiguity, refuse the temptation to guess.
+There should be one-- and preferably only one --obvious way to do it.
+Although that way may not be obvious at first unless you're Dutch.
+Now is better than never.
+Although never is often better than *right* now.
+If the implementation is hard to explain, it's a bad idea.
+If the implementation is easy to explain, it may be a good idea.
+Namespaces are one honking great idea -- let's do more of those!
+</code></pre>
+<p>از میان این حکمت‌ها، «Readability counts.» و «Simple is better than complex.» مستقیماً با پیام اسلایدهای ۵ تا ۱۵ (خوانایی و سادگی) هم‌راستاست.</p>
+<h3 id="pyda_08-random">اسلایدهای ۱–۵ «pyda_08 - random»: عدد تصادفی، توزیع و عدد شبه‌تصادفی<a class="headerlink" href="#pyda_08-random" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱ عنوان «تولید اعداد شبه تصادفی» را با معادل انگلیسی «Pseudorandom Number Generators» و نام مدرس نشان می‌دهد.</p>
+<p>اسلاید ۲ تعریف می‌کند: «مجموعه یا دنبالهای از اعداد را تصادفی میگوییم اگر هیچ الگویی در آنها قابل مشاهده نباشد و در نتیجه نتوانیم ادامه آن را به صورتی قاعدهمند حدس بزنیم یا پیشبینی کنیم.» و دنبالهٔ نمونهٔ { 4, 1, 5, 2, 3, 1, 6, 4, 5, 6, 3, 5, 1, … } را می‌آورد.</p>
+<p>اسلاید ۳ به توزیع می‌پردازد: «برای این که چنین مجموعهای از اعداد تصادفی تولید کنیم میتوانیم از پرتاب تاس استفاده کنیم. استفاده از تاس برای تولید عدد تصادفی، مجموعهای از اعداد با توزیع یکنواخت در اختیار ما میگذارد، چون اگر تاس سالم باشد، هر یک از اعداد 1 تا 6 احتمالی برابر برای مشاهده در مجموعه اعداد دارند. (مجموعه اعداد تصادفی معمولاً همراه با یک توزیع بیان میشوند.)» نمودار ستونی همین اسلاید برای هر یک از شش عدد ۱ تا ۶ مقدار 16.67% را نشان می‌دهد و محور عمودی آن از 0.00% تا 18.00% درجه‌بندی شده است.</p>
+<p>اسلاید ۴ نیاز به اعداد تصادفی و محدودیت کامپیوتر را کنار هم می‌گذارد: «برای پیادهسازی بسیاری از ایدهها مانند رمزگذاری اطلاعات، تولید بازی و انجام محاسبات پیچیده و … در برنامههای کامپیوتری به اعداد تصادفی احتیاج داریم اما کامپیوتر یک موجود قطعی (Deterministic) است یعنی با دانستن ورودیها همه خروجیهای آن به صورت قطعی قابل پیشبینی است.» و می‌پرسد: «موجود قطعی چگونه عدد تصادفی تولید کند؟» پاسخ اسلاید: «کامپیوتر برای تولید عدد تصادفی از روشهایی استفاده میکند که مجموعهای از اعداد که به عنوان خروجی تولید میکند توزیعی نزدیک به توزیع دلخواه داشته باشند. اگر این توزیع به اندازه کافی به توزیع دلخواهمان (مثلاً توزیع یکنواخت) نزدیک باشد میگوییم اعداد تولید شده شبه تصادفی (Pseudorandom) هستند.»</p>
+<p>اسلاید ۵ روش سخت‌افزاری را بررسی می‌کند: «برای تولید اعداد شبه تصادفی میتوان از روشهای سختافزاری بهره جست و تصادفی بودن را با استفاده از حسگرها از پدیدههای فیزیکی مانند امواج الکترومغناطیسی، ولتاژ، دما و … گرفت.» و سه محدودیت آن برای استفاده در کامپیوتر را برمی‌شمارد: «نیازمند توسعه سختافزار و هزینهبر است.»؛ «به اندازه کافی سریع نیست و نمیتوان آن را در برنامه کامپیوتری به کار گرفت.»؛ «قابلیت بازتولید شدن (Reproducibility) ندارد، یعنی نمیتوان کل فرایند را با دادن همان ورودی از نو بازتولید کرد و به خروجی مورد نظر رسید. اگر برنامه قابلیت بازتولید شدن نداشته باشد ارزیابی صحت آن بسیار سخت میشود.» در پایان همین اسلاید مفهوم کلیدی seed تعریف می‌شود: «به اولین ورودی که قرار است بقیه فرایند و در نهایت خروجی به وسیله آن تعیین شود اصطلاحاً دانه (seed) گفته میشود که برای بازتولید کردن اعداد از آن استفاده میشود.»</p>
+<h3 id="pyda_08-random_1">اسلایدهای ۶–۱۰ «pyda_08 - random»: دو الگوریتم تولید عدد شبه‌تصادفی و دورهٔ تکرار<a class="headerlink" href="#pyda_08-random_1" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۶ به دلیل محدودیت‌های روش سخت‌افزاری به راه نرم‌افزاری می‌رسد: «به همین دلیل از روشهای نرمافزاری برای تولید اعداد شبه تصادفی استفاده میشود. از جمله الگوریتمهایی که برای تولید عدد تصادفی به کار میرود میتوان به دو مورد زیر اشاره کرد: ارقام میانی مربع (Middle Square Algorithm) و همنوایی خطی (Linear Congruential Generator).»</p>
+<p>اسلاید ۷ الگوریتم نخست را شرح می‌دهد: «در این روش یک عدد شروع میکنیم، آن را به توان دو میرسانیم و ارقام میانی (مثلاً 4 رقم) آن را به عنوان عدد بعدی دنباله بر میداریم و ادامه میدهیم.» دنبالهٔ روی اسلاید از seed → 4563 آغاز می‌شود و ادامهٔ آن 20820969، 67387681، 15023376 و … است.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+سازوکار اسلاید ۷ با عددهای خودِ همان اسلاید این‌گونه پیش می‌رود: 4563² = 20820969 و ارقام میانی چهاررقمیِ 20820969 عدد 8209 است؛ سپس 8209² = 67387681 و ارقام میانی آن 3876 است و 3876² = 15023376؛ به همین ترتیب دنباله ادامه می‌یابد.</p>
+</blockquote>
+<p>اسلاید ۸ الگوریتم دوم را می‌دهد: «در این روش یک عدد را به عنوان ورودی میگیریم سپس ترکیبی خطی از آن میسازیم.» رابطهٔ دنباله Xₙ₊₁ = a ∗ Xₙ + c (mod m) است و پارامترهای روی اسلاید a = 4127، c = 275، m = 2**20 و seed = 13517 هستند؛ خروجی اسلاید دنبالهٔ [ 124909 ، 648902 ، 1004301 ، 778150 ، … ] است.</p>
+<p>اسلاید ۹ پرسشی باز می‌گذارد: «به نظر شما این دو روش چه محدودیتهایی دارند؟ آیا همیشه خوب کار میکنند؟». اسلاید ۱۰ پاسخ مقدماتی را در قالب مسئلهٔ «دورۀ تکرار!» می‌دهد: «اگر هر یک از اعدادی که قبلاً در دنباله تولید شده، تولید شود اعضای بعدی دنباله عیناً تکرار میشود و پیشبینی پذیر خواهد بود. برای حل این مشکل چه راهکاری دارید؟»</p>
+<h3 id="pyda_08-random-random">اسلایدهای ۱۱–۱۵ «pyda_08 - random»: کتابخانهٔ random در پایتون و مسئلهٔ مضرب ۷<a class="headerlink" href="#pyda_08-random-random" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۱ سرانجام به ابزار پایتون می‌رسد: «توابع تولید اعداد شبه تصادفی در پایتون در کتابخانه‌ای به نام random ذخیره شدهاند و در دسترس ما قرار دارند. کافی است آن را در متن برنامه خود فراخوانی کنید تا بتواند با استفاده از متدهای آن اعداد تصادفی تولید کنید.» و نکتهٔ مهم: «تعیین seed باعث میشود برنامه همیشه همان خروجی را تولید کند.» کد اسلاید عیناً:</p>
+<pre><code class="language-python">import random
+x = ['a', 'b', 'c', 'd', 'e']
+random.seed(12134)
+random.choice(x)
+random.choices(x, k = 7)
+random.sample(x, 2)
+random.randint(10, 100)
+random.random()
+</code></pre>
+<p>اسلاید ۱۲ مسئلهٔ محوری پایان جلسه را طرح می‌کند: «از اعداد صحیح بین a=1000 تا b=20000 و خودشان، هفت عدد به صورت تصادفی انتخاب میکنیم. احتمال این که دست کم دو عدد از اعداد انتخاب شده مضرب 7 باشند چقدر است؟» با قید «تکرار در انتخابها مجاز است.»</p>
+<p>اسلاید ۱۳ «رویکرد اول: محاسبه مستقیم (روش تحلیلی)» است:</p>
+<pre><code class="language-python">a = 1000
+b = 20000
+N7 = b//7 - (a-1)//7
+NT = b - a + 1
+print(1 - (1-N7/NT)**7 - 7*(N7/NT)*(1-N7/NT)**6)
+</code></pre>
+<p>خروجی چاپ‌شده روی اسلاید: <code>0.26359735168355114</code>. اینجا N7 شمار مضرب‌های 7 در بازهٔ [a، b] با تفریق تقسیم صحیح‌ها است و NT طول بازه (تعداد اعداد صحیح از a تا b)؛ عبارت 1 - (1-p)⁷ - 7p(1-p)⁶ یعنی یک، منهای احتمال صفر مضرب، منهای احتمال دقیقاً یک مضرب در هفت انتخاب.</p>
+<p>اسلاید ۱۴ «رویکرد دوم: محاسبه غیرمستقیم» است با شرح «تقریب جواب با شبیهسازی (simulation) مسئله با تولید اعداد تصادفی» و توضیح: «در این روش N باید به اندازه کافی بزرگ باشد تا به دقت مورد نظر برسیم. این روش در عین سادگی برای پیدا کردن جواب مسائلی که ارائه پاسخ تحلیلی برای آنها مشکل و پرهزینه است بسیار کاربرد دارد.»</p>
+<pre><code class="language-python">import random
+random.seed(24)
+N = 10000
+r = []
+for i in range(N):
+    x = random.choices(range(a, b + 1), k = 7)
+    n = 0
+    for e in x:
+        if e % 7 == 0:
+            n += 1
+    r.append(n &gt;= 2)
+print(sum(r)/N)
+</code></pre>
+<p>خروجی چاپ‌شده روی اسلاید: <code>0.26815</code>.</p>
+<p>اسلاید ۱۵ «رویکرد سوم: محاسبه غیرمستقیم» با شرح «تخمین با صرف نظر کردن از خطاهای ناچیز (شبیه محاسبه سرانگشتی)»:</p>
+<pre><code class="language-python">print(1 - (1-1/7)**7 - 7*(1/7)*(1-1/7)**6)
+</code></pre>
+<p>خروجی چاپ‌شده روی اسلاید: <code>0.2635138663069198</code>. پیام پایانی اسلاید: «اگر میتوانیم با یک محاسبه سرانگشتی جوابی ارائه کنیم که به اندازه کافی خوب است نیازی به انجام محاسبات پیچیدهتر نیست!»</p>
+<h3 id="bmimodulepy">کد bmiModule.py، خط‌های ۱–۲۴: ماژول شاخص تودهٔ بدنی<a class="headerlink" href="#bmimodulepy" title="Permanent link">&para;</a></h3>
+<p>این فایل همان ماژولی است که در طول جلسه فراخوانی می‌شود. خط‌های ۱ و ۲ دو ثابت تبدیل واحد را تعریف می‌کنند: inch2m = 0.0254 (اینچ به متر) و pound2kg = 0.453592 (پوند به کیلوگرم). تابع calculate در خط‌های ۴ تا ۸ با امضای calculate(height: float, weight: float) تعریف شده، docstring دوخطی دارد («inputs: height (m), weight (kg)» و «returns: bmi which is kg/m^2») و bmi = weight / height**2 را برمی‌گرداند. تابع range_cat در خط‌های ۱۲ تا ۲۴ با docstring «inputs: bmi …» و «returns: condition» دقیقاً همان مرزهای جدول اسلاید ۳ «pyda_07» را پیاده می‌کند: آستانه‌های 16.5، 18.5، 25 و 30 و بازگرداندن رشته‌های 'Severely Underweight'، 'Underweight'، 'Normal'، 'Overweight' و 'Obese'. حضور docstring در هر دو تابع، همان Documentation است که اسلاید ۱۱ «pyda_07» شرط بهره‌مندی از رویکرد پیمانه‌ای می‌دانست.</p>
+<h3 id="mathmodulepy">کد mathModule.py، خط‌های ۲–۴۳: ماژول ریاضی با جست‌وجوی دوبخشی<a class="headerlink" href="#mathmodulepy" title="Permanent link">&para;</a></h3>
+<p>خط‌های ۲ و ۳ دو ثابت e = 2.718281828459045 و pi = 3.141592653589793 را می‌سازند. تابع squareRoot در خط‌های ۸ تا ۲۴ با docstring «x must be greater than or equal to 1» و پارامتر eps = .01 با جست‌وجوی دوبخشی کار می‌کند: نقطهٔ شروع low = 0، high = x و ans = x / 2 است و حلقهٔ while abs(ans<strong>2 - x) &gt; eps در هر دور ans = (low + high) / 2 می‌گیرد و بسته به اینکه ans</strong>2 از x بزرگ‌تر است یا کوچک‌تر، مرز high یا low را جابه‌جا می‌کند؛ در پایان اگر int(ans)<strong>2 == x باشد پاسخ صحیح‌سازی می‌شود (خط‌های ۲۱ و ۲۲). تابع logarithm در خط‌های ۲۹ تا ۴۳ با docstring «x must be greater than 1» همان جست‌وجو را روی توان انجام می‌دهد: شرط حلقه while abs(b</strong>ans - x) &gt; eps است و مقایسهٔ b**ans با x مرزها را تعیین می‌کند. این دو تابع همان squareRoot و logarithm هستند که در Modlues.py با import mathModule as m فراخوانی می‌شوند.</p>
+<h3 id="modluespy-import">کد Modlues.py، خط‌های ۱–۱۰: اجرای فایل ماژول پیش از import<a class="headerlink" href="#modluespy-import" title="Permanent link">&para;</a></h3>
+<p>خط ۱ با نظرنویس «# running a .py file» شروع می‌شود و خط ۲ با runfile مسیر کامل bmiModule.py را اجرا می‌کند؛ توضیحی دربارهٔ خودِ دستور runfile در فایل نیامده است. خط‌های ۴ و ۵ مقدار inch2m و pound2kg را چاپ می‌کنند و خط ۷ عبارت ناقص x = ... را دارد. خط ۹ با نظرنویس «# running from the current directory» زمینهٔ خط ۱۰ را می‌سازد که در آن تابع calculate(1.78, 79) مستقیم و بدون پیشوند ماژول فراخوانی می‌شود؛ یعنی پس از اجرای فایل، اعضای آن در محیط در دسترس‌اند.</p>
+<h3 id="modluespy-import-attribute-method">کد Modlues.py، خط‌های ۱۲–۲۹: فراخوانی ماژول با import و دسترسی به attribute و method<a class="headerlink" href="#modluespy-import-attribute-method" title="Permanent link">&para;</a></h3>
+<p>خط‌های ۱۲ و ۱۳ با نظرنویس‌های «# importing a module» و «# working directory must be set first (use os library)» پیش‌نیاز را می‌گویند. خط ۱۴ import bmiModule و خط ۱۵ type(bmiModule) است. خط ۱۷ bmiModule.pound2kg با نظرنویس «# attribute» و خط ۱۸ bmiModule.calculate(1.89, 79) با نظرنویس «# method» دو شکل دسترسی به اعضای ماژول را نشان می‌دهند. خط‌های ۲۰ و ۲۱ نکتهٔ مهمی دارند: پس از pound2kg = 1000 نام محلی pound2kg مقدار دیگری می‌گیرد و سپس bmiModule.pound2kg فراخوانی می‌شود؛ یعنی فضای نام محلی و فضای نام ماژول از هم جدا هستند. خط ۲۴ help(bmiModule.calculate) است که docstring تابع را نمایش می‌دهد. خط‌های ۲۷ تا ۲۹ شکل نام‌گذاری‌شدهٔ فراخوانی را می‌آورند: import bmiModule as m و سپس m.inch2m و m.range_cat(26).</p>
+<h3 id="modluespy-mathmodule">کد Modlues.py، خط‌های ۳۱–۳۸: ماژول mathModule<a class="headerlink" href="#modluespy-mathmodule" title="Permanent link">&para;</a></h3>
+<p>خط ۳۱ با نظرنویس «# mathModule» سرصفحه است؛ خط ۳۲ import mathModule as m و سپس m.squareRoot(2)، m.logarithm(150, 10)، help(m.logarithm)، m.pi و m.e (خط‌های ۳۳ تا ۳۷) دقیقاً اعضای فایل mathModule.py را فرامی‌خوانند؛ شامل تابع help روی تابعی که docstring دارد.</p>
+<h3 id="modluespy-math-import">کد Modlues.py، خط‌های ۳۹–۶۵: کتابخانهٔ استاندارد math و شکل‌های مختلف import<a class="headerlink" href="#modluespy-math-import" title="Permanent link">&para;</a></h3>
+<p>خط ۳۹ با نظرنویس «# take a look at https://docs.python.org/3/library/ to see more about The Python Standard Library¶» به مستندات کتابخانهٔ استاندارد پایتون ارجاع می‌دهد. سپس import math (خط ۴۰) و مرور اعضا با dir(math) و help(math.sqrt) (خط‌های ۴۱ و ۴۲) و فراخوانی math.sqrt(4)، math.log(100)، math.e، math.pi و math.log10(100) (خط‌های ۴۳ تا ۴۷). بعد از آن چهار شکل دیگر فراخوانی می‌آید: import math as m با m.sqrt(2) (خط‌های ۴۹ و ۵۰)، from math import sqrt با sqrt(2) (خط‌های ۵۲ و ۵۳)، آزمایش نام pi با دنبالهٔ pi = 3.14، from math import pi، print(pi)، pi = 3.14 و print(pi) (خط‌های ۵۵ تا ۵۹) که نشان می‌دهد نام pi در محلی می‌تواند پیش و پس از import مقدارهای متفاوت بگیرد، و از math import sqrt با sqrt(9) (خط‌های ۶۱ و ۶۲). سرانجام خط ۶۴ from math import * با نظرنویس «# loads everything from the module to your local environment not always recommanded)» و خط ۶۵ exp(2) می‌آید؛ نظرنویس خود فایل هشدار می‌دهد که این شکل همیشه توصیه نمیشود.</p>
+<h3 id="modluespy-time">کد Modlues.py، خط‌های ۶۷–۸۸: مسیر کاری، نصب کتابخانه و زمان‌گیری با time<a class="headerlink" href="#modluespy-time" title="Permanent link">&para;</a></h3>
+<p>خط ۶۷ import os، خط ۶۸ نظرنویس «# getting the current working directory» و خط ۶۹ os.getcwd() است؛ خط ۷۱ نظرنویس «# changing the working directory» و خط ۷۲ os.chdir("D:/...") مسیر کاری را تغییر می‌دهد — همان پیش‌نیازی که خط ۱۳ برای import ماژول گفته بود. نظرنویس‌های خط‌های ۷۵ تا ۸۰ نصب کتابخانه را توضیح می‌دهند: اگر کتابخانه یا ماژول روی دستگاه نصب شده باشد فقط import کافی است؛ در غیر این صورت نخست باید نصب شود؛ برای نمونه اگر pandas نصب نیست از 'pip install pandas' در command prompt استفاده کنید و اگر Anaconda دارید از 'conda install pandas'. بخش پایانی با import time (خط ۸۲) الگوی زمان‌گیری را نشان می‌دهد: t1 = time.time() و t2 = time.time() و اختلاف t2 - t1 (خط‌های ۸۴ تا ۸۸)؛ در فایل عددی از این اختلاف ثبت نشده است.</p>
+<h3 id="bmi-code-bodypy-bmi">کد bmi code body.py، خط‌های ۱–۲۰: حل مسئلهٔ BMI با استفاده از ماژول<a class="headerlink" href="#bmi-code-bodypy-bmi" title="Permanent link">&para;</a></h3>
+<p>خط‌های ۱ تا ۳ همان ورودی اسلاید ۴ «pyda_07» یعنی bioinfo با کلیدهای name، height و weight است. خط ۷ با نظرنویس «# you have to put a .py file in the working directory first» ماژول را فرامی‌خواند: import bmiModule as bmi. تابع condition_find(d: dict) در خط‌های ۹ تا ۱۷ حل مسئله است: برای هر عضو در خط ۱۲ BMI = bmi.calculate(d['height'][i] * bmi.inch2m, d['weight'][i] * bmi.pound2kg) ساخته می‌شود (قد اینچی با inch2m و وزن پوندی با pound2kg به متر و کیلوگرم تبدیل می‌شود) و سپس نام فرد در خط‌های ۱۳ تا ۱۶ در دیکشنری D زیر کلید bmi.range_cat(BMI) دسته‌بندی می‌شود: اگر کلید موجود بود append و در غیر این صورت کلید تازه با لیست تک‌عضوی ساخته می‌شود. خط ۱۷ D را برمی‌گرداند و خط ۲۰ condition_find(bioinfo) را فرامی‌خواند. خروجی این فراخوانی در فایل ثبت نشده است؛ ساختار خروجی مورد انتظار همان conditions اسلاید ۴ است.</p>
+<h3 id="generating-pseudorandom-numberpy-random">کد Generating Pseudorandom Number.py، خط‌های ۱–۲۳: متدهای کتابخانهٔ random<a class="headerlink" href="#generating-pseudorandom-numberpy-random" title="Permanent link">&para;</a></h3>
+<p>خط ۱ import random و خط ۳ لیست x = ['a', 'b', 'c', 'd', 'e'] است. خط ۵ random.seed(111) دانه را ثابت می‌کند (همان نکتهٔ اسلاید ۱۱ «pyda_08» که تعیین seed خروجی را تکرارپذیر می‌کند) و خط ۶ random.choice(x) یک عضو انتخاب می‌کند. خط‌های ۹ و ۱۰ random.choices با k = 5 و خط‌های ۱۲ تا ۱۴ random.choices با k = 20 و weights = [2, 1, 1, 1, 10] هستند؛ وزن‌ها احتمال انتخاب هر عضو را نابرابر می‌کنند و عدد ۱۰ برای عضو آخر است. خط‌های ۱۶ تا ۱۹ random.sample(x, 2) و سپس random.sample(x, 100) هستند و خط ۲۰ random.randint(10, 100) و خط ۲۲ random.random() با نظرنویس «# produces a random number between 0 and 1» می‌آیند. خروجی چاپی این فراخوانی‌ها در فایل ثبت نشده است.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+تفاوت choices و sample در تکرارپذیری انتخاب است: random.choices با بازگشت (تکرار) انتخاب می‌کند و k می‌تواند از طول لیست بزرگ‌تر باشد — در خط‌های ۱۲ تا ۱۴ با k = 20 روی لیست پنج‌عضوی — اما random.sample بدون تکرار انتخاب می‌کند و در خط ۲۵ درخواست ۱۰۰ عضو از لیست پنج‌عضوی x با خطا همراه می‌شود. این توضیح در فایل جلسه نیامده است.</p>
+</blockquote>
+<h3 id="generating-pseudorandom-numberpy">کد Generating Pseudorandom Number.py، خط‌های ۲۹–۴۳: روش تحلیلی مسئلهٔ مضرب ۷<a class="headerlink" href="#generating-pseudorandom-numberpy" title="Permanent link">&para;</a></h3>
+<p>خط‌های ۲۹ و ۳۰ مرزهای مسئله را می‌سازند: a = 1000 و b = 20000. خط‌های ۳۲ و ۳۳ با نظرنویس‌های «# analytical way» و «# method 1.1» سراغ محاسبهٔ مستقیم می‌روند: خط ۳۵ N7 = b//7 - (a-1)//7 شمار مضرب‌های 7 در بازه است، خط ۳۶ NT = b - a + 1 طول بازه و خط ۳۸ p = N7/NT احتمال مضرب بودن یک انتخاب؛ خط ۳۹ print(1 - (1-p)<strong>7 - 7<em>(p)</em>(1-p)</strong>6) همان فرمول اسلاید ۱۳ است. خط ۴۱ مقدار 1/7 را کنار می‌گذارد و خط ۴۳ «# method 1.2» همان محاسبه را با جای‌گذاری مستقیم 1/7 به‌جای p انجام می‌دهد: print(1 - (1-1/7)<strong>7 - 7<em>(1/7)</em>(1-1/7)</strong>6). خروجی این دو فراخوانی در فایل ثبت نشده است؛ خروجی معادل روی اسلایدهای ۱۳ و ۱۵ آمده است.</p>
+<h3 id="generating-pseudorandom-numberpy_1">کد Generating Pseudorandom Number.py، خط‌های ۴۶–۷۶: دو نسخهٔ شبیه‌سازی<a class="headerlink" href="#generating-pseudorandom-numberpy_1" title="Permanent link">&para;</a></h3>
+<p>خط ۴۶ با نظرنویس «# method 2 : simaulation with random number generation» سراغ شبیه‌سازی می‌رود. خط ۴۸ دستور random.seed(25) به‌صورت نظرنویس غیرفعال است (در اسلاید ۱۴ «pyda_08» معادل آن با seed(24) فعال بود). سپس خط ۵۰ N = 10000 و خط ۵۱ r = [] و حلقهٔ خط‌های ۵۳ تا ۶۱: در هر تکرار با x = random.choices(range(a, b + 1), k = 7) هفت عدد با تکرار انتخاب می‌شود (قید اسلاید ۱۲)، شمارندهٔ n در خط‌های ۵۶ تا ۵۹ تعداد اعضایی را که e % 7 == 0 هستند می‌شمارد و خط ۶۱ r.append(n &gt;= 2) «دست‌کم دو مضرب» را به‌صورت True/False ثبت می‌کند؛ خط ۶۳ print(sum(r)/N) نسبت موفقیت‌ها را چاپ می‌کند.</p>
+<p>نسخهٔ دوم پس از جداکنندهٔ خط ۶۵ می‌آید: خط ۶۷ N = 5000 و خط ۶۸ Count = 0 و حلقهٔ خط‌های ۶۹ تا ۷۴ که در هر دور با count += random.randint(1000, 20000) % 7 == 0 هفت عدد صحیح جداگانه می‌گیرد و در خط ۷۴ Count += count &gt;= 2 شمارندهٔ کلی را زیاد می‌کند؛ خط ۷۶ مقدار Count / N را برمی‌گرداند. برخلاف نسخهٔ نخست، خروجی این نسخه با print چاپ نمیشود و در فایل مقداری ثبت نشده است.</p>
+<h2 id="_3">کدهای جلسه<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>پنج فایل کد در Modules.zip وجود دارد؛ بخش‌های مهم، عیناً:</p>
+<p><strong>۱) bmiModule.py — ماژول BMI (خط‌های ۱ تا ۲۴، کامل):</strong></p>
+<pre><code class="language-python">inch2m = 0.0254
+pound2kg = 0.453592
+
+def calculate(height: float, weight: float):
+    &quot;&quot;&quot; inputs:  height (m), weight (kg)
+    returns: bmi which is kg/m^2&quot;&quot;&quot;    
+    bmi = weight / height**2
+    return(bmi)
+
+
+def range_cat(bmi: float):
+    &quot;&quot;&quot;inputs:  bmi while height and weight unit are in m and kg
+    returns: condition&quot;&quot;&quot;    
+    if bmi &lt; 16.5:
+        return 'Severely Underweight'
+    elif bmi &lt; 18.5:
+        return 'Underweight'
+    elif bmi &lt; 25:
+        return 'Normal'
+    elif bmi &lt; 30:
+        return 'Overweight'
+    else:
+        return 'Obese'
+</code></pre>
+<p>توضیح: دو ثابت تبدیل واحد؛ تابع calculate با docstring و فرمول وزن بر مجذور قد؛ تابع range_cat با همان پنج وضعیت جدول اسلاید ۳ «pyda_07 - modules».</p>
+<p><strong>۲) mathModule.py — ماژول ریاضی (خط‌های ۲ تا ۴۳، کامل):</strong></p>
+<pre><code class="language-python">e = 2.718281828459045
+pi = 3.141592653589793
+
+##############
+# sqrt
+
+def squareRoot(x, eps = .01):
+    &quot;&quot;&quot; x must be greater than or equal to 1 &quot;&quot;&quot;
+    low = 0
+    high = x
+    ans = x / 2    
+
+    while abs(ans**2 - x) &gt; eps:
+        ans = (low + high) / 2
+        if ans**2 &gt; x:
+            high = ans
+        elif ans**2 &lt; x:
+            low = ans
+
+    if int(ans)**2 == x:
+        ans = int(ans)
+
+    return ans    
+
+##############
+# log
+
+def logarithm(x, b, eps = .01):
+    &quot;&quot;&quot; x must be greater than 1 &quot;&quot;&quot;
+
+    low = 1
+    high = x
+    ans = x / 2
+
+    while abs(b**ans - x) &gt; eps:
+        ans = (low + high) / 2
+        if b**ans &gt; x:
+            high = ans
+        elif b**ans &lt; x:
+            low = ans
+
+    return ans
+</code></pre>
+<p>توضیح: دو ثابت e و pi؛ جست‌وجوی دوبخشی برای جذر و لگاریتم با تلورانس eps = .01؛ در پایان صحیح‌سازی جذر در صورت دقت کامل.</p>
+<p><strong>۳) Modlues.py — اجرای فایل و import ماژول (خط‌های ۱ تا ۲۹):</strong></p>
+<pre><code class="language-python"># running a .py file
+runfile(&quot;D:/SMCloud/dLearn/trainings/sharif/ce-azad/pyds/data science introductory course with python/week6/bmiModule.py&quot;)
+
+print(inch2m)
+print(pound2kg)
+
+x = ...
+
+# running from the current directory
+calculate(1.78, 79)
+
+# importing a module
+# working directory must be set first (use os library)
+import bmiModule 
+type(bmiModule)
+
+bmiModule.pound2kg  # attribute
+bmiModule.calculate(1.89, 79)  # method
+
+pound2kg = 1000
+bmiModule.pound2kg
+
+
+help(bmiModule.calculate)
+
+
+import bmiModule as m
+m.inch2m
+m.range_cat(26)
+</code></pre>
+<p>توضیح: اجرای فایل ماژول اعضایش را در دسترس می‌گذارد؛ شکل رسمی، import است؛ دسترسی به متغیرها (attribute) و توابع (method) با نقطه؛ نام محلی و نام ماژول جدا هستند؛ help متن docstring را نشان می‌دهد؛ شکل import ... as نام کوتاه می‌سازد.</p>
+<p><strong>۴) Modlues.py — کتابخانهٔ استاندارد و شکل‌های import (خط‌های ۳۹ تا ۶۵):</strong></p>
+<pre><code class="language-python"># take a look at https://docs.python.org/3/library/ to see more about The Python Standard Library¶
+import math
+dir(math)
+help(math.sqrt)
+math.sqrt(4)
+math.log(100)
+math.e
+math.pi
+math.log10(100)
+
+import math as m
+m.sqrt(2)
+
+from math import sqrt
+sqrt(2)
+
+pi = 3.14
+from math import pi
+print(pi)
+pi = 3.14
+print(pi)
+
+from math import sqrt
+sqrt(9)
+
+from math import *  # loads everything from the module to your local environment not always recommanded)
+exp(2)
+</code></pre>
+<p>توضیح: مرور اعضا با dir و help؛ چهار شکل فراخوانی: import کامل، import با نام مستعار، from ... import تابع/ثانت مشخص، و from ... import * که نظرنویس خود فایل آن را «همیشه توصیه‌نشده» می‌داند؛ نام pi نشان می‌دهد انتساب محلی می‌تواند جای نام واردشده را بگیرد.</p>
+<p><strong>۵) Modlues.py — مسیر کاری، نصب و زمان (خط‌های ۶۷ تا ۸۸):</strong></p>
+<pre><code class="language-python">import os
+# getting the current working directory
+os.getcwd()
+
+# changing the working directory
+os.chdir(&quot;D:/SMCloud/dLearn/trainings/sharif/ce-azad/pyds/data science introductory course with python/week6/&quot;)
+
+
+# if a library or module is installed on your machine you just need to import it and will be able to use it
+# if a library or module has not been installed on your machine,
+# you first need to install the module.
+# For instance, if pandas library is not installed on your machine,
+# use 'pip install pandas' in your command prompt
+# you can also use 'conda install pandas' if you have installed Anaconda
+
+import time
+
+t1 = time.time()
+
+t2 = time.time()
+
+t2 - t1
+</code></pre>
+<p>توضیح: os برای دیدن و تغییر مسیر کاری که پیش‌نیاز import ماژول محلی است؛ نصب کتابخانهٔ ناموجود با pip یا conda در نظرنویس؛ زمان‌گیری با اختلاف دو time.time().</p>
+<p><strong>۶) bmi code body.py — حل مسئلهٔ BMI با ماژول (خط‌های ۱ تا ۲۰، کامل):</strong></p>
+<pre><code class="language-python">bioinfo = {'name': ('prsn1' , 'prsn2', 'prsn3', 'prsn4', 'prsn5', 'prsn6', 'prsn7'),
+           'height': (65, 70, 63, 62, 58, 56, 68),
+           'weight': [175, 172, 135, 140, 125, 134, 171]}
+
+#################
+
+import bmiModule as bmi # you have to put a .py file in the working directory first
+
+def condition_find(d: dict):
+    D = {}
+    for i in range(len(d['name'])):
+        BMI = bmi.calculate(d['height'][i] * bmi.inch2m, d['weight'][i] * bmi.pound2kg)
+        if bmi.range_cat(BMI) in D:
+            D[bmi.range_cat(BMI)].append(d['name'][i])
+        else: 
+            D[bmi.range_cat(BMI)] = [d['name'][i]]
+    return D    
+
+
+condition_find(bioinfo)
+</code></pre>
+<p>توضیح: تبدیل واحد درجا با bmi.inch2m و bmi.pound2kg انجام می‌شود و دسته‌بندی با bmi.range_cat؛ نتیجه در دیکشنری D زیر کلید وضعیت‌ها جمع می‌شود.</p>
+<p><strong>۷) Generating Pseudorandom Number.py — متدهای random (خط‌های ۱ تا ۲۳):</strong></p>
+<pre><code class="language-python">import random
+
+x = ['a', 'b', 'c', 'd', 'e']
+
+random.seed(111)
+y = random.choice(x)
+print(y)
+
+y = random.choices(x, k = 5)
+print(y)
+
+y = random.choices(x, k = 20, 
+                   weights = [2, 1, 1, 1, 10])
+print(y)
+
+y = random.sample(x, 2)
+print(y)
+y = random.sample(x, 100)
+print(y)
+y = random.randint(10, 100)
+print(y)
+y = random.random() # produces a random number between 0 and 1
+print(y)
+</code></pre>
+<p>توضیح: seed(111) خروجی‌ها را تکرارپذیر می‌کند؛ choice یک عضو، choices چند عضو با تکرار و امکان weights، sample بدون تکرار، randint عدد صحیح در بازهٔ داده‌شده و random عددی بین 0 و 1 می‌دهد.</p>
+<p><strong>۸) Generating Pseudorandom Number.py — روش تحلیلی و شبیه‌سازی (خط‌های ۲۹ تا ۶۳):</strong></p>
+<pre><code class="language-python">a = 1000
+b = 20000
+
+# analytical way
+# method 1.1
+
+N7 = b//7 - (a-1)//7
+NT = b - a + 1
+
+p = N7/NT
+print(1 - (1-p)**7 - 7*(p)*(1-p)**6)
+
+1/7
+# method 1.2
+print(1 - (1-1/7)**7 - 7*(1/7)*(1-1/7)**6)
+
+
+# method 2 : simaulation with random number generation
+
+# random.seed(25)
+
+N = 10000
+r = []
+
+for i in range(N):
+    x = random.choices(range(a, b + 1), k = 7)
+
+    n = 0
+    for e in x:
+        if e % 7 == 0:
+            n += 1
+
+    r.append(n &gt;= 2)
+
+print(sum(r)/N)
+</code></pre>
+<p>توضیح: method 1.1 احتمال مضرب بودن را با N7/NT می‌سازد و method 1.2 همان را با تقریب 1/7؛ method 2 با N = 10000 تکرار، در هر دور هفت انتخاب با تکرار و شمارش مضرب‌های 7 و ثبت «دست‌کم دو مضرب» و در پایان میانگین r؛ دستور seed در این نسخه نظرنویس و غیرفعال است.</p>
+<p><strong>۹) Generating Pseudorandom Number.py — شبیه‌سازی دوم با randint (خط‌های ۶۵ تا ۷۶):</strong></p>
+<pre><code class="language-python">################################
+
+N = 5000
+Count = 0
+for j in range(N):
+    count = 0
+    for i in range(7):
+        count += random.randint(1000, 20000) % 7 == 0 
+
+    Count += count &gt;= 2
+
+Count / N
+</code></pre>
+<p>توضیح: همان مسئله با هفت فراخوانی جداگانهٔ randint و آزمون مضرب بودن با % 7 == 0؛ نتیجهٔ نهایی نسبت Count به N است و برخلاف نسخهٔ پیشین با print چاپ نمی‌شود.</p>
+<h2 id="_4">ریز مطالب تدریس‌شده<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>جدول‌ها به‌تفکیک فایل‌های جلسه آمده‌اند و برای هر فایل اسلاید ستون جداگانه‌ای در نظر گرفته شده است؛ کدهای zip نیز جدول مستقل دارند.</p>
+<table>
+<thead>
+<tr>
+<th>اسلاید (pyda_07 - modules)</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td>عنوان</td>
+<td>«برنامه‌نویسی پیمانه‌ای و کتابخانه»؛ Modular Programming؛ علیرضا کدیور</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>سه واژهٔ کلیدی</td>
+<td>Modularity، Documentation و Efficient Coding (فقط نام برده شده)</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>صورت مسئلهٔ BMI</td>
+<td>BMI = وزن بر مجذور قد؛ جدول پنج وضعیت از bmi &lt; 16.5 تا 30 &lt;= bmi</td>
+</tr>
+<tr>
+<td>۴</td>
+<td>نمونهٔ ورودی/خروجی</td>
+<td>bioinfo با اینچ و پوند؛ خروجی conditions با سه کلید Overweight، Normal و Obese</td>
+</tr>
+<tr>
+<td>۵</td>
+<td>روش تک‌فایلی</td>
+<td>همهٔ اجزا در یک فایل و فضای گلوبال؛ پرسش «این روش چه اشکالاتی دارد؟»</td>
+</tr>
+<tr>
+<td>۶</td>
+<td>اشکالات روش تک‌فایلی</td>
+<td>خوانایی پایین (Readability) و دشواری یافتن منشأ خطا (Maintainability)</td>
+</tr>
+<tr>
+<td>۷</td>
+<td>تعریف برنامه‌نویسی پیمانه‌ای</td>
+<td>قطعات A، B و C با ورودی/خروجی مشخص؛ فراخوانی در Body of Code؛ کاهش پیچیدگی و تکرار</td>
+</tr>
+<tr>
+<td>۸</td>
+<td>ماژول</td>
+<td>ذخیرهٔ قطعات در فایل جداگانه و فراخوانی با import</td>
+</tr>
+<tr>
+<td>۹</td>
+<td>رشد فردی و تیمی</td>
+<td>رویکرد پیمانه‌ای توسعهٔ فردی و به طریق اولی تیمی را ممکن می‌کند</td>
+</tr>
+<tr>
+<td>۱۰</td>
+<td>شرط رشد</td>
+<td>تکرار پیام اسلاید ۹ با «البته یک شرط هم دارد …»</td>
+</tr>
+<tr>
+<td>۱۱</td>
+<td>مستندسازی</td>
+<td>بدون Documentation مزیت لازم ایجاد نمیشود و برنامه دست‌به‌دست نمیشود</td>
+</tr>
+<tr>
+<td>۱۲</td>
+<td>کتابخانه‌های دیگران</td>
+<td>ابر واژهٔ کتابخانه‌ها با مرکز Python؛ pandas، numpy، seaborn و … (فقط نام برده شده)</td>
+</tr>
+<tr>
+<td>۱۳</td>
+<td>اسلاید تصویری</td>
+<td>تنها پانویس در متن استخراجی؛ (متن این اسلاید در دسترس نیست)</td>
+</tr>
+<tr>
+<td>۱۴</td>
+<td>PEP-8 (نسخهٔ ناخوانا)</td>
+<td>«تعدادی از توصیههای PEP-8 در آن رعایت نشده»؛ پرسش «چه مواردی؟»</td>
+</tr>
+<tr>
+<td>۱۵</td>
+<td>PEP-8 (نسخهٔ خوانا)</td>
+<td>همان کار با رعایت PEP-8؛ پرسش «چه تفاوتهایی مشاهده میکنید؟»</td>
+</tr>
+<tr>
+<td>۱۶</td>
+<td>Zen of Python</td>
+<td>متن کامل حکمت‌ها در برابر import this؛ از جمله Readability counts.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>اسلاید (pyda_08 - random)</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td>عنوان</td>
+<td>«تولید اعداد شبه تصادفی»؛ Pseudorandom Number Generators؛ علیرضا کدیور</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>تعریف عدد تصادفی</td>
+<td>دنبالهٔ بدون الگوی قابل مشاهده؛ نمونهٔ { 4, 1, 5, 2, 3, 1, 6, 4, 5, 6, 3, 5, 1, … }</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>توزیع عدد تصادفی</td>
+<td>تاس سالم: توزیع یکنواخت؛ در نمودار برای هر رو ۱۶.۶۷٪</td>
+</tr>
+<tr>
+<td>۴</td>
+<td>عدد شبه‌تصادفی</td>
+<td>کامپیوتر قطعی (Deterministic) است؛ توزیع نزدیک به توزیع دلخواه = Pseudorandom</td>
+</tr>
+<tr>
+<td>۵</td>
+<td>روش سخت‌افزاری و seed</td>
+<td>هزینه‌بر، کند و بدون Reproducibility؛ seed اولین ورودی برای بازتولید</td>
+</tr>
+<tr>
+<td>۶</td>
+<td>روش‌های نرم‌افزاری</td>
+<td>دو الگوریتم: ارقام میانی مربع و همنوایی خطی</td>
+</tr>
+<tr>
+<td>۷</td>
+<td>ارقام میانی مربع</td>
+<td>seed → 4563؛ 20820969؛ 67387681؛ 15023376؛ گرفتن ارقام میانی ۴ رقمی</td>
+</tr>
+<tr>
+<td>۸</td>
+<td>همنوایی خطی</td>
+<td>Xₙ₊₁ = a ∗ Xₙ + c (mod m)؛ a=4127، c=275، m=2**20، seed=13517؛ خروجی [124909، 648902، 1004301، 778150، …]</td>
+</tr>
+<tr>
+<td>۹</td>
+<td>پرسش</td>
+<td>«این دو روش چه محدودیتهایی دارند؟ آیا همیشه خوب کار میکنند؟»</td>
+</tr>
+<tr>
+<td>۱۰</td>
+<td>دورهٔ تکرار</td>
+<td>تکرار یک عدد یعنی تکرار عیناً ادامهٔ دنباله؛ پرسش راه‌حل</td>
+</tr>
+<tr>
+<td>۱۱</td>
+<td>random در پایتون</td>
+<td>seed(12134)، choice، choices(k=7)، sample(x, 2)، randint(10, 100)، random()</td>
+</tr>
+<tr>
+<td>۱۲</td>
+<td>مسئلهٔ احتمال</td>
+<td>هفت انتخاب تصادفی با تکرار از بازهٔ a=1000 تا b=20000؛ احتمال دست‌کم دو مضرب 7</td>
+</tr>
+<tr>
+<td>۱۳</td>
+<td>رویکرد اول: تحلیلی</td>
+<td>N7 = b//7 - (a-1)//7؛ NT = b - a + 1؛ خروجی 0.26359735168355114</td>
+</tr>
+<tr>
+<td>۱۴</td>
+<td>رویکرد دوم: شبیه‌سازی</td>
+<td>random.seed(24)؛ N=10000؛ choices با k=7؛ خروجی 0.26815</td>
+</tr>
+<tr>
+<td>۱۵</td>
+<td>رویکرد سوم: سرانگشتی</td>
+<td>جای‌گذاری 1/7 به‌جای p؛ خروجی 0.2635138663069198</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>فایل + خط (کدهای Modules.zip)</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bmiModule.py، ۱–۲</td>
+<td>ثابت‌های تبدیل واحد</td>
+<td>inch2m = 0.0254 و pound2kg = 0.453592</td>
+</tr>
+<tr>
+<td>bmiModule.py، ۴–۸</td>
+<td>تابع calculate</td>
+<td>bmi = weight / height**2 با docstring</td>
+</tr>
+<tr>
+<td>bmiModule.py، ۱۲–۲۴</td>
+<td>تابع range_cat</td>
+<td>آستانه‌های 16.5، 18.5، 25 و 30 با پنج وضعیت</td>
+</tr>
+<tr>
+<td>mathModule.py، ۲–۳</td>
+<td>ثابت‌ها</td>
+<td>e = 2.718281828459045 و pi = 3.141592653589793</td>
+</tr>
+<tr>
+<td>mathModule.py، ۸–۲۴</td>
+<td>squareRoot</td>
+<td>جست‌وجوی دوبخشی با eps = .01 و صحیح‌سازی جواب</td>
+</tr>
+<tr>
+<td>mathModule.py، ۲۹–۴۳</td>
+<td>logarithm</td>
+<td>جست‌وجوی دوبخشی روی توان با eps = .01</td>
+</tr>
+<tr>
+<td>Modlues.py، ۱–۱۰</td>
+<td>اجرای فایل ماژول</td>
+<td>runfile؛ چاپ inch2m و pound2kg؛ calculate(1.78, 79)</td>
+</tr>
+<tr>
+<td>Modlues.py، ۱۲–۲۹</td>
+<td>import ماژول</td>
+<td>attribute/method با نقطه؛ help؛ import bmiModule as m</td>
+</tr>
+<tr>
+<td>Modlues.py، ۳۱–۳۸</td>
+<td>ماژول mathModule</td>
+<td>squareRoot(2)، logarithm(150, 10)، m.pi و m.e</td>
+</tr>
+<tr>
+<td>Modlues.py، ۳۹–۵۳</td>
+<td>کتابخانهٔ استاندارد math</td>
+<td>ارجاع به docs.python.org/3/library؛ dir و help؛ شکل‌های import</td>
+</tr>
+<tr>
+<td>Modlues.py، ۵۵–۶۵</td>
+<td>from ... import و import *</td>
+<td>آزمایش نام pi؛ هشدار «not always recommanded» برای import *</td>
+</tr>
+<tr>
+<td>Modlues.py، ۶۷–۸۰</td>
+<td>os و نصب کتابخانه</td>
+<td>os.getcwd() و os.chdir(...)؛ pip install pandas و conda install pandas در نظرنویس</td>
+</tr>
+<tr>
+<td>Modlues.py، ۸۲–۸۸</td>
+<td>زمان‌گیری</td>
+<td>t1 و t2 با time.time() و اختلاف t2 - t1</td>
+</tr>
+<tr>
+<td>bmi code body.py، ۱–۳</td>
+<td>دادهٔ مسئلهٔ BMI</td>
+<td>bioinfo با کلیدهای name، height و weight</td>
+</tr>
+<tr>
+<td>bmi code body.py، ۷–۲۰</td>
+<td>حل با ماژول</td>
+<td>import bmiModule as bmi؛ تابع condition_find و دسته‌بندی با range_cat</td>
+</tr>
+<tr>
+<td>Generating Pseudorandom Number.py، ۱–۲۳</td>
+<td>متدهای random</td>
+<td>seed(111)؛ choice؛ choices با k و weights؛ sample؛ randint؛ random</td>
+</tr>
+<tr>
+<td>Generating Pseudorandom Number.py، ۲۹–۴۳</td>
+<td>روش تحلیلی</td>
+<td>method 1.1 با p = N7/NT و method 1.2 با 1/7</td>
+</tr>
+<tr>
+<td>Generating Pseudorandom Number.py، ۴۶–۶۳</td>
+<td>شبیه‌سازی نسخهٔ ۱</td>
+<td>N = 10000؛ choices(range(a, b + 1), k = 7)؛ شمارش مضرب‌های 7</td>
+</tr>
+<tr>
+<td>Generating Pseudorandom Number.py، ۶۵–۷۶</td>
+<td>شبیه‌سازی نسخهٔ ۲</td>
+<td>N = 5000 با randint(1000, 20000) % 7 == 0 و Count / N</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">در این جلسه نیامده<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li>نام یا سازوکار الگوریتمی که خودِ کتابخانهٔ random پایتون درون آن استفاده می‌کند؛ اسلایدها فقط دو الگوریتم آموزشی «ارقام میانی مربع» و «همنوایی خطی» را معرفی می‌کنند و دربارهٔ پیاده‌سازی داخلی random چیزی نمی‌گویند.</li>
+<li>پاسخ پرسش‌های طرح‌شده در اسلایدها ثبت نشده است: محدودیت‌های دو الگوریتم و راه‌حل دورهٔ تکرار (اسلایدهای ۹ و ۱۰ «pyda_08 - random») و موارد PEP-8 که در اسلایدهای ۱۴ و ۱۵ «pyda_07 - modules» باید حدس زده شود؛ متن برنامهٔ نمونهٔ این دو اسلاید نیز در استخراج متنی نیست.</li>
+<li>تولید اعداد شبه‌تصادفی با توزیع‌های دیگر (غیر یکنواخت) در کتابخانهٔ random؛ در اسلایدها و کدها فقط choice، choices، sample، randint و random آمده است.</li>
+<li>مفهوم بستهٔ چندماژوله (package) و انتشار یا نصب ماژول نوشتهٔ خود فرد؛ در Modlues.py تنها در نظرنویس خط‌های ۷۵ تا ۸۰ به pip install pandas و conda install pandas اشاره شده است.</li>
+<li>نتیجهٔ عددی زمان‌گیری با time؛ در Modlues.py فقط الگوی t1 و t2 و اختلاف آن‌ها ثبت شده و هیچ عددی گزارش نشده است.</li>
+</ul>
+<h2 id="_6">تمرین‌های جلسه<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><strong>۱) مسئلهٔ شاخص تودهٔ بدنی — اسلایدهای ۳ و ۴ «pyda_07 - modules»:</strong> صورت تمرین روی اسلاید ۳ آمده است: «قد و وزن تعدادی از افراد در یک دیکشنری به پوند و اینچ داده شده است. برنامهای بنویسید که وضعیت افراد را در یک دیکشنری دریافت کند و افرادی که در هر یک از شرایط قرار میگیرند را در یک دیکشنری گزارش کند.» و جدول وضعیت‌ها (از bmi &lt; 16.5 تا 30 &lt;= bmi) ملاک داوری است. نمونهٔ ورودی و خروجی مورد نظر عیناً از اسلاید ۴:</p>
+<pre><code class="language-python">### input
+bioinfo = {'name': ('prsn1' , 'prsn2', 'prsn3', 'prsn4', 'prsn5', 'prsn6', 'prsn7'),
+          'height': (65, 70, 63, 62, 58, 56, 68),
+          'weight': [175, 172, 135, 140, 125, 134, 171]}
+
+### output
+conditions = {'Overweight': ['prsn1', 'prsn4', 'prsn5', 'prsn7'],
+               'Normal': ['prsn2', 'prsn3'],
+               'Obese': ['prsn6']}
+</code></pre>
+<p>راه‌حل این تمرین با رویکرد پیمانه‌ای در فایل bmi code body.py آمده است: ماژول bmiModule.py (توابع calculate و range_cat) و تابع condition_find در خط‌های ۹ تا ۱۷ bmi code body.py.</p>
+<p><strong>۲) سؤال احتمال — اسلاید ۱۲ «pyda_08 - random»:</strong> «از اعداد صحیح بین a=1000 تا b=20000 و خودشان، هفت عدد به صورت تصادفی انتخاب میکنیم. احتمال این که دست کم دو عدد از اعداد انتخاب شده مضرب 7 باشند چقدر است؟» با قید «تکرار در انتخابها مجاز است.» پاسخ این سؤال در همان جلسه با سه رویکرد داده شده است: روش تحلیلی روی اسلاید ۱۳ با خروجی 0.26359735168355114، شبیه‌سازی روی اسلاید ۱۴ با خروجی 0.26815 و محاسبهٔ سرانگشتی روی اسلاید ۱۵ با خروجی 0.2635138663069198؛ معادل آن در فایل Generating Pseudorandom Number.py در خط‌های ۲۹ تا ۷۶ پیاده شده است.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../../04/04/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4317 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/04/01/">
+      
+      
+        <link rel="prev" href="../../03/05/">
+      
+      
+        <link rel="next" href="../02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۱ — تابع بازگشتی، رشته و متد - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۲: عنوان و جایگاه موضوع
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳–۴: رشته؛ اندیس‌گذاری، برش و تغییرناپذیری
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۵: روش (method)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۷: متدهای رشته و مثال مخفف‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۹: چندتایی (tuple) و کاربردهای آن
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۰–۱۲: محدودهٔ range و لیست
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۳: مقایسهٔ ساختارهای پیمایش‌پذیر (فقط نام برده شده)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۴–۱۶: مجموعه (set) و متدهای آن
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۱۸: پرسش جلسه؛ دانشجویان بدون تمرین
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۹–۲۰: دیکشنری و فراخوانی مقدارها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۱–۲۲: شمارش نویسه‌های مقاله با دیکشنری
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۳: مرور پایانی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۲: عنوان و جایگاه موضوع
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳–۴: رشته؛ اندیس‌گذاری، برش و تغییرناپذیری
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۵: روش (method)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۷: متدهای رشته و مثال مخفف‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۹: چندتایی (tuple) و کاربردهای آن
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۰–۱۲: محدودهٔ range و لیست
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۳: مقایسهٔ ساختارهای پیمایش‌پذیر (فقط نام برده شده)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۴–۱۶: مجموعه (set) و متدهای آن
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۱۸: پرسش جلسه؛ دانشجویان بدون تمرین
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۹–۲۰: دیکشنری و فراخوانی مقدارها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۱–۲۲: شمارش نویسه‌های مقاله با دیکشنری
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۳: مرور پایانی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="01">جلسهٔ 01 — تابع بازگشتی، رشته و متد<a class="headerlink" href="#01" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> توابع و مقدارهای پیمایش‌پذیر (بخش ۴ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1A9kmKxo5Sm61NG2GC9LSXyQ_u9fqbM94/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> pyda_06_iterables.pdf</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ لایهٔ متنی pdftotext اسلایدهای ۲۳ صفحه‌ای <code>pyda_06_iterables.pdf</code> نوشته شده است؛ برای این جلسه رونوشت متنی slides-txt موجود نیست و متن لایهٔ pdftotext مبنا گرفته شده است. هر ادعا به شمارهٔ اسلاید ارجاع دارد.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>اسلاید ۲ چارچوب جلسه را می‌سازد: «تا اینجا بیشتر با مقدارهای پیمایش‌ناپذیر سر و کار داشتیم»؛ موضوع اسلایدها مقدارهای پیمایش‌پذیر است.</li>
+<li>رشته نخستین نمونه است: طول با len، اندیس‌گذاری، خواندن x[50] و دو شکل پیمایش با range(len(x)) و مستقیم روی رشته (اسلاید ۳).</li>
+<li>برش با الگوی x[start:stop:step] و عضویت با in؛ انتساب به نویسهٔ رشته ممکن نیست و نظرنویس «Strings are immutable» همین را می‌گوید (اسلاید ۴).</li>
+<li>روش (method) تابعی تصور می‌شود که به یک مقدار از نوع خاص تعلق دارد و پس از نقطه نوشته می‌شود؛ نمونهٔ 'qlgyg7jgwe'.count('g') با خروجی 3 (اسلاید ۵).</li>
+<li>متدهای رشته مرور می‌شوند: lower، upper، islower، count، find با شروع اختیاری، strip، startswith و split (اسلاید ۶) و در مثال مخفف‌سازی به‌کار می‌روند (اسلاید ۷).</li>
+<li>چندتایی (tuple) با تغییرناپذیری و الحاق معرفی می‌شود و دو کاربرد دارد: جابه‌جایی دو متغیر (swap) و بازگرداندن چند مقدار از تابع با return x,y (اسلایدهای ۸ و ۹).</li>
+<li>محدودهٔ range به‌صورت «صورتی بهینه برای ذخیرهٔ t» معرفی می‌شود با r = range(4, 40, 3) (اسلاید ۱۰) و لیست با متدهای تغییردهندهٔ x[0] = 'two' و append (اسلایدهای ۱۱ و ۱۲)؛ اسلاید ۱۲ می‌گوید برای مقدارهای تغییرناپذیر چنین متدی وجود ندارد.</li>
+<li>مجموعه (set) عناصر تکراری ندارد و ترتیب ندارد؛ set(L) روی لیست پرتکرار به {2, 3, 4, 6} می‌رسد و S[1] خطای not subscriptable می‌دهد (اسلاید ۱۴)؛ متدهای union، intersect، difference، issubset و issuperset می‌آیند (اسلایدهای ۱۵ و ۱۶).</li>
+<li>پرسش جلسه یافتن دانشجویانی است که هیچ تمرینی تحویل نداده‌اند و حل آن با تفاضل مجموعه‌هاست: set(L) - set(L1) - set(L2) - set(L3) (اسلایدهای ۱۷ و ۱۸).</li>
+<li>دیکشنری با دسترسی d['a'] و d[x] و متدهای keys و values (اسلاید ۲۰) و سپس شمارش نویسه‌های مقالهٔ نمونه با char_counter و مرتب‌سازی با sorted (اسلایدهای ۲۱ و ۲۲).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۲: عنوان و جایگاه موضوع<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱ عنوان «مقدارهای پیمایش‌پذیر» را با سربرگ «تحلیل داده با پایتون»، نام مدرس «علیرضا کدیور» و سال «1405» نشان می‌دهد. اسلاید ۲ با عنوان «مقدارها در پایتون» جملهٔ کلیدی جلسه را می‌گوید: «تا اینجا بیشتر با مقدارهای پیمایش‌ناپذیر سر و کار داشتیم»؛ یعنی از این پس به سراغ مقدارهایی می‌رویم که می‌توان روی آنها پیمایش کرد.</p>
+<h3 id="_4">اسلایدهای ۳–۴: رشته؛ اندیس‌گذاری، برش و تغییرناپذیری<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳ با عنوان «رشته str» رشتهٔ نمونه را می‌سازد: x = 'Sharif University of Technology'. سپس len(x) طول رشته را می‌دهد، x[0] نخستین نویسه را می‌خواند و x[50] اندیسی بزرگ‌تر از طول رشته است. دو شکل پیمایش روی رشته کنار هم آمده است: پیمایش با اندیس (for i in range(len(x)): print(x[i])) و پیمایش مستقیم روی نویسه‌ها (for i in x: print(i)).</p>
+<p>اسلاید ۴ با عنوان «اندیس‌گذاری و بُرِش» برش x[5:7] را با نظرنویس # x[start:stop:step] نشان می‌دهد و مقایسهٔ x[-1] == x[len(x)] را می‌آورد. عضویت با عملگر in برای نویسه و زیررشته آزموده می‌شود: 'U' in x و 'Sh' in x. در پایان تلاش انتساب x[0] = 'Z' با علامت «&gt;&gt;&gt; ?» همراه است و نظرنویس «# Strings are immutable (تغییر ناپذیر!)» نتیجه را می‌گوید: رشته تغییرناپذیر است.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+در اسلاید ۴ عبارت x[-1] == x[len(x)] عیناً آمده است؛ چون اندیس‌های رشته از ۰ تا len(x)-1 شماره می‌خورند، x[len(x)] خارج از بازهٔ اندیس‌ها است و فراخوانی آن خطا می‌دهد.</p>
+</blockquote>
+<h3 id="method">اسلاید ۵: روش (method)<a class="headerlink" href="#method" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۵ مفهوم «روش (method)» را تعریف می‌کند: «روش (method) را می‌توان تابعی تصور کرد که به یک مقدار از نوع خاص تعلق دارد و برای استفاده از آن در پایتون، آن را بعد از آوردن یک نقطه، بعد از مقدار مورد نظر می‌نویسند.» الگوی فراخوانی به‌صورت value.method() آمده است. نمونهٔ کد، شمارش وقوع است: 'qlgyg7jgwe'.count('g') با خروجی &gt;&gt;&gt; 3. ستون کنار اسلاید می‌افزاید: «به عنوان نمونه count در کد بالا یک روش (method) است که برای شمارش تعداد وقوع 'g' در 'qlgyg7jgwe' به کار رفته است.»</p>
+<h3 id="_5">اسلایدهای ۶–۷: متدهای رشته و مثال مخفف‌سازی<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۶ با عنوان «برخی از متدهای متداول برای اجرا روی رشته‌ها» فهرست زیر را روی همان رشتهٔ نمونه نشان می‌دهد: lower برای کوچک‌کردن حروف (x.lower())، upper برای بزرگ‌کردن ('h'.upper())، islower برای آزمون کوچک بودن ('h'.islower())، count برای شمارش زیررشته (x.count("i") و x.count("niv"))، find برای یافتن جایگاه نخستین وقوع (x.find("i") و x.find("i", 5) که جست‌وجو را از اندیس ۵ به بعد ادامه می‌دهد)، strip برای بریدن فاصله‌های دو سر ('    Sharif University    '.strip())، startswith برای بررسی آغاز رشته (x.startswith('S')) و split برای شکستن رشته (x.split(' ')).</p>
+<p>اسلاید ۷ با عنوان «مثال: مخفف‌سازی» سرواژهٔ رشتهٔ نمونه را می‌سازد: نخستین نویسهٔ رشته نقطهٔ شروع است (abbr = x[0])؛ در حلقه روی همهٔ اندیس‌ها هر جا نویسه‌ای فاصله بود و نویسهٔ بعدی حرف بزرگ بود (شرط x[i] == " " and x[i+1].isupper())، همان نویسهٔ بعدی به abbr افزوده می‌شود و در پایان با print چاپ می‌شود.</p>
+<h3 id="tuple">اسلایدهای ۸–۹: چندتایی (tuple) و کاربردهای آن<a class="headerlink" href="#tuple" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۸ با عنوان «چندتایی tuple» ساخت چندتایی را نشان می‌دهد: x = () چندتایی خالی است و type(x) نوع آن را می‌دهد؛ x = (2,) چندتایی تک‌عضوی است (با کامای انتهایی)؛ x = (2, 3, 'five') سه عضو دارد. برش x[0:1] روی چندتایی هم کار می‌کند. انتساب x[0] = 'two' با نظرنویس # immutable! انجام‌پذیر نیست؛ چندتایی تغییرناپذیر است. سپس x[0] و type(x[0]) خوانده می‌شوند. چندتایی تودرتو با y = (7, 'six', (4, 5)) می‌آید و الحاق دو چندتایی با x+y نشان داده می‌شود.</p>
+<p>اسلاید ۹ با عنوان «کاربرد tuple» دو کاربرد را ثبت می‌کند. کاربرد نخست با سرنویس ### swap: نخست دو خط انتساب x = y و سپس y = x می‌آید؛ سپس نسخهٔ با متغیر کمکی temp = y، y = x، x = temp؛ و در پایان جابه‌جایی تک‌خطی x , y = y , x و معادل پرانتزی آن (x , y) = (y , x). کاربرد دوم با سرنویس ### returns multiple values in a function است که با سه‌نقطه و دستور return x,y نشان داده می‌شود؛ یعنی تابع می‌تواند دو مقدار را به‌صورت یک چندتایی برگرداند.</p>
+<h3 id="range">اسلایدهای ۱۰–۱۲: محدودهٔ range و لیست<a class="headerlink" href="#range" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۰ با عنوان «محدوده range» می‌سازد: r = range(4, 40, 3) و type(r) نوع آن را نشان می‌دهد؛ print(r) هم آمده است و در کنارش t = (4, 7, 10, 13, 16, …, 28, 31, 34, 37) نوشته شده است. دو جملهٔ اسلاید نکتهٔ اصلی است: «r از نوع range است.» و «r را می‌توان صورتی بهینه برای ذخیرهٔ t تصور کرد.» پانوشت اسلاید «آموزش مقدماتی علوم داده و هوش مصنوعی با پایتون» است.</p>
+<p>اسلاید ۱۱ با عنوان «لیست list» لیست را می‌سازد: x = [ ] با type(x) و سپس x = [2, 3, 'five']. برخلاف رشته و چندتایی، اینجا تغییر درجا مجاز است: x[0] = 'two' با نظرنویس # mutates و x.append('three') با نظرنویس # mutates؛ پس از print(x) خروجی [2, 3, 'five', 'three'] دیده می‌شود.</p>
+<p>اسلاید ۱۲ همان کد لیست را تکرار می‌کند و ستون دوم آن درس اصلی را می‌دهد: برای رشتهٔ s = 'striiing' فراخوانی s . append('g') با علامت × و برای چندتایی t = (1, 2, 3) فراخوانی t . append(4) با علامت × نشان داده می‌شود؛ نظرنویس انتهایی می‌گوید «# There is no such method / # for an immutable objects!»؛ یعنی برای مقدارهای تغییرناپذیر چنین متدی وجود ندارد.</p>
+<h3 id="_6">اسلاید ۱۳: مقایسهٔ ساختارهای پیمایش‌پذیر (فقط نام برده شده)<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>متن استخراجی اسلاید ۱۳ تنها عنوان «مقایسه ساختارهای پیمایش‌پذیر» است؛ خودِ مقایسه در فایل جلسه نمی‌آید (فقط نام برده شده).</p>
+<h3 id="set">اسلایدهای ۱۴–۱۶: مجموعه (set) و متدهای آن<a class="headerlink" href="#set" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۴ با عنوان «مجموعه set» از یک لیست پرتکرار مجموعه می‌سازد: S = {3, 2, 4, 5} با type(S) و خروجی set؛ سپس L = [3, 4, 4, 6, 4, 2, 3, 3] و S = set(L) و پس از print(S) خروجی {2, 3, 4, 6} می‌آید؛ یعنی تکرارها حذف شده‌اند. ستون دوم اسلاید تلاش اندیس‌گذاری را نشان می‌دهد: &gt;&gt;&gt; S[1] با خطای «TypeError: 'set' object is not subscriptable». دو جملهٔ ستون دوم نکته‌های اصلی مجموعه‌اند: «برعکس متغیرهای پیمایش‌پذیری که تا کنون دیدیم، عناصر یک مجموعه تکراری نیستند. ✓» و «ترتیب ندارند تا بتوان با استفاده از آن چندمین عنصر را صدا کرد. ✓»</p>
+<p>اسلاید ۱۵ با عنوان «متدهای مجموعه» سه مجموعهٔ نمونه می‌سازد (A = {3, 2, 4, 5} و B = {5, 7, 9, 3 , 4 , 8} و C = {2, 3 , 5}) و اجتماع و اشتراک را نشان می‌دهد: A.union(B) == B.union(A) با نماد 𝑨∪𝑩، A.union(B, C) با نماد 𝑨∪𝑩∪𝑪، A.intersect(B) == B.intersect(A) با نماد 𝑨∩𝑩 و A.intersect(B, C) با نماد 𝑨∩𝑩∩𝑪.</p>
+<p>اسلاید ۱۶ باز هم «متدهای مجموعه» است: تفاضل با B - A و معادل متدی آن B.difference(A) و برابری این دو در B - A == B.difference(A)؛ سپس A.issubset(B) و A.issuperset(C).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+نام استاندارد متد اشتراک مجموعه‌ها در پایتون intersection است؛ در متن اسلاید ۱۵ همین متد به‌صورت intersect نوشته شده است.</p>
+</blockquote>
+<h3 id="_7">اسلایدهای ۱۷–۱۸: پرسش جلسه؛ دانشجویان بدون تمرین<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۷ پرسش جلسه را مطرح می‌کند: «سوال. لیست کل دانشجویان (L) و لیست دانشجویانی که تمرین اول و دوم و سوم را تحویل داده‌اند (L1 و L2 و L3) در اختیار داریم. لیست دانشجویانی که هیچ تمرینی تحویل نداده‌اند را پیدا کنید.» اسلاید ۱۸ همان پرسش را با داده و حل تکرار می‌کند: لیست‌های L، L1، L2 و L3 با نام دانشجویان می‌آیند و حل با تفاضل مجموعه‌هاست: set(L) - set(L1) - set(L2) - set(L3) و در پایان print(L0)؛ نام L0 در همین اسلاید تعریف نشده است.</p>
+<h3 id="_8">اسلایدهای ۱۹–۲۰: دیکشنری و فراخوانی مقدارها<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۹ سرصفحهٔ «دیکشنری dict» است. اسلاید ۲۰ با عنوان «فراخوانی مقدارها در دیکشنری» می‌سازد: d = {'a': [1,1,1],   's':[1,3,5,7], 'k': (2,4,6,8,10)}. دسترسی با کلید: d['a'] با خروجی [1, 1, 1]؛ سپس x = 's' و d[x] با خروجی [1, 3, 5, 7]؛ یعنی کلید می‌تواند در متغیر هم باشد. در پایان d.keys() با نظرنویس # returns dict_keys و d.values() با نظرنویس # returns dict_values.</p>
+<h3 id="_9">اسلایدهای ۲۱–۲۲: شمارش نویسه‌های مقاله با دیکشنری<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۱ متن نمونه را می‌آورد: آغاز مقالهٔ «In Syria, Trump Distills a Foreign Policy of Impulse, and Faces the Fallout» نوشتهٔ Peter Baker و Lara Jakes (NYTimes) به تاریخ Oct. 10, 2019، با چند سطر از متن مقاله که خودِ اسلاید در میانهٔ آن با «… … …» کوتاه کرده است و نشانی منبع: https://www.nytimes.com/2019/10/10/us/politics/trump-syria-turkey.html. این متن ورودی شمارش نویسه‌هاست.</p>
+<p>اسلاید ۲۲ کد شمارش را نشان می‌دهد: حلقه روی نویسه‌های article؛ اگر نویسه در کلیدهای char_counter بود شمارندهٔ آن یکی زیاد می‌شود و در غیر این صورت با مقدار ۱ ساخته می‌شود. سپس char_counter_sorted = sorted((value, key) for (key,value) in char_counter.items()) جفت‌های (تعداد، نویسه) را مرتب می‌کند و char_counter_sorted[-10:] ده عضو آخر را می‌گیرد.</p>
+<h3 id="_10">اسلاید ۲۳: مرور پایانی<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>اسلاید پایانی با عنوان «مقدارها در پایتون» و واژهٔ «مرور» است و متن دیگری ندارد.</p>
+<h2 id="_11">کدهای جلسه<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>کدهای جلسه روی اسلایدها آمده‌اند؛ بلوک‌های مهم عیناً:</p>
+<p><strong>۱) اسلاید ۳ — رشته، اندیس و دو شکل پیمایش:</strong></p>
+<pre><code class="language-python">x = 'Sharif University of Technology'
+
+len(x)
+x[0]
+x[50]
+
+for i in range(len(x)):
+    print(x[i])
+
+for i in x:
+    print(i)
+</code></pre>
+<p>توضیح: رشتهٔ نمونه؛ طول با len؛ اندیس ۵۰ بزرگ‌تر از طول رشته است؛ پیمایش با اندیس و پیمایش مستقیم روی نویسه‌ها.</p>
+<p><strong>۲) اسلاید ۴ — برش، عضویت و تغییرناپذیری:</strong></p>
+<pre><code class="language-python">x = 'Sharif University of Technology'
+x[5:7] # x[start:stop:step]
+x[-1] == x[len(x)]
+
+'U' in x
+'Sh' in x
+
+x[0] = 'Z'
+&gt;&gt;&gt; ?
+# Strings are immutable (تغییر ناپذیر!)
+</code></pre>
+<p>توضیح: الگوی برش سه‌بخشی؛ عضویت نویسه و زیررشته با in؛ انتساب به نویسهٔ رشته ممکن نیست.</p>
+<p><strong>۳) اسلاید ۵ — نمونهٔ method:</strong></p>
+<pre><code class="language-python">value.method()
+'qlgyg7jgwe'.count('g')
+&gt;&gt;&gt; 3
+</code></pre>
+<p>توضیح: متد پس از نقطه و متصل به مقدار نوشته می‌شود؛ count در این نمونه تعداد وقوع 'g' را می‌شمارد.</p>
+<p><strong>۴) اسلاید ۶ — متدهای رشته:</strong></p>
+<pre><code class="language-python">x = 'Sharif University of Technology'
+x.lower()
+'h'.upper()
+'h'.islower()
+x.count(&quot;i&quot;)
+x.count(&quot;niv&quot;)
+x.find(&quot;i&quot;)
+x.find(&quot;i&quot;, 5)
+'    Sharif University    '.strip()
+x.startswith('S')
+x.split(' ')
+</code></pre>
+<p>توضیح: کوچک و بزرگ‌کردن حروف، آزمون نوع نویسه، شمارش و یافتن (با نقطهٔ شروع اختیاری)، بریدن فاصله‌های دو سر، بررسی آغاز رشته و شکستن رشته.</p>
+<p><strong>۵) اسلاید ۷ — مثال مخفف‌سازی:</strong></p>
+<pre><code class="language-python">x = 'Sharif University of Technology'
+
+abbr = x[0]
+for i in range(len(x)):
+    if x[i] == &quot; &quot; and x[i+1].isupper():
+        abbr = abbr + x[i+1]
+
+print(abbr)
+</code></pre>
+<p>توضیح: سرواژه از نویسهٔ نخست شروع می‌شود و نویسهٔ پس از هر فاصله به شرط حرف بزرگ بودن به آن افزوده می‌شود.</p>
+<p><strong>۶) اسلاید ۸ — چندتایی:</strong></p>
+<pre><code class="language-python">x = ()
+type(x)
+x = (2,)
+type(x)
+x = (2, 3, 'five')
+x[0:1]
+x[0] = 'two' # immutable!
+x[0]
+type(x[0])
+y = (7, 'six', (4, 5))
+x+y
+</code></pre>
+<p>توضیح: چندتایی خالی و تک‌عضوی (با کاما)؛ برش؛ تغییرناپذیری؛ چندتایی تودرتو و الحاق.</p>
+<p><strong>۷) اسلاید ۹ — کاربردهای چندتایی: swap و بازگرداندن چند مقدار:</strong></p>
+<pre><code class="language-python">### swap
+x = y
+y = x
+
+temp = y
+y = x
+x = temp
+
+x , y = y , x
+(x , y) = (y , x)
+
+### returns multiple values in a function
+ …
+ return x,y
+</code></pre>
+<p>توضیح: جابه‌جایی با متغیر کمکی temp یا در یک خط با انتساب چندگانه؛ تابع با return x,y دو مقدار برمی‌گرداند.</p>
+<p><strong>۸) اسلایدهای ۱۰ تا ۱۲ — range و لیست:</strong></p>
+<pre><code class="language-python">r = range(4, 40, 3)
+type(r)
+
+print(r)
+t = (4, 7, 10, 13, 16, …, 28, 31, 34, 37)
+
+x = [ ]
+type(x)
+x = [2, 3, 'five']
+
+x[0] = 'two' # mutates
+x.append('three') # mutates
+
+print(x)
+&gt;&gt;&gt; [2, 3, 'five', 'three']
+</code></pre>
+<p>توضیح: r از نوع range و تصویر بهینهٔ ذخیرهٔ t است؛ لیست تغییرپذیر است و append عضوی به انتها می‌افزاید.</p>
+<p>و در ادامهٔ همان اسلایدها، ستون دوم اسلاید ۱۲:</p>
+<pre><code class="language-python">s = 'striiing'
+s . append('g') ×
+t = (1, 2, 3)
+t . append(4) ×
+
+# There is no such method
+# for an immutable objects!
+</code></pre>
+<p>توضیح: append برای رشته و چندتایی معنا ندارد؛ متد تغییردهنده فقط برای مقدارهای تغییرپذیر هست.</p>
+<p><strong>۹) اسلایدهای ۱۴ تا ۱۶ — مجموعه و متدهای آن:</strong></p>
+<pre><code class="language-python">S = {3, 2, 4, 5}
+type(S)
+&gt;&gt;&gt; set
+
+L = [3, 4, 4, 6, 4, 2, 3, 3]
+S = set(L)
+type(S)
+&gt;&gt;&gt; set
+print(S)
+&gt;&gt;&gt; {2, 3, 4, 6}
+</code></pre>
+<pre><code class="language-python">A = {3, 2, 4, 5}
+B = {5, 7, 9, 3 , 4 , 8}
+C = {2, 3 , 5}
+A.union(B) == B.union(A)   # 𝑨∪𝑩
+A.union(B, C)    # 𝑨∪𝑩∪𝑪
+A.intersect(B) == B.intersect(A)   # 𝑨∩𝑩
+A.intersect(B, C)   # 𝑨∩𝑩∩𝑪
+
+B - A
+B.difference(A)
+B - A == B.difference(A)
+A.issubset(B)
+A.issuperset(C)
+</code></pre>
+<p>توضیح: set(L) تکرارها را حذف می‌کند و اندیس‌گذاری S[1] خطای not subscriptable می‌دهد؛ اجتماع، اشتراک و تفاضل با متد یا عملگر؛ آزمون زیرمجموعه و ابرمجموعه.</p>
+<p>و خطای اندیس‌گذاری مجموعه در ستون دوم اسلاید ۱۴:</p>
+<pre><code class="language-python">&gt;&gt;&gt; S[1]
+TypeError: 'set' object is
+not subscriptable
+</code></pre>
+<p><strong>۱۰) اسلایدهای ۱۷ و ۱۸ — پرسش و حل:</strong></p>
+<pre><code class="language-python">L = ['Ali', 'Hossein', 'Elham', 'Maryam', 'Sadegh', 'Sajad', 'Vahid', 'Zahra']
+
+L1 = ['Ali', 'Hossein', 'Elham', 'Sadegh']
+
+L2 = ['Hossein', 'Elham', 'Sajad', 'Zahra']
+
+L3 = ['Ali', 'Hossein', 'Elham', 'Sadegh']
+
+
+set(L) - set(L1) - set(L2) - set(L3)
+print(L0)
+</code></pre>
+<p>توضیح: حل پرسش با تفاضل مجموعه‌ها؛ عناصری از مجموعهٔ L که در هیچ‌یک از سه مجموعهٔ تمرین نیستند باقی می‌مانند.</p>
+<p><strong>۱۱) اسلایدهای ۲۰ و ۲۲ — دیکشنری و شمارش نویسه‌ها:</strong></p>
+<pre><code class="language-python">d = {'a': [1,1,1],   's':[1,3,5,7],
+'k': (2,4,6,8,10)}
+d['a']
+&gt;&gt;&gt; [1, 1, 1]
+x = 's'
+d[x]
+&gt;&gt;&gt; [1, 3, 5, 7]
+d.keys() # returns dict_keys
+d.values() # returns dict_values
+</code></pre>
+<pre><code class="language-python">for letter in article:
+    if letter in char_counter.keys():
+        char_counter[letter] += 1
+    else:
+        char_counter[letter] = 1
+char_counter
+
+char_counter_sorted = sorted((value, key) for (key,value) in char_counter.items())
+
+char_counter_sorted[-10:]
+</code></pre>
+<p>توضیح: دسترسی با کلید (مستقیم یا از راه متغیر)؛ keys و values؛ شمارش نویسه‌های article در دیکشنری و مرتب‌سازی جفت‌های (تعداد، نویسه) با sorted و گرفتن ده عضو آخر.</p>
+<h2 id="_12">ریز مطالب تدریس‌شده<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>اسلاید</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td>عنوان: مقدارهای پیمایش‌پذیر</td>
+<td>تحلیل داده با پایتون؛ علیرضا کدیور؛ 1405</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>مقدارها در پایتون</td>
+<td>تا اینجا بیشتر با مقدارهای پیمایش‌ناپذیر سر و کار داشتیم</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>رشته (str)</td>
+<td>len، اندیس‌گذاری، x[50]؛ پیمایش با range(len(x)) و مستقیم</td>
+</tr>
+<tr>
+<td>۴</td>
+<td>اندیس‌گذاری و بُرِش</td>
+<td>x[5:7] با الگوی x[start:stop:step]؛ 'U' in x و 'Sh' in x؛ Strings are immutable</td>
+</tr>
+<tr>
+<td>۵</td>
+<td>روش (method)</td>
+<td>value.method()؛ 'qlgyg7jgwe'.count('g') با خروجی 3</td>
+</tr>
+<tr>
+<td>۶</td>
+<td>متدهای رشته</td>
+<td>lower، upper، islower، count، find با شروع اختیاری، strip، startswith، split</td>
+</tr>
+<tr>
+<td>۷</td>
+<td>مثال: مخفف‌سازی</td>
+<td>نویسهٔ پس از هر فاصله به شرط x[i+1].isupper() به abbr افزوده می‌شود</td>
+</tr>
+<tr>
+<td>۸</td>
+<td>چندتایی (tuple)</td>
+<td>x = (2,) تک‌عضوی؛ x[0] = 'two' با immutable!؛ تودرتو y = (7, 'six', (4, 5))؛ الحاق x+y</td>
+</tr>
+<tr>
+<td>۹</td>
+<td>کاربرد tuple</td>
+<td>swap با temp یا x , y = y , x؛ بازگرداندن چند مقدار با return x,y</td>
+</tr>
+<tr>
+<td>۱۰</td>
+<td>محدودهٔ range</td>
+<td>r = range(4, 40, 3)؛ «r را می‌توان صورتی بهینه برای ذخیرهٔ t تصور کرد»</td>
+</tr>
+<tr>
+<td>۱۱</td>
+<td>لیست (list)</td>
+<td>x[0] = 'two' و append با نظرنویس mutates؛ خروجی [2, 3, 'five', 'three']</td>
+</tr>
+<tr>
+<td>۱۲</td>
+<td>لیست و مقدار تغییرناپذیر</td>
+<td>s.append و t.append با ×؛ «There is no such method for an immutable objects!»</td>
+</tr>
+<tr>
+<td>۱۳</td>
+<td>مقایسهٔ ساختارهای پیمایش‌پذیر</td>
+<td>فقط نام برده شده (سرصفحه)</td>
+</tr>
+<tr>
+<td>۱۴</td>
+<td>مجموعه (set)</td>
+<td>set(L) روی لیست پرتکرار → {2, 3, 4, 6}؛ S[1] خطا؛ عناصر تکراری نیستند و ترتیب ندارند</td>
+</tr>
+<tr>
+<td>۱۵</td>
+<td>متدهای مجموعه</td>
+<td>union و intersect با نمادهای 𝑨∪𝑩 و 𝑨∩𝑩 روی A، B و C</td>
+</tr>
+<tr>
+<td>۱۶</td>
+<td>متدهای مجموعه (۲)</td>
+<td>B - A و B.difference(A) هم‌ارز؛ issubset و issuperset</td>
+</tr>
+<tr>
+<td>۱۷</td>
+<td>پرسش جلسه</td>
+<td>یافتن دانشجویانی که هیچ تمرینی تحویل نداده‌اند</td>
+</tr>
+<tr>
+<td>۱۸</td>
+<td>پرسش با داده و حل</td>
+<td>لیست‌های L تا L3؛ حل با set(L) - set(L1) - set(L2) - set(L3) و print(L0)</td>
+</tr>
+<tr>
+<td>۱۹</td>
+<td>دیکشنری (dict)</td>
+<td>سرصفحه</td>
+</tr>
+<tr>
+<td>۲۰</td>
+<td>فراخوانی مقدارها در دیکشنری</td>
+<td>d['a'] و d[x] با خروجی‌ها؛ d.keys() و d.values()</td>
+</tr>
+<tr>
+<td>۲۱</td>
+<td>مقالهٔ نمونه</td>
+<td>متن NYT با نشانی منبع؛ ورودی شمارش نویسه‌ها</td>
+</tr>
+<tr>
+<td>۲۲</td>
+<td>شمارش نویسه‌ها</td>
+<td>char_counter با keys()؛ sorted((value, key) ...)؛ char_counter_sorted[-10:]</td>
+</tr>
+<tr>
+<td>۲۳</td>
+<td>مرور</td>
+<td>«مقدارها در پایتون — مرور»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_13">در این جلسه نیامده<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<ul>
+<li>تابع بازگشتی با وجود حضور در عنوان رسمی جلسه؛ هیچ اسلایدی از این فایل تعریف یا مثالی از بازگشت ندارد.</li>
+<li>محتوای مقایسهٔ ساختارهای پیمایش‌پذیر؛ اسلاید ۱۳ فقط سرصفحه است و جدول یا متن مقایسه‌ای نمی‌آید (فقط نام برده شده).</li>
+<li>تعریف کامل تابعی که چند مقدار برمی‌گرداند؛ اسلاید ۹ فقط سه‌نقطه و دستور return x,y را نشان می‌دهد.</li>
+<li>متدهای دیگر لیست (درج در جایگاه مشخص، حذف، مرتب‌سازی)؛ در اسلایدها از لیست فقط اندیس‌گذاری و append آمده است.</li>
+<li>خروجی چند دستور در متن نمی‌آید؛ مانند print(r) در اسلاید ۱۰ و خروجی حل پرسش در اسلاید ۱۸ (و نام L0 در همان اسلاید تعریف نشده است).</li>
+</ul>
+<h2 id="_14">تمرین‌های جلسه<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<p>تنها پرسش ثبت‌شده در فایل جلسه، پرسش اسلایدهای ۱۷ و ۱۸ است؛ صورت آن عیناً:</p>
+<blockquote>
+<p>سوال. لیست کل دانشجویان (L) و لیست دانشجویانی که تمرین اول و دوم و سوم را تحویل داده‌اند (L1 و L2 و L3) در اختیار داریم. لیست دانشجویانی که هیچ تمرینی تحویل نداده‌اند را پیدا کنید.</p>
+</blockquote>
+<p>داده‌ها و کد حل در اسلاید ۱۸ آمده است:</p>
+<pre><code class="language-python">L = ['Ali', 'Hossein', 'Elham', 'Maryam', 'Sadegh', 'Sajad', 'Vahid', 'Zahra']
+
+L1 = ['Ali', 'Hossein', 'Elham', 'Sadegh']
+
+L2 = ['Hossein', 'Elham', 'Sajad', 'Zahra']
+
+L3 = ['Ali', 'Hossein', 'Elham', 'Sadegh']
+
+
+set(L) - set(L1) - set(L2) - set(L3)
+print(L0)
+</code></pre>
+<p>جز این پرسش، تمرین دیگری در اسلایدها نیست؛ مثال مخفف‌سازی اسلاید ۷ همراه با کد حل ارائه شده است.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../../03/05/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۵ — مرور مباحث گذشته">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۵ — مرور مباحث گذشته
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۲ — رشته و تابع بازگشتی">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۲ — رشته و تابع بازگشتی
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

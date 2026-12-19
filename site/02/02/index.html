@@ -1,0 +1,4272 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/02/02/">
+      
+      
+        <link rel="prev" href="../01/">
+      
+      
+        <link rel="next" href="../03/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#02" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۶: عنوان، تفکر محاسباتی و تعریف کامپیوتر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۷–۱۲: حافظه، دستگاه دهدهی و دستگاه دودویی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۳–۱۷: ثبت متن، تصویر و صوت
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۸–۳۶: اطلاعات، بیت و هرم دانش
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۷–۴۴: پردازش، گریز به منطق و جدول‌های درستی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۵–۵۷: مدار الکتریکی، دروازهٔ منطقی، جمع ۲ بیتی و قانون مور
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۵۸–۶۵: انتزاع عملکرد و ساختار سلسله مراتبی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶۶–۷۶: مثال نقاشی با مربع‌ها و انتزاع متن از رشته‌های صفر و یک
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۷۷–۸۴: انتزاع زبان از متن و پرسش پایانی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۶: عنوان، تفکر محاسباتی و تعریف کامپیوتر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۷–۱۲: حافظه، دستگاه دهدهی و دستگاه دودویی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۳–۱۷: ثبت متن، تصویر و صوت
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۸–۳۶: اطلاعات، بیت و هرم دانش
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۷–۴۴: پردازش، گریز به منطق و جدول‌های درستی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۵–۵۷: مدار الکتریکی، دروازهٔ منطقی، جمع ۲ بیتی و قانون مور
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۵۸–۶۵: انتزاع عملکرد و ساختار سلسله مراتبی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶۶–۷۶: مثال نقاشی با مربع‌ها و انتزاع متن از رشته‌های صفر و یک
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۷۷–۸۴: انتزاع زبان از متن و پرسش پایانی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="02">جلسهٔ 02 — ساختار سلسله مراتبی و انتزاع عملکردی<a class="headerlink" href="#02" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> مقدمه‌ای بر کامپیوتر و برنامه‌نویسی (بخش ۲ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1fJFXvsnMx9cSBRrwoMvpDJaQf6ZZa1eJ/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> pyda_02_computer_intro.pdf (۸۴ اسلاید)</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل جلسه (اسلایدهای pyda_02_computer_intro.pdf) نوشته شده است و هر ادعا به شمارهٔ اسلاید ارجاع دارد. رونوشت متنی جداگانه (VLM) برای این اسلایدها در دسترس نبوده و مبنای درسنامه، متن استخراج‌شدهٔ pdftotext از همین فایل است؛ اسلایدهای ۲، ۳، ۱۵، ۵۵، ۵۶ و ۸۱ تا ۸۳ متن قابل استخراج ندارند و با «(بدون متن قابل استخراج)» مشخص شده‌اند. در متن pdftotext برخی واژه‌ها خراب استخراج شده‌اند (مانند «کدامپیوتر» به‌جای «کامپیوتر» یا «ترانزیددسدددددددتورها» به‌جای «ترانزیستورها») که فقط در موارد مطمئن اصلاح شده‌اند.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>تعریف «تفکر محاسباتی» در سه جزء (طرح مسئله، راهکار گام‌به‌گام یا الگوریتم، ماشین حل مسئله) و تعریف کلی کامپیوتر با چرخهٔ ورودی، حافظه، الگوریتم و خروجی (اسلایدهای ۵ و ۶).</li>
+<li>از پرسش شمارش نقاط زرد تا دستگاه عددی: دستگاه دهدهی، دستگاه دودویی با کمترین تعداد نماد و نمایش عدد ۲۳۷ در مبنای دو به‌عنوان «کلید ثبت» و «ابداع حافظه» (اسلایدهای ۷ تا ۱۲).</li>
+<li>تبدیل متن، تصویر و صوت به عدد: استانداردهای کدگذاری حرف (ASCII، UTF-8، UTF-16، UTF-32)، پیکسل و RGB و نمونه‌برداری صوت با دقت ۴ بیتی و ۱۶ وضعیت از ‎-8‎ تا ۷ (اسلایدهای ۱۳ تا ۱۷).</li>
+<li>تعریف اطلاعات («هر تفاوتی که تفاوت‌آفرین باشد») و معرفی bit با پیام «بیت: کوچک‌ترین واحد حافظه» و ساخت گام‌به‌گام یک رشتهٔ بیتی (اسلایدهای ۱۸ تا ۳۲).</li>
+<li>«واحدهای اندازه‌گیری اطلاعات» (فقط نام برده شده)، هرم «داده → اطلاعات → دانش → بینش → خرد» و پرسش موضوع مطالعهٔ علوم موضوعی و علوم کامپیوتر (اسلایدهای ۳۳ تا ۳۶).</li>
+<li>گریز به منطق: گزاره منطقی، عطف منطقی (و) با مثال «مجرم یا متهم» و فصل منطقی (یا) با مثال «جویای کار» (اسلایدهای ۳۹ تا ۴۱).</li>
+<li>جدول درستی «و» و «یا»، پیاده‌سازی عملگرها با ترانزیستور و دروازهٔ منطقی (Logic Gate)، مثال جمع ۲ بیتی و قانون مور (اسلایدهای ۴۲ تا ۵۷).</li>
+<li>پیام محوری جلسه: کامپیوتر ساختار سلسله‌مراتبی دارد و «انتزاع عملکرد» مفهومی بنیادین در پیدایش و پیشرفت کامپیوتر است؛ همراه با نمودارهای «حافظه/پردازش» و دو نتیجه (پیدایش سیستم‌های پیچیده؛ عیب‌یابی کارآمد، تقسیم کار و توسعه) (اسلایدهای ۵۸ تا ۶۵).</li>
+<li>مثال نقاشی با مربع‌ها و پیام «جزئیات را فراموش کن...»، انتزاع متن از رشته‌های صفر و یک، انتزاع زبان از متن و پرسش پایانی دربارهٔ ارتباط با ماشین (اسلایدهای ۶۶ تا ۸۴).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۶: عنوان، تفکر محاسباتی و تعریف کامپیوتر<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱ عنوان است: «مقدمه‌ای کوتاه درباره کامپیوتر — تحلیل داده با پایتون — علیرضا کدیور — ۱۴۰۵» (اسلاید ۱). اسلایدهای ۲ و ۳ متن قابل استخراج ندارند (بدون متن قابل استخراج) و اسلاید ۴ در متن استخراج‌شده فقط دو نماد «+ -» را دارد (بدون شرح متنی) (اسلایدهای ۲ تا ۴).</p>
+<p>اسلاید ۵ «تفکر محاسباتی» را با سه جزء معرفی می‌کند (اسلاید ۵):</p>
+<ul>
+<li>«طرح مسئله به گونه‌ای که اطلاعات مورد نیاز برای حل آن و پاسخ نهایی کاملاً مشخص باشد.»</li>
+<li>«راهکار ساده و گام‌به‌گام برای حل مسئله (الگوریتم)»</li>
+<li>«ماشین حل مسئله (کامپیوتر)»</li>
+</ul>
+<p>اسلاید ۶ به پرسش «کامپیوتر چیست؟» پاسخ کلی می‌دهد (اسلاید ۶):</p>
+<blockquote>
+<p>کامپیوتر در یک تعریف کلی ابزاری است برای حل مسائل محاسباتی و پردازشی که اطلاعات را به عنوان ورودی دریافت می‌کند، آن‌ها را در حافظه ثبت می‌کند، تحت مجموعه‌ای از دستورالعمل‌های مشخص و از پیش تعیین‌شده (الگوریتم) پردازش می‌کند و نتیجه نهایی را به بعنوان خروجی ارائه می‌کند.</p>
+</blockquote>
+<h3 id="_4">اسلایدهای ۷–۱۲: حافظه، دستگاه دهدهی و دستگاه دودویی<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۷ با عنوان «حافظه» می‌پرسد: «چه تعداد نقطه زرد در این تصویر هست؟» (اسلاید ۷).</p>
+<p>اسلاید ۸ «دستگاه دهدهی» را معرفی می‌کند: «در دستگاه دهدهی نماد برای ثبت وجود دارد» و «ما معمولاً از این دستگاه عددی استفاده می‌کنیم» (اسلاید ۸).</p>
+<p>اسلاید ۹ «دستگاه دودویی» را می‌آورد: «برای شمارش تعداد مورد نظرمان می‌توانیم از یک دستگاه عددی با تعداد نماد کمتر استفاده کنیم. دستگاه عددی دودویی کمترین تعداد نماد را دارد.» (اسلاید ۹).</p>
+<p>اسلاید ۱۰ بسط عدد ۲۳۷ را در مبنای دو نشان می‌دهد: «237 = ۱×2⁷ + ۱×2⁶ + ۱×2⁵ + ۰×2⁴ + ۱×2³ + ۱×2² + ۰×2¹ + ۱×2⁰» و در نتیجه «(11101101)₂ = (237)₁₀» (اسلاید ۱۰). در متن استخراج‌شده، نماهای توان چسبیده به‌صورت «27، 26، 25، 24، 23، 22، 21، 20» و رشتهٔ دودویی به‌دلیل چینش راست‌به‌چپ وارونه آمده‌اند؛ مقدار درست «11101101» از روی ضرایب همین اسلاید (۱،۱،۱،۰،۱،۱،۰،۱) خوانده می‌شود.</p>
+<p>اسلاید ۱۱ نتیجه را جمع‌بندی می‌کند: «دستگاه دودویی (استفاده از مبنای دو برای نمایش اعداد) کلید ثبت تعداد مورد نظر ما در کامپیوتر است و ابداع چیزی به نام حافظه برای ماشین است» و نمایش «(11101101)₂ = (237)₁₀» را تکرار می‌کند (اسلاید ۱۱).</p>
+<p>اسلاید ۱۲ فقط رشتهٔ دودویی «11101101» را نشان می‌دهد (در استخراج: «𝟏𝟏𝟏𝟎𝟏𝟏𝟎𝟏») (اسلاید ۱۲).</p>
+<h3 id="_5">اسلایدهای ۱۳–۱۷: ثبت متن، تصویر و صوت<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۳ مسیر جلسه را ادامه می‌دهد (اسلاید ۱۳):</p>
+<ul>
+<li>«تا اینجا توانستیم اعداد را با تبدیل به یک وضعیت دوتایی به خاطر بسپاریم و به واسطه پیاده کردن عملگرهای منطقی مانند و و یا و ... در قالب مدارهای الکتریکی روی آن محاسبات ریاضی هم انجام بدهیم.»</li>
+<li>«دیگر انواع اطلاعات مانند متن، تصویر، صدا، دما، رطوبت و ... را چگونه به عنوان ورودی به کامپیوتر بدهیم؟»</li>
+<li>«اگر بتوانیم انواع دیگر اطلاعات را هم به صورتی به عدد تبدیل کنیم می‌توانیم آن‌ها را هم وارد کامپیوتر کنیم. آیا این کار امکان‌پذیر است؟ چگونه؟»</li>
+</ul>
+<p>اسلاید ۱۴ «متن (Text)» را حل می‌کند: «قرارداد کردن مجموعه‌ای مشخص از اعداد برای نشان دادن حروف (Characters) کافیست تا بتوانیم اطلاعات متنی را هم در حافظه ثبت کنیم.» و ادامه می‌دهد که برای این کار توافق‌هایی برای کد کردن متن (حروف) در دنیا مورد توافق قرار گرفته که به آن‌ها «استانداردهای کد کردن حرف (Character Encoding Standard)» می‌گویند؛ «مانند این موارد: ASCII (American Standard Code for Information Interchange)، UTF-8، UTF-16، UTF-32» (اسلاید ۱۴).</p>
+<p>اسلاید ۱۵ متن قابل استخراج ندارد (بدون متن قابل استخراج).</p>
+<p>اسلاید ۱۶ «تصویر» را معرفی می‌کند: «تعریف کوچک‌ترین واحد نمایش تصویر به نام پیکسل (Pixel)، تعریف موقعیت مکانی آن با دو عدد برای توصیف موقعیت افقی و موقعیت عمودی آن و سه عدد برای توصیف رنگ آن: قرمز سبز آبی برای ساختن رنگ‌های دیگر از ترکیب این سه رنگ (به این دستگاه ثبت رنگ‌ها اصطلاحاً RGB می‌گویند).» (اسلاید ۱۶).</p>
+<p>اسلاید ۱۷ «صوت» را با یک شکل توضیح می‌دهد: «در این شکل، صوت به شکل یک موج با رنگ قرمز نمایش داده شده و در یک فاصله ۴ بیتی برای ثبت ۱۶ وضعیت ممکن (از ‎-8‎ تا ۷) از حالت پیوسته (آنالوگ) به گسسته (دیجیتال) تبدیل شده و با رنگ آبی نمایش داده شده است.» (اسلاید ۱۷).</p>
+<h3 id="_6">اسلایدهای ۱۸–۳۶: اطلاعات، بیت و هرم دانش<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۸ با عنوان «اطلاعات» نشان می‌دهد که همهٔ انواع اطلاعات به رشتهٔ صفر و یک تبدیل می‌شوند: یک رشتهٔ دوازده بیتی (در استخراج: «011101010010») و برچسب‌های «صدا»، «تصویر»، «متن»، «عدد» و در ادامه «ویدئو»، «دما»، «رطوبت»، «فشار» و «...»؛ همچنین رقتهای «26432» با قلم ریاضی در متن استخراج شده که بخشی از فرمول تصویر اسلاید است (اسلاید ۱۸).</p>
+<p>اسلاید ۱۹ پرسش «اطلاعات — تعریف؟» را مطرح می‌کند (اسلاید ۱۹) و اسلاید ۲۰ پاسخ می‌دهد: «هر تفاوتی که تفاوت‌آفرین باشد.» (اسلاید ۲۰).</p>
+<p>اسلاید ۲۱ همان پاسخ را با نمایش دو نماد «0» و «1» تکرار می‌کند (اسلاید ۲۱) و اسلاید ۲۲ نام این دو حالت را می‌آورد: «binary digit» که به اختصار «bit» نوشته شده است (اسلاید ۲۲).</p>
+<p>اسلایدهای ۲۳ تا ۳۲ ده اسلاید پیاپی هستند که در هر یک یک بیت (به ترتیب ۱، ۰، ۱، ۰، ۱، ۰، ۱، ۰، ۱، ۰) در کنار همین مفاهیم نمایش داده می‌شود و پیام «بیت: کوچک‌ترین واحد حافظه» تکرار می‌گردد (اسلایدهای ۲۳ تا ۳۲).</p>
+<p>اسلاید ۳۳ عنوان «واحدهای اندازه‌گیری اطلاعات» را دارد؛ بدون شرح بیشتر در متن استخراج‌شده (فقط نام برده شده) (اسلاید ۳۳).</p>
+<p>اسلاید ۳۴ هرم دانش را از پایین به بالا نشان می‌دهد: «داده | Data»، «اطلاعات | Information»، «دانش | Knowledge»، «بینش | Insight» و «خرد | Wisdom» همراه با واژهٔ «خالقیت» در رأس؛ پانویس اسلاید «d-learn.ir — کارگاه آشنایی با کامپیوتر و هوش مصنوعی» است (اسلاید ۳۴).</p>
+<p>اسلاید ۳۵ می‌گوید «هر یک از علوم موضوعی مشخص برای مطالعه دارند» و شش علم را نام می‌برد: جامعه‌شناسی، شیمی، فیزیک، آمار، روان‌شناسی، زیست‌شناسی (اسلاید ۳۵).</p>
+<p>اسلاید ۳۶ همین فهرست را با افزودن «علوم کامپیوتر» و نشانهٔ «؟» تکرار می‌کند؛ یعنی پرسشِ موضوعِ مطالعهٔ علوم کامپیوتر روی میز است (اسلاید ۳۶).</p>
+<h3 id="_7">اسلایدهای ۳۷–۴۴: پردازش، گریز به منطق و جدول‌های درستی<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳۷ فقط عبارت‌های «موضوع اصلی:» و «واژه‌سازی:» را دارد؛ بدون محتوای بیشتر در متن استخراج‌شده (فقط نام برده شده) (اسلاید ۳۷).</p>
+<p>اسلاید ۳۸ با واژهٔ «پردازش» بحث را جلو می‌برد (اسلاید ۳۸):</p>
+<blockquote>
+<p>تا اینجا دیدیم داده‌های متنی چگونه با تبدیل به صفر و یک در کامپیوتر ذخیره می‌شوند. برای اینکه ببینیم محاسبه و پردازش چگونه در کامپیوتر پیاده‌سازی می‌شود لازم است اول گریز کوتاهی به منطق بزنیم.</p>
+</blockquote>
+<p>اسلاید ۳۹ عنوان «گریزی به منطق» و پرسش «منظور از گزاره منطقی چیست؟» را دارد (اسلاید ۳۹).</p>
+<p>اسلاید ۴۰ «نمونه اول: مجرم یا متهم؟! | عطف منطقی (و)» است (اسلاید ۴۰): «فرض کنید از مجموعه گزارش‌هایی که پلیس در ارتباط با یک صحنه جرم جمع‌آوری کرده گزاره‌های زیر استخراج شده است:»</p>
+<ol>
+<li>مجرم یک مرد است.</li>
+<li>مجرم حدود ۴۵ تا ۵۵ سال سن دارد.</li>
+<li>مجرم قد بلند است.</li>
+<li>این متهم همان مجرمی است که دنبالش بودیم.</li>
+<li>متهم مردی قدبلند و ۲۶ ساله است.</li>
+</ol>
+<p>و پرسش اسلاید: «با توجه به این موارد به نظر شما گزاره شماره ۴ می‌تواند درست باشد؟ چرا؟»</p>
+<p>اسلاید ۴۱ «نمونه سوم: جویای کار | فصل منطقی (یا)» است (اسلاید ۴۱): «فرض کنید شما مسئولیت پیدا کردن مددکار اجتماعی برای یک بنیاد خیریه را پذیرفته‌اید و باید فردی را پیدا کنید که دست کم یکی از شرایط زیر را داشته باشد:»</p>
+<ol>
+<li>تجربه مددکاری اجتماعی در یک سازمان مردمنهاد را داشته باشد.</li>
+<li>در شاخه‌های مرتبط علوم اجتماعی مانند مددکاری اجتماعی، روان‌شناسی، جامعه‌شناسی، انسان‌شناسی، علوم تربیتی و ... تحصیل کرده باشد.</li>
+<li>معرِّفی باسابقه و معتبر در فعالیت‌های اجتماعی گواهی کند که متقاضی انگیزه و توان یادگیری و رشد در این کار را دارد.</li>
+</ol>
+<p>سپس: «لیلا رزومه‌اش را برای شما فرستاده و ضمن اظهار علاقه درخواست کرده این مسئولیت به او سپرده شود. او یک معلم است، پنج سال در همین کار سابقه دارد و در رشته تعلیم و تربیت تحصیل کرده است. با توجه به این اطلاعات به نظر شما گزاره ۴ درست است یا نادرست؟» و گزارهٔ ۴: «لیلا شرایط اولیه مددکار اجتماعی مورد نظر را دارد.»</p>
+<p>اسلاید ۴۲ «پایه‌ای‌ترین محاسبات» را معرفی می‌کند (اسلاید ۴۲):</p>
+<blockquote>
+<p>شاید بتوان گفت از محاسبات منطقی مانند «و» و «یا» در مثال‌های قبل، به عنوان ابتدایی‌ترین شکل پردازش نام برد که امکانات محاسباتی دیگر با استفاده از آن‌ها ساخته می‌شوند.</p>
+</blockquote>
+<p>اسلاید ۴۳ عملگر «و» را با جدول درستی نشان می‌دهد (اسلاید ۴۳):</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A AND B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>اسلاید ۴۴ عملگر «یا» را با جدول درستی نشان می‌دهد (اسلاید ۴۴):</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A OR B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">اسلایدهای ۴۵–۵۷: مدار الکتریکی، دروازهٔ منطقی، جمع ۲ بیتی و قانون مور<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>اسلایدهای ۴۵ و ۴۶ (دو اسلاید یکسان) می‌پرسند: «چگونه می‌توانیم یک عملگرهای AND و OR را به صورت یک مدار الکتریکی درست کنیم؟» (اسلایدهای ۴۵ و ۴۶).</p>
+<p>اسلاید ۴۷ پاسخ می‌دهد (اسلاید ۴۷):</p>
+<blockquote>
+<p>در دنیای دیجیتال این کار را با استفاده از ادوات الکترونیکی مانند ترانزیستورها انجام می‌دهند و به آن دروازۀ منطقی (Logic Gate) می‌گویند و با قرار دادن آن در مدار الکتریکی یک یا دو جریان ورودی را دریافت و به جریان خروجی مورد نظر تبدیل می‌کنیم. برای نمایش دروازه‌های منطقی از اشکال استانداردی استفاده می‌شود.</p>
+</blockquote>
+<p>اسلایدهای ۴۸ تا ۵۰ (سه اسلاید یکسان) می‌گویند: «با استفاده از دروازه‌های منطقی می‌توان محاسبات پیچیده‌تر را به صورت فیزیکی به وجود آورد. مثال شکل زیر نمونه‌ای از جمع ۲ بیتی است.» شکل جمع ۲ بیتی در تصویر اسلاید است و در متن استخراج‌شده نمی‌آید (فقط نام برده شده) (اسلایدهای ۴۸ تا ۵۰).</p>
+<p>اسلایدهای ۵۱ تا ۵۴ چهار اسلاید پیاپی هستند که متن استخراج‌شدهٔ هر یک فقط عدد «8» است؛ بدون هیچ توضیح متنی (اسلایدهای ۵۱ تا ۵۴).</p>
+<p>اسلایدهای ۵۵ و ۵۶ متن قابل استخراج ندارند (بدون متن قابل استخراج).</p>
+<p>اسلاید ۵۷ «قانون مور» را چنین صورت‌بندی می‌کند (اسلاید ۵۷):</p>
+<blockquote>
+<p>هر دو سال قدرت پردازشگرها (تعداد ترانزیستورها در یک تراشه با مساحت ثابت) تقریباً دو برابر می‌شود.</p>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+اسلاید ۵۷ فقط صورت قانون را آورده و به خاستگاه نام اشاره‌ای ندارد؛ نام «قانون مور» از گوردون مور (Gordon Moore)، از بنیان‌گذاران شرکت اینتل، گرفته شده است.</p>
+</blockquote>
+<h3 id="_9">اسلایدهای ۵۸–۶۵: انتزاع عملکرد و ساختار سلسله مراتبی<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۵۸ دو پاراگراف جمع‌بندی دارد (اسلاید ۵۸):</p>
+<blockquote>
+<p>اکنون دریافتیم اطلاعات یا داده‌های خام چگونه در ابتدایی‌ترین شکل خود در حافظه کامپیوتر ذخیره و پردازش می‌شوند و با در کنار هم قرار گرفتن همین اجزای ابتدایی چگونه اشکال پیچیده‌تر اطلاعات در حافظه ثبت می‌شود یا اشکال پیچیده‌تر پردازش ممکن می‌شود.</p>
+<p>در واقع، کامپیوتر ساختار سلسله‌مراتبی دارد. اجزای پیچیده‌تر، از اجزای ابتدایی‌تر ساخته می‌شوند و خود دوباره در ساخت اجزای پیچیده‌تر به کار گرفته می‌شوند. انتزاع عملکرد مفهومی بنیادین در پیدایش و پیشرفت کامپیوتر است.</p>
+</blockquote>
+<p>اسلایدهای ۵۹ تا ۶۲ با عنوان «انتزاع عملکرد و ساختار سلسله مراتبی» نمودارهایی را نشان می‌دهند که در آن‌ها واحدهای «حافظه / پردازش» کنار هم قرار گرفته‌اند و یک ترکیب بزرگ‌تر با «ورودی» و «خروجی» به‌صورت یک واحد دیده می‌شود؛ اسلاید ۶۱ دو «ورودی» (ورودی 1 و ورودی 2) دارد و اسلاید ۶۲ نمودار را بدون برچسب ورودی تکرار می‌کند. جزئیات شکل‌ها در تصویر اسلایدهاست و در متن فقط همین برچسب‌ها استخراج شده است (اسلایدهای ۵۹ تا ۶۲).</p>
+<p>اسلایدهای ۶۳ تا ۶۵ با عنوان «انتزاع و ساختار سلسله مراتبی» همین نمودارها را ادامه می‌دهند: اسلاید ۶۴ نتیجهٔ اول را می‌افزاید: «نتیجه: به‌وجودآمدن سیستم‌های پیچیده، پیدایش موجودیت‌های جدید و ...» و اسلاید ۶۵ با دو «ورودی» نتیجهٔ دوم را می‌آورد: «نتیجه: عیب‌یابی کارآمد، تقسیم کار و توسعه» (اسلایدهای ۶۳ تا ۶۵).</p>
+<h3 id="_10">اسلایدهای ۶۶–۷۶: مثال نقاشی با مربع‌ها و انتزاع متن از رشته‌های صفر و یک<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>اسلایدهای ۶۶ و ۶۷ (دو اسلاید یکسان) مثال را طرح می‌کنند: «فرض کنید می‌خواهیم با استفاده از مربع‌های زیر نقاشی بکشیم ...» (مربع‌ها در تصویر اسلاید است) (اسلایدهای ۶۶ و ۶۷).</p>
+<p>اسلایدهای ۶۸ و ۶۹ فقط عنوان «انتزاع عملکرد و ساختار سلسله مراتبی» را دارند و نقاشی در تصویر اسلاید است (بدون متن بیشتر) (اسلایدهای ۶۸ و ۶۹).</p>
+<p>اسلایدهای ۷۰ و ۷۱ (دو اسلاید یکسان) پیام می‌دهند: «جزئیات را فراموش کن تا نقاشی به موجودیت‌های جدید فروکاسته شود» (اسلایدهای ۷۰ و ۷۱).</p>
+<p>اسلاید ۷۲ همین پیام را کامل می‌کند: «جزئیات را فراموش کن تا نقاشی به موجودیت‌های جدید فروکاسته شود و بتوانیم نقاشی‌های جدید بکشیم» (اسلاید ۷۲).</p>
+<p>اسلایدهای ۷۳ و ۷۴ دو اسلاید هستند که هر یک شبکه‌ای از رشته‌های صفر و یک را نشان می‌دهند؛ بدون عنوان یا متن توضیحی دیگر (اسلایدهای ۷۳ و ۷۴).</p>
+<p>اسلایدهای ۷۵ و ۷۶ با عنوان «انتزاع متن از رشته‌های صفر و یک» می‌آیند؛ اسلاید ۷۵ همراه با یک شبکهٔ بیت است و اسلاید ۷۶ فقط عنوان را دارد (اسلایدهای ۷۵ و ۷۶).</p>
+<h3 id="_11">اسلایدهای ۷۷–۸۴: انتزاع زبان از متن و پرسش پایانی<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۷۷ «انتزاع زبان از متن» را با جملهٔ انگلیسی زیر معرفی می‌کند: «A computer programming language is an abstraction of texts.»؛ یعنی زبان برنامه‌نویسی کامپیوتر انتزاعی از متن‌هاست (اسلاید ۷۷).</p>
+<p>اسلایدهای ۷۸ و ۷۹ پرسش محوری پایانی را مطرح می‌کنند: «ما چگونه با این ساختار سلسله‌مراتبی که در نهایت چیزی جز محاسبات دودویی نمی‌فهمد، ارتباط برقرار می‌کنیم؟»؛ اسلاید ۷۹ شرط پاسخ را می‌افزاید: «برای پاسخ به این سوال، فعال فرض کنید در جهان پیش از مدل‌های زبانی بزرگ و هوش مصنوعی مولد به‌سر می‌بریم.» (اسلایدهای ۷۸ و ۷۹).</p>
+<p>اسلاید ۸۰ عنوان «زبان برنامه‌نویسی» را با دو نشانهٔ گلولهٔ خالی نشان می‌دهد؛ نام هیچ زبانی در متن استخراج‌شده نیامده است (فقط نام برده شده) (اسلاید ۸۰).</p>
+<p>اسلایدهای ۸۱ تا ۸۳ متن قابل استخراج ندارند (بدون متن قابل استخراج).</p>
+<p>اسلاید ۸۴ (اسلاید پایانی) جمع‌بندی می‌کند: «با این مقدمه می‌توانیم با خیال راحت‌تری سراغ یادگیری زبان‌های برنامه‌نویسی برویم!» (اسلاید ۸۴).</p>
+<h2 id="_12">کدهای جلسه<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>در فایل‌های این جلسه کد نیست. تنها «داده‌های جدولی» اسلایدها، جدول‌های درستی عملگرهای «و» و «یا» در اسلایدهای ۴۳ و ۴۴ هستند که در درسنامهٔ کامل عیناً آورده شده‌اند.</p>
+<h2 id="_13">ریز مطالب تدریس‌شده<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ اسلاید</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱–۴</td>
+<td>عنوان و اسلایدهای آغازین</td>
+<td>«مقدمه‌ای کوتاه درباره کامپیوتر»؛ اسلایدهای ۲ و ۳ تصویری؛ اسلاید ۴ فقط «+ -»</td>
+</tr>
+<tr>
+<td>۵–۶</td>
+<td>تفکر محاسباتی و تعریف کامپیوتر</td>
+<td>طرح مسئله + راهکار گام‌به‌گام (الگوریتم) + ماشین حل مسئله؛ چرخهٔ ورودی/حافظه/الگوریتم/خروجی</td>
+</tr>
+<tr>
+<td>۷</td>
+<td>حافظه</td>
+<td>پرسش «چه تعداد نقطه زرد در این تصویر هست؟»</td>
+</tr>
+<tr>
+<td>۸–۹</td>
+<td>دستگاه دهدهی و دودویی</td>
+<td>دودویی کمترین تعداد نماد را دارد</td>
+</tr>
+<tr>
+<td>۱۰–۱۲</td>
+<td>نمایش ۲۳۷ در مبنای دو</td>
+<td>(11101101)₂ = (237)₁₀؛ مبنای دو «کلید ثبت» و «ابداع حافظه»</td>
+</tr>
+<tr>
+<td>۱۳</td>
+<td>ثبت انواع دیگر اطلاعات</td>
+<td>تبدیل متن/تصویر/صوت به عدد؛ «آیا این کار امکان‌پذیر است؟ چگونه؟»</td>
+</tr>
+<tr>
+<td>۱۴</td>
+<td>متن و استانداردها</td>
+<td>Character Encoding Standard: ASCII، UTF-8، UTF-16، UTF-32</td>
+</tr>
+<tr>
+<td>۱۵</td>
+<td>(بدون متن قابل استخراج)</td>
+<td>اسلاید تصویری</td>
+</tr>
+<tr>
+<td>۱۶</td>
+<td>تصویر و RGB</td>
+<td>پیکسل؛ دو عدد موقعیت و سه عدد رنگ (قرمز سبز آبی)</td>
+</tr>
+<tr>
+<td>۱۷</td>
+<td>صوت</td>
+<td>فاصلهٔ ۴ بیتی، ۱۶ وضعیت از ‎-8‎ تا ۷، آنالوگ به دیجیتال</td>
+</tr>
+<tr>
+<td>۱۸</td>
+<td>انواع اطلاعات به‌صورت دودویی</td>
+<td>صدا/تصویر/متن/عدد و ویدئو/دما/رطوبت/فشار</td>
+</tr>
+<tr>
+<td>۱۹–۲۲</td>
+<td>تعریف اطلاعات و bit</td>
+<td>«هر تفاوتی که تفاوت‌آفرین باشد»؛ binary digit = bit</td>
+</tr>
+<tr>
+<td>۲۳–۳۲</td>
+<td>ساخت رشتهٔ بیتی</td>
+<td>«بیت: کوچک‌ترین واحد حافظه»؛ افزودن گام‌به‌گام بیت‌های ۱ و ۰</td>
+</tr>
+<tr>
+<td>۳۳</td>
+<td>واحدهای اندازه‌گیری اطلاعات</td>
+<td>فقط نام برده شده</td>
+</tr>
+<tr>
+<td>۳۴</td>
+<td>هرم داده تا خرد</td>
+<td>داده → اطلاعات → دانش → بینش → خرد + «خالقیت»</td>
+</tr>
+<tr>
+<td>۳۵–۳۶</td>
+<td>علوم موضوعی و علوم کامپیوتر</td>
+<td>شش علم نام‌برده؛ پرسش «؟» دربارهٔ موضوع علوم کامپیوتر</td>
+</tr>
+<tr>
+<td>۳۷–۳۸</td>
+<td>موضوع اصلی، واژه‌سازی و پردازش</td>
+<td>«موضوع اصلی:» و «واژه‌سازی:» (فقط نام)؛ گریز کوتاه به منطق</td>
+</tr>
+<tr>
+<td>۳۹</td>
+<td>گریزی به منطق</td>
+<td>پرسش «منظور از گزاره منطقی چیست؟»</td>
+</tr>
+<tr>
+<td>۴۰</td>
+<td>نمونه اول: مجرم یا متهم</td>
+<td>عطف منطقی (و)؛ گزاره‌های صحنه جرم و پرسش دربارهٔ گزارهٔ ۴</td>
+</tr>
+<tr>
+<td>۴۱</td>
+<td>نمونه سوم: جویای کار</td>
+<td>فصل منطقی (یا)؛ شرایط سه‌گانه و گزارهٔ ۴ دربارهٔ لیلا</td>
+</tr>
+<tr>
+<td>۴۲</td>
+<td>پایه‌ای‌ترین محاسبات</td>
+<td>«و» و «یا» ابتدایی‌ترین شکل پردازش‌اند</td>
+</tr>
+<tr>
+<td>۴۳</td>
+<td>جدول درستی «و»</td>
+<td>فقط حالت 1-1 خروجی ۱ می‌دهد</td>
+</tr>
+<tr>
+<td>۴۴</td>
+<td>جدول درستی «یا»</td>
+<td>در سه حالت از چهار حالت خروجی ۱ است</td>
+</tr>
+<tr>
+<td>۴۵–۴۶</td>
+<td>پرسش مدار الکتریکی</td>
+<td>چگونه AND و OR را مدار بسازیم؟ (دو اسلاید)</td>
+</tr>
+<tr>
+<td>۴۷</td>
+<td>دروازهٔ منطقی</td>
+<td>ترانزیستور؛ Logic Gate؛ یک یا دو جریان ورودی به خروجی</td>
+</tr>
+<tr>
+<td>۴۸–۵۰</td>
+<td>جمع ۲ بیتی</td>
+<td>با دروازه‌های منطقی محاسبات پیچیده‌تر فیزیکی می‌شود (شکل در تصویر)</td>
+</tr>
+<tr>
+<td>۵۱–۵۴</td>
+<td>عدد 8</td>
+<td>چهار اسلاید فقط با عدد «8»، بدون توضیح متنی</td>
+</tr>
+<tr>
+<td>۵۵–۵۶</td>
+<td>(بدون متن قابل استخراج)</td>
+<td>اسلاید تصویری</td>
+</tr>
+<tr>
+<td>۵۷</td>
+<td>قانون مور</td>
+<td>هر دو سال تعداد ترانزیستور تراشه با مساحت ثابت تقریباً دو برابر</td>
+</tr>
+<tr>
+<td>۵۸</td>
+<td>جمع‌بندی و پیام سلسله‌مراتبی</td>
+<td>«انتزاع عملکرد مفهومی بنیادین در پیدایش و پیشرفت کامپیوتر است»</td>
+</tr>
+<tr>
+<td>۵۹–۶۲</td>
+<td>انتزاع عملکرد و ساختار سلسله مراتبی</td>
+<td>نمودار واحدهای «حافظه / پردازش» با ورودی و خروجی</td>
+</tr>
+<tr>
+<td>۶۳–۶۵</td>
+<td>انتزاع و ساختار سلسله مراتبی</td>
+<td>نتیجه‌ها: پیدایش سیستم‌های پیچیده و موجودیت‌های جدید؛ عیب‌یابی کارآمد، تقسیم کار و توسعه</td>
+</tr>
+<tr>
+<td>۶۶–۶۹</td>
+<td>نقاشی با مربع‌ها</td>
+<td>«فرض کنید می‌خواهیم با استفاده از مربع‌های زیر نقاشی بکشیم ...»</td>
+</tr>
+<tr>
+<td>۷۰–۷۲</td>
+<td>جزئیات را فراموش کن</td>
+<td>فروکاستن به موجودیت‌های جدید و «بتوانیم نقاشی‌های جدید بکشیم»</td>
+</tr>
+<tr>
+<td>۷۳–۷۴</td>
+<td>رشته‌های صفر و یک</td>
+<td>دو اسلاید شبکهٔ بیت</td>
+</tr>
+<tr>
+<td>۷۵–۷۶</td>
+<td>انتزاع متن از رشته‌های صفر و یک</td>
+<td>متن از بیت‌ها انتزاع می‌شود</td>
+</tr>
+<tr>
+<td>۷۷</td>
+<td>انتزاع زبان از متن</td>
+<td>«A computer programming language is an abstraction of texts.»</td>
+</tr>
+<tr>
+<td>۷۸–۷۹</td>
+<td>پرسش ارتباط با ماشین</td>
+<td>«چیزی جز محاسبات دودویی نمی‌فهمد»؛ فرضِ جهان پیش از مدل‌های زبانی بزرگ</td>
+</tr>
+<tr>
+<td>۸۰</td>
+<td>زبان برنامه‌نویسی</td>
+<td>فقط عنوان و دو گلولهٔ خالی (فقط نام برده شده)</td>
+</tr>
+<tr>
+<td>۸۱–۸۳</td>
+<td>(بدون متن قابل استخراج)</td>
+<td>اسلاید تصویری</td>
+</tr>
+<tr>
+<td>۸۴</td>
+<td>جمع‌بندی پایانی</td>
+<td>«با خیال راحت‌تری سراغ یادگیری زبان‌های برنامه‌نویسی برویم!»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_14">در این جلسه نیامده<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>با وجود عنوان «ساختار سلسله مراتبی و انتزاع عملکردی»، نام هیچ جزء واقعی سخت‌افزار (پردازنده، RAM، دیسک و مانند آن) در متن اسلایدها نیامده است؛ همهٔ بحث در سطح نمودارهای انتزاعی «حافظه/پردازش» است.</li>
+<li>«نمونه دوم» از مثال‌های منطق، میان «نمونه اول» (اسلاید ۴۰) و «نمونه سوم» (اسلاید ۴۱) در فایل جلسه وجود ندارد.</li>
+<li>در اسلاید ۸۰ نام هیچ زبان برنامه‌نویسی مشخصی فهرست نشده است؛ فقط عنوان «زبان برنامه‌نویسی» و دو نشانهٔ گلولهٔ خالی آمده است.</li>
+<li>برای قانون مور هیچ جدول، نمودار یا عددی از رشد ترانزستورها ارائه نشده است؛ فقط صورت قانون نوشته شده است (اسلاید ۵۷).</li>
+<li>پاسخ پرسش «چه تعداد نقطه زرد در این تصویر هست؟» (اسلاید ۷) در متن اسلایدها داده نشده است.</li>
+<li>نحوهٔ ساخت مدار دروازه‌های منطقی با ترانزیستور فقط اشاره شده است (فقط نام برده شده) و شکل مدارها در متن استخراج‌شده نمی‌آید.</li>
+</ul>
+<h2 id="_15">تمرین‌های جلسه<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p>تمرین مشخصی در فایل‌های این جلسه نیست؛ اما این پرسش‌ها روی اسلایدها طرح شده‌اند و پاسخی برای آن‌ها در فایل جلسه ثبت نشده است:</p>
+<ol>
+<li>چه تعداد نقطه زرد در این تصویر هست؟ (اسلاید ۷)</li>
+<li>اگر بتوانیم انواع دیگر اطلاعات را هم به صورتی به عدد تبدیل کنیم می‌توانیم آن‌ها را هم وارد کامپیوتر کنیم. آیا این کار امکان‌پذیر است؟ چگونه؟ (اسلاید ۱۳)</li>
+<li>با توجه به گزاره‌های صحنه جرم، به نظر شما گزاره شماره ۴ («این متهم همان مجرمی است که دنبالش بودیم») می‌تواند درست باشد؟ چرا؟ (اسلاید ۴۰)</li>
+<li>با توجه به اطلاعات لیلا، به نظر شما گزاره ۴ («لیلا شرایط اولیه مددکار اجتماعی مورد نظر را دارد») درست است یا نادرست؟ (اسلاید ۴۱)</li>
+<li>چگونه می‌توانیم عملگرهای AND و OR را به صورت یک مدار الکتریکی درست کنیم؟ (اسلایدهای ۴۵ و ۴۶)</li>
+<li>ما چگونه با این ساختار سلسله‌مراتبی که در نهایت چیزی جز محاسبات دودویی نمی‌فهمد، ارتباط برقرار می‌کنیم؟ (اسلایدهای ۷۸ و ۷۹)</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../01/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۱ — حافظه و پردازش">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۱ — حافظه و پردازش
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۳ — عملگرها و مقدارهای پایه">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۳ — عملگرها و مقدارهای پایه
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

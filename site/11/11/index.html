@@ -1,0 +1,4383 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/11/11/">
+      
+      
+        <link rel="prev" href="../10/">
+      
+      
+        <link rel="next" href="../12/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲) - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۵: مسئلهٔ تبلیغات، داده و پرسش‌های اصلی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۱۰: تخمین ضرایب چندگانه، ترسیم برازش و آزمون F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۶: انتخاب متغیرهای مهم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r2-rse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۱۹: بهترین برازش (R² و RSE) و بازهٔ اطمینان/پیش‌بینی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dummy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۰–۲۴: متغیرهای رسته‌ای و متغیر دوحالتی (dummy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#additivity-interaction-synergy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۵–۲۹: تعدیل فرض Additivity — تاثیر متقابل (Interaction / Synergy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linearity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۰–۳۴: تعامل با متغیرهای رسته‌ای و تعدیل فرض Linearity (رگرسیون چندجمله‌ای)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۵–۴۲: مشکلات بالقوه در رگرسیون خطی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۴۳: جمع‌بندی — بازگشت به پرسش‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۵: مسئلهٔ تبلیغات، داده و پرسش‌های اصلی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۱۰: تخمین ضرایب چندگانه، ترسیم برازش و آزمون F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۶: انتخاب متغیرهای مهم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r2-rse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۱۹: بهترین برازش (R² و RSE) و بازهٔ اطمینان/پیش‌بینی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dummy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۰–۲۴: متغیرهای رسته‌ای و متغیر دوحالتی (dummy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#additivity-interaction-synergy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۵–۲۹: تعدیل فرض Additivity — تاثیر متقابل (Interaction / Synergy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linearity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۰–۳۴: تعامل با متغیرهای رسته‌ای و تعدیل فرض Linearity (رگرسیون چندجمله‌ای)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۵–۴۲: مشکلات بالقوه در رگرسیون خطی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۴۳: جمع‌بندی — بازگشت به پرسش‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="11">جلسهٔ 11 — مدلسازی آماری و تحلیل رگرسیون (۲)<a class="headerlink" href="#11" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> آمار و تحلیل کسب‌وکار (بخش ۱۱ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1c6aI_mWl7XFc3bk1YEuJU3CftGc73b_J/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Regression2.zip (اسلایدهای «pyda_18 - linear regression.pdf» با ۴۳ اسلاید، statsmodel.py، Advertising.csv)</li>
+</ul>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>این جلسه، ادامهٔ مدلسازی آماری بر مسئلهٔ «اثربخشی هزینهٔ تبلیغات» است: دادهٔ <code>Advertising.csv</code> (۲۰۰ سطر و ۵ ستون: ردیف، <code>TV</code>، <code>radio</code>، <code>newspaper</code>، <code>sales</code>) پايهٔ کار است و اسلاید ۲ همین جدول را با لینک <code>d-learn.ir/advertising/</code> معرفی می‌کند.</li>
+<li>با رگرسیون خطی چندگانه (اسلایدهای ۶ و ۷ و جدول TABLE 3.4)، ضرایب مدل روی سه رسانهٔ تبلیغ تخمین زده می‌شود؛ نکتهٔ محوری اسلاید ۷ این است که با وجود همبستگی مشاهده‌شدهٔ تبلیغ روزنامه و فروش، p-value متغیر <code>newspaper</code> بزرگ است (0.8599).</li>
+<li>آزمون F و جدول TABLE 3.6 (اسلاید ۱۰) و معیارهای بهترین برازش یعنی R² و RSE (اسلایدهای ۱۷ و ۱۸) و بازهٔ اطمینان و بازهٔ پیش‌بینی (اسلاید ۱۹) برای قضاوت دربارهٔ مدل بررسی می‌شوند.</li>
+<li>انتخاب متغیرهای مهم با سه رویکرد Forward / Backward / Mixed selection (اسلایدهای ۱۱ تا ۱۶) و استفاده از متغیرهای رسته‌ای و متغیرهای دوحالتی (dummy) با دو کدگذاری 0/1 و −1/1 (اسلایدهای ۲۰ تا ۲۴) تدریس می‌شود.</li>
+<li>تعدیل دو فرضِ مدل با تاثیر متقابل متغیرها (Interaction / Synergy؛ اسلایدهای ۲۷ تا ۳۲) و رگرسیون چندجمله‌ای (Polynomial Regression؛ اسلایدهای ۳۳ و ۳۴) و شش مشکل بالقوهٔ رگرسیون خطی از غیرخطی بودن تا هم‌خطی (اسلایدهای ۳۵ تا ۴۲) مطرح می‌شوند.</li>
+<li>کد جلسه (<code>statsmodel.py</code>) همین مبحث را روی داده اجرا می‌کند: رگرسیون سادهٔ <code>sales ~ newspaper</code> با <code>statsmodels</code>، خروجی <code>summary()</code> و دو نمودار تشخیصی (برازش‌شده در برابر واقعی و باقیمانده‌ها).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>اسلایدها به‌ترتیب صفحه‌های ۱ تا ۴۳ فایل «pyda_18 - linear regression.pdf» است. جدول‌ها و شکل‌های شماره‌دار داخل اسلایدها (مانند TABLE 3.4 یا FIGURE 2.1) با همان شماره‌گذاری منبع خودشان روی اسلاید جاسازی شده‌اند؛ ارجاع‌های این درسنامه به شمارهٔ اسلاید است.</p>
+<h3 id="_3">اسلایدهای ۱–۵: مسئلهٔ تبلیغات، داده و پرسش‌های اصلی<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۱ (صفحهٔ عنوان):</strong> عنوان «رگرسیون خطی»، سال ۱۴۰۵ و نام مدرس «علیرضا کدیور» و نشان دانشگاه خوارزمی.</li>
+<li><strong>اسلاید ۲ (تحلیل اثربخشی هزینهٔ تبلیغات):</strong> متن اسلاید: اطلاعات تبلیغات و درآمد یک شرکت در ادوار گذشته در جدول آمده است؛ «در دورهٔ آتی بهتر است شرکت روی کدام روش تبلیغ سرمایه‌گذاری بیشتری بکند؟». جدول با ستون‌های <code>TV</code>، <code>radio</code>، <code>newspaper</code>، <code>sales</code> (۱۶ سطر نخست داده نمایش داده شده؛ سطر ۱: 230.1 / 37.8 / 69.2 / 22.1 — همان سطرهای اول <code>Advertising.csv</code>). لینک داده‌ها روی اسلاید: <code>d-learn.ir/advertising/</code>.</li>
+<li><strong>اسلاید ۳:</strong> پرسش فارسی اسلاید: «چرا تحلیل رابطهٔ متغیرهای پیش‌بینی و متغیر پاسخ در این مسئله اهمیت دارد؟» با نمودار شِماتیک: سه دایرهٔ ورودی «تبلیغات تلوزیونی»، «تبلیغات رادیویی» و «تبلیغ در روزنامه» با پیکان به دایرهٔ «فروش».</li>
+<li><strong>اسلاید ۴:</strong> متن اسلاید: «بررسی بصری رابطهٔ دو به دوی متغیرها پیش از مدلسازی اغلب سودمند است.» + شکل FIGURE 2.1: نمودارهای پراکنشِ sales (بر حسب هزار واحد) به‌عنوان تابعی از بودجهٔ TV، radio و newspaper (بر حسب هزار دلار) برای ۲۰۰ بازار مختلف؛ در هر نمودار خط برازش کمترین مربعات ساده نیز رسم شده است.</li>
+<li><strong>اسلاید ۵ (پرسش‌های اصلی):</strong> هفت پرسش اسلاید (متن انگلیسی اسلاید، با ترجمهٔ فارسی): ۱) آیا رابطه‌ای بین بودجهٔ تبلیغات و فروش هست؟ ۲) این رابطه چقدر قوی است؟ ۳) کدام رسانه‌ها با فروش مرتبط‌اند؟ ۴) اندازهٔ ارتباط هر رسانه با فروش چقدر است؟ ۵) فروش آینده را چقدر می‌توان دقیق پیش‌بینی کرد؟ ۶) آیا رابطه خطی است؟ ۷) آیا میان رسانه‌های تبلیغاتی هم‌افزایی (synergy) وجود دارد؟</li>
+</ul>
+<h3 id="f">اسلایدهای ۶–۱۰: تخمین ضرایب چندگانه، ترسیم برازش و آزمون F<a class="headerlink" href="#f" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۶ (تخمین ضرایب مدل):</strong> جدول TABLE 3.4 — برآوردهای کمترین مربعات رگرسیون خطی چندگانهٔ «تعداد فروش» بر بودجه‌های تبلیغ TV، radio و newspaper در دادهٔ Advertising:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coefficient</th>
+<th>Std. error</th>
+<th>t-statistic</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercept</td>
+<td>2.939</td>
+<td>0.3119</td>
+<td>9.42</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>TV</td>
+<td>0.046</td>
+<td>0.0014</td>
+<td>32.81</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>radio</td>
+<td>0.189</td>
+<td>0.0086</td>
+<td>21.89</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>newspaper</td>
+<td>−0.001</td>
+<td>0.0059</td>
+<td>−0.18</td>
+<td>0.8599</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>اسلاید ۷:</strong> همان جدول TABLE 3.4 به‌همراه نمودار پراکنش sales برحسب newspaper با خط برازش آبی (شیب ملایم مثبت) و پرسش فارسی اسلاید: «چرا علی‌رغم مشاهدهٔ رابطهٔ همبستگی بین تبلیغ در روزنامه و فروش، p-value مربوط به متغیر «newspaper» بزرگ در آمده و نمی‌توان ارتباطی بین آن و فروش مشاهده کرد؟»</li>
+<li><strong>اسلاید ۸ (ترسیم مدل برازش شده):</strong> شکل FIGURE 3.4 — در فضای سه‌بعدی با دو پیش‌بینی‌گر و یک پاسخ، «خط» رگرسیون به یک «صفحه» تبدیل می‌شود؛ صفحه طوری انتخاب می‌شود که مجموع مربعات فاصله‌های عمودی هر مشاهده (به رنگ قرمز) تا صفحه کمینه شود.</li>
+<li><strong>اسلاید ۹ (چند پرسش):</strong> عنوان فارسی: «چند پرسش مهم که در تحلیل رگرسیون معمولاً به آن‌ها پاسخ داده می‌شود» و چهار پرسش انگلیسی اسلاید: ۱) آیا حداقل یکی از پیش‌بینی‌گرهای X₁,…,Xₚ در پیش‌بینی پاسخ مفید است؟ ۲) آیا همهٔ پیش‌بینی‌گرها در تبیین Y کمک می‌کنند یا فقط زیرمجموعه‌ای از آن‌ها مفید است؟ ۳) مدل چقدر خوب داده را برازش می‌کند؟ ۴) با داشتن مقادیر پیش‌بینی‌گرها، چه مقدار پاسخی باید پیش‌بینی کرد و دقت این پیش‌بینی چقدر است؟</li>
+<li><strong>اسلاید ۱۰:</strong> متن فارسی اسلاید: «منظور از n تعداد مشاهدات و منظور از p تعداد متغیرهاست» و «آزمون F برای بررسی اینکه حداقل یکی از ضرایب مدل نامساوی با صفر باشد استفاده می‌شود». فرض‌ها روی اسلاید: H₀: β₁ = β₂ = ⋯ = βₚ = 0 در مقابل Hₐ: حداقل یکی از β_j ناصفر است. جدول TABLE 3.6 برای رگرسیون فروش بر TV، newspaper و radio: Residual standard error برابر 1.69، R² برابر 0.897 و F-statistic برابر 570.</li>
+</ul>
+<h3 id="_4">اسلایدهای ۱۱–۱۶: انتخاب متغیرهای مهم<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۱۱ (انتخاب متغیرهای مهم):</strong> متن فارسی اسلاید: به‌صورت کلی ۲^p مدل برای بررسی و انتخاب بهترین متغیرها وجود دارد؛ در نتیجه وقتی p بزرگ باشد بررسی تمامی آن‌ها عملی نیست و باید استراتژی مشخصی برای پیدا کردن بهترین مدل داشت. متن انگلیسی اسلاید: گام نخست در رگرسیون چندگانه محاسبهٔ F-statistic و بررسی p-value آن است؛ اگر نتیجه گرفتیم حداقل یکی از پیش‌بینی‌گرها با پاسخ مرتبط است، طبیعی است که بپرسیم کدام‌ها؛ می‌توان به p-valueهای تکی (مثل جدول 3.4) نگریست، اما وقتی p بزرگ است احتمال کشف‌های نادرست (false discoveries) زیاد می‌شود.</li>
+<li><strong>اسلاید ۱۲ (انتخاب متغیر):</strong> «سه روش عمده برای انتخاب متغیرهای مهم و ساختن مدل وجود دارد»، به‌صورت فهرست: Forward selection، Backward Selection و Mixed Selection.</li>
+<li><strong>اسلاید ۱۳ (Forward selection):</strong> با مدل پوچ شروع می‌کنیم (مدلی که فقط عرض از مبدأ دارد و هیچ پیش‌بینی‌گری ندارد)؛ سپس p رگرسیون ساده برازش می‌شود و متغیری که کمترین RSS را نتیجه می‌دهد به مدل پوچ اضافه می‌شود؛ سپس به همان مدل، متغیری اضافه می‌شود که کمترین RSS را برای مدل دومتغیرهٔ جدید می‌دهد؛ این کار تا برقراری یک قانون توقف ادامه می‌یابد.</li>
+<li><strong>اسلاید ۱۴ (Backward selection):</strong> با همهٔ متغیرها در مدل شروع می‌کنیم و متغیری که بزرگ‌ترین p-value را دارد (یعنی کمترین معناداری آماری را) حذف می‌کنیم؛ مدل (p−1)-متغیرهٔ جدید برازش می‌شود و دوباره متغیر با بزرگ‌ترین p-value حذف می‌شود؛ این رویه تا رسیدن به یک قانون توقف ادامه می‌یابد؛ برای نمونه می‌توان وقتی متوقف شد که p-value همهٔ متغیرهای باقی‌مانده از آستانه‌ای کمتر شود.</li>
+<li><strong>اسلاید ۱۵ (Mixed Selection):</strong> ترکیبی از forward و backward است؛ با مدلی بدون هیچ متغیری شروع می‌کنیم و مانند forward، متغیری را اضافه می‌کنیم که بهترین برازش را می‌دهد و یکی‌یکی ادامه می‌دهیم؛ چون با اضافه‌شدن پیش‌بینی‌گرهای جدید، p-value متغیرها می‌تواند بزرگ‌تر شود (مثل مثال Advertising)، اگر در هر مرحله p-value یکی از متغیرهای داخل مدل از آستانه‌ای بالاتر برود، آن متغیر را حذف می‌کنیم؛ این گام‌های رفت‌وبرگشتی تا جایی ادامه می‌یابد که همهٔ متغیرهای داخل مدل p-value به‌اندازهٔ کافی کوچک و همهٔ متغیرهای بیرون مدل، اگر اضافه شوند، p-value بزرگی داشته باشند.</li>
+<li><strong>اسلاید ۱۶ (ویژگی‌های رویکردها):</strong> متن انگلیسی اسلاید: اگر p &gt; n باشد از backward selection نمی‌توان استفاده کرد ولی forward selection همیشه قابل استفاده است؛ forward رویکردی حریصانه (greedy) است و ممکن است متغیرهایی را زود اضافه کند که بعداً زائد می‌شوند؛ mixed selection می‌تواند این را جبران کند.</li>
+</ul>
+<h3 id="r2-rse">اسلایدهای ۱۷–۱۹: بهترین برازش (R² و RSE) و بازهٔ اطمینان/پیش‌بینی<a class="headerlink" href="#r2-rse" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۱۷ (بهترین برازش — R²):</strong> برای دادهٔ Advertising، مدلی که از هر سه رسانهٔ تبلیغ برای پیش‌بینی sales استفاده می‌کند R² برابر 0.8972 دارد؛ در مقابل، مدلی که فقط TV و radio را به‌کار می‌برد R² برابر 0.89719 دارد. متن اسلاید: R² همیشه با اضافه‌شدن متغیرهای بیشتر به مدل افزایش می‌یابد، حتی اگر آن متغیرها فقط ضعیف با پاسخ مرتبط باشند؛ علت آن است که اضافه‌کردن متغیر همیشه باعث کاهش RSS روی دادهٔ آموزش می‌شود (ولی لزوماً روی دادهٔ آزمون نه)؛ پس R² که روی دادهٔ آموزش محاسبه می‌شود باید افزایش یابد.</li>
+<li><strong>اسلاید ۱۸ (بهترین برازش — RSE):</strong> مدلی که فقط TV و radio را به‌عنوان پیش‌بینی‌گر دارد RSE برابر 1.681 دارد و مدلی که newspaper را هم دارد RSE برابر 1.686 (جدول 3.6) دارد؛ در مقابل مدلی که فقط TV را دارد RSE برابر 3.26 (جدول 3.2) دارد — این با نتیجهٔ قبلی دربارهٔ newspaper هم‌خوان است. اسلاید با عنوان Residual Standard Error فرمول RSE = √(RSS / (n − p − 1)) را نیز نشان می‌دهد.</li>
+<li><strong>اسلاید ۱۹ (بازهٔ پیش‌بینی و بازهٔ اطمینان):</strong> با صرف ۱۰۰٬۰۰۰ دلار برای تبلیغ TV و ۲۰٬۰۰۰ دلار برای تبلیغ radio در هر شهر، بازهٔ اطمینان ۹۵٪ برای میانگین فروش در تعداد زیادی شهر برابر [10,985, 11,528] است؛ اما بازهٔ پیش‌بینی ۹۵٪ برای فروش یک شهر خاص برابر [7,930, 14,580] است؛ هر دو بازه حول 11,256 قرار دارند ولی بازهٔ پیش‌بینی به‌طرز چشمگیری پهن‌تر است (عدم‌قطعیت بیشتر دربارهٔ فروش یک شهر مشخص نسبت به میانگین فروش در مکان‌های زیاد). شکل اسلاید نیز دو نوار «confidence interval» و «prediction interval» را نشان می‌دهد.</li>
+</ul>
+<h3 id="dummy">اسلایدهای ۲۰–۲۴: متغیرهای رسته‌ای و متغیر دوحالتی (dummy)<a class="headerlink" href="#dummy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۲۰:</strong> متن فارسی اسلاید: «از متغیر رسته‌ای به‌عنوان متغیر تبیین‌گر در مدل رگرسیون به‌عنوان فاکتور (factor) یاد می‌شود و به مقدارهای مجاز آن سطح (level) می‌گویند»؛ «ساده‌ترین شکل استفاده از متغیرهای رسته‌ای در رگرسیون، استفاده از متغیرهای دوحالتی است»؛ متغیر دوحالتی (dummy variable) با دو برچسب 0 و 1.</li>
+<li><strong>اسلاید ۲۱:</strong> همان متن اسلاید ۲۰، با این تفاوت که متغیر دوحالتی (dummy variable) با دو برچسب −1 و 1 نشان داده می‌شود (کدگذاری دیگر).</li>
+<li><strong>اسلاید ۲۲ (کدگذاری 0/1):</strong> متن فارسی اسلاید: «فرض کنید می‌خواهیم موجودی حساب (yᵢ) را مدل کنیم. متغیر ورودی xᵢ: تملک مسکن». با تعریف xᵢ=1 اگر فرد iام صاحب خانه باشد و xᵢ=0 در غیر این صورت، مدل yᵢ = β₀ + β₁xᵢ + εᵢ به‌دست می‌آید: برای صاحب خانه β₀ + β₁ + εᵢ و برای غیرصاحب β₀ + εᵢ. تفسیرها روی اسلاید: β₀ متوسط موجودی حساب کسانی که مالک مسکن نیستند؛ β₁ متوسط تفاوت موجودی حساب بین مالکان و غیرمالکان؛ β₀+β₁ متوسط موجودی حساب کسانی که مالک مسکن هستند.</li>
+<li><strong>اسلاید ۲۳ (کدگذاری −1/1):</strong> به‌جای کدگذاری 0/1 می‌توان dummy را با −1 (غیرصاحب خانه) و 1 (صاحب خانه) ساخت؛ در این حالت β₀ متوسط موجودی حساب تمام افراد است و β₁ متوسط تفاوت موجودی حساب مالکان و غیرمالکان از متوسط تمام افراد است؛ متن فارسی اسلاید: «مقدار β₁ در این حالت نصف مقدار β₁ در حالت قبل است».</li>
+<li><strong>اسلاید ۲۴ (رسته با بیش از دو سطح):</strong> متن فارسی اسلاید: «متغیرهای رسته با بیش از دو سطح باید به چند متغیر دوحالتی (dummy) تبدیل شوند»؛ مثال اسلاید متغیر ورودی xᵢ: محل زندگی (South, West, East) است: متغیر اول 1 اگر فرد از South باشد وگرنه 0؛ متغیر دوم 1 اگر از West باشد وگرنه 0. مدل حاصل: برای ساکن South برابر β₀+β₁+εᵢ، برای ساکن West برابر β₀+β₂+εᵢ و برای ساکن East برابر β₀+εᵢ؛ طبق اسلاید β₀ متوسط موجودی حساب ساکنان East (حالت پایه)، β₁ متوسط تفاوت موجودی حساب ساکنان South با حالت پایه (East) و β₂ تفاوت ساکنان West با پایه است.</li>
+</ul>
+<h3 id="additivity-interaction-synergy">اسلایدهای ۲۵–۲۹: تعدیل فرض Additivity — تاثیر متقابل (Interaction / Synergy)<a class="headerlink" href="#additivity-interaction-synergy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۲۵ (ترسیم سه‌بعدی):</strong> شکل FIGURE 3.5 — برازش رگرسیون خطی sales با دو پیش‌بینی‌گر TV و radio؛ از الگوی باقیمانده‌ها معلوم است که رابطهٔ غیرخطی پررنگی در داده هست؛ باقیمانده‌های مثبت (نمایان بالای سطح) در طول خط ۴۵ درجه قرار دارند (جایی که بودجهٔ TV و radio به‌طور مساوی تقسیم شده) و باقیمانده‌های منفی (اکثراً ناپیدا) دور از این خط، جایی که بودجه‌ها نابرابر تقسیم شده‌اند، قرار می‌گیرند.</li>
+<li><strong>اسلاید ۲۶ (فرض‌ها):</strong> متن انگلیسی اسلاید: مهم‌ترین فرض‌ها این است که رابطهٔ پیش‌بینی‌گرها و پاسخ additive و linear باشد؛ فرض additivity یعنی وابستگی پیش‌بینی‌گر Xᵢ به پاسخ Y به مقادیر پیش‌بینی‌گرهای دیگر بستگی ندارد و فرض linearity یعنی تغییر Y متناظر با یک واحد تغییر در Xᵢ ثابت است، صرف‌نظر از مقدار Xᵢ. پرسش فارسی اسلاید: «رگرسیون خطی چه امکاناتی برای تعدیل یا کنار گذاشتن این دو فرض دارد؟»</li>
+<li><strong>اسلاید ۲۷ (تعدیل فرض Additivity):</strong> متن فارسی اسلاید: «یک متغیر جدید برای مدل کردن اثر تاثیر متقابل متغیرها (هم‌افزایی) اضافه می‌شود» — Interaction / Synergy. مدل روی اسلاید: sales ≈ β₀ + β₁×TV + β₂×radio + β₃×(radio×TV) + ε که همان sales ≈ β₀ + (β₁+β₃×radio)×TV + β₂×radio + ε (رابطهٔ 3.33) است.</li>
+<li><strong>اسلاید ۲۸:</strong> جدول TABLE 3.9 — برآورد ضرایب کمترین مربعات رگرسیون sales بر TV و radio با جملهٔ تعامل (مطابق رابطهٔ 3.33):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coefficient</th>
+<th>Std. error</th>
+<th>t-statistic</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercept</td>
+<td>6.7502</td>
+<td>0.248</td>
+<td>27.23</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>TV</td>
+<td>0.0191</td>
+<td>0.002</td>
+<td>12.70</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>radio</td>
+<td>0.0289</td>
+<td>0.009</td>
+<td>3.24</td>
+<td>0.0014</td>
+</tr>
+<tr>
+<td>TV × radio</td>
+<td>0.0011</td>
+<td>0.000</td>
+<td>20.73</td>
+<td>&lt; 0.0001</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>اسلاید ۲۹:</strong> اصل سلسله‌مراتبی (hierarchical principle): اگر تعاملی را در مدل وارد می‌کنیم، باید اثرهای اصلی را هم وارد کنیم، حتی اگر p-value ضرایب آن‌ها معنادار نباشد.</li>
+</ul>
+<h3 id="linearity">اسلایدهای ۳۰–۳۴: تعامل با متغیرهای رسته‌ای و تعدیل فرض Linearity (رگرسیون چندجمله‌ای)<a class="headerlink" href="#linearity" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۳۰:</strong> عنوان فارسی: «کاربرد تاثیر متقابل هنگام استفاده از متغیرهای رسته‌ای در مدلسازی». مدل روی اسلاید: Balance ≈ β₀ + β₁×Income + β₂×Student؛ روی اسلاید نموداری برحسب Income (با مقیاس ۵۰ تا ۱۰۰) دیده می‌شود.</li>
+<li><strong>اسلاید ۳۱:</strong> شکل FIGURE 3.7 برای دادهٔ Credit: خطوط کمترین مربعات برای پیش‌بینی balance از income برای دانشجوها (student) و غیردانشجوها (non-student)؛ در چپ مدل بدون تعامل (رابطهٔ 3.34) برازش شده و دو خط موازی‌اند؛ در راست مدل با جملهٔ تعامل (رابطهٔ 3.35) برازش شده است. مدل راست روی اسلاید: Balance ≈ β₀ + β₁×Income + β₂×Student + β₃×Income×Student.</li>
+<li><strong>اسلاید ۳۲:</strong> همان عنوان؛ مدل روی اسلاید: Balance ≈ β₀ + β₁×HouseOwnership + β₂×West + β₃×South + β₃×HouseOwnership×West + β₄×HouseOwnership×South + …؛ متن فارسی اسلاید: اگر تفاوت موجودی حساب کسی که صاحب خانه است و کسی که نیست، در غرب و جنوب و شرق تمایز معنادار داشته باشد، با وارد کردن تاثیر متقابل متغیرها در مدل قابل محاسبه است.</li>
+<li><strong>اسلاید ۳۳ (تعدیل فرض Linearity):</strong> متن فارسی اسلاید: «افزودن متغیرهای جدید برای مدلسازی اثر غیرخطی متغیرهای پیش‌بینی بر پاسخ — استفاده از رگرسیون چندجمله‌ای (Polynomial Regression)». شکل FIGURE 3.8 برای دادهٔ Auto: mpg و horsepower چند خودرو؛ برازش خطی به رنگ نارنجی، برازش مدل با توان دوم horsepower به رنگ آبی و برازش مدل با همهٔ توان‌های horsepower تا درجهٔ پنجم به رنگ سبز.</li>
+<li><strong>اسلاید ۳۴:</strong> مدل روی اسلاید: Miles per Gallon ≈ β₀ + β₁×Horsepower + β₂×Horsepower² + ⋯ و جدول TABLE 3.10 — برآورد ضرایب رگرسیون mpg بر horsepower و horsepower²:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coefficient</th>
+<th>Std. error</th>
+<th>t-statistic</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercept</td>
+<td>56.9001</td>
+<td>1.8004</td>
+<td>31.6</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>horsepower</td>
+<td>−0.4662</td>
+<td>0.0311</td>
+<td>−15.0</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>horsepower²</td>
+<td>0.0012</td>
+<td>0.0001</td>
+<td>10.1</td>
+<td>&lt; 0.0001</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">اسلایدهای ۳۵–۴۲: مشکلات بالقوه در رگرسیون خطی<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>اسلاید ۳۵ (مشکلات بالقوه):</strong> متن انگلیسی اسلاید: هنگام برازش مدل رگرسیون خطی به یک مجموعه‌داده ممکن است مشکلاتی رخ دهد؛ رایج‌ترین‌ها: ۱) غیرخطی بودن رابطهٔ پاسخ-پیش‌بینی‌گر؛ ۲) همبستگی جملات خطا؛ ۳) واریانس ناپایای جملات خطا؛ ۴) دورها (outliers)؛ ۵) نقاط اهرمی (high-leverage points)؛ ۶) هم‌خطی (collinearity). متن پایانی اسلاید: شناسایی و رفع این مشکلات به‌اندازهٔ یک هنر یک علم است و کتاب‌های متعددی دربارهٔ آن نوشته‌اند.</li>
+<li><strong>اسلاید ۳۶ (۱. Non-linearity of the Data):</strong> شکل FIGURE 3.9 — نمودارهای باقیمانده در برابر مقادیر برازش‌شده برای دادهٔ Auto؛ در هر نمودار خط قرمز برازش هموارِ باقیمانده‌ها برای دیدن روند است؛ چپ: رگرسیون خطی mpg بر horsepower — الگوی قوی در باقیمانده‌ها نشانهٔ غیرخطی بودن داده است؛ راست: رگرسیون mpg بر horsepower و horsepower² — الگوی کمی در باقیمانده‌ها دیده می‌شود.</li>
+<li><strong>اسلاید ۳۷:</strong> متن انگلیسی اسلاید: اگر نمودار باقیمانده‌ها نشان دهد در داده وابستگی‌های غیرخطی هست، یک راه ساده استفاده از تبدیل‌های غیرخطی پیش‌بینی‌گرها مانند log X، √X و X² در مدل رگرسیون است.</li>
+<li><strong>اسلاید ۳۸ (۲. Correlation of Error Terms):</strong> متن فارسی اسلاید: «در داده‌های سری زمانی زیاد رخ می‌دهد»؛ روی اسلاید نمودارهای باقیمانده برحسب شمارهٔ مشاهده (Observation) دیده می‌شود.</li>
+<li><strong>اسلاید ۳۹ (۳. Non-constant Variance of Error Terms):</strong> متن انگلیسی اسلاید: فرض مهم دیگر این است که جملات خطا واریانس ثابت Var(εᵢ)=σ² داشته باشند؛ استانداردهای خطا، بازه‌های اطمینان و آزمون‌های فرضِ مدل خطی به این فرض تکیه دارند؛ متأسفانه اغلب واریانس خطاها ثابت نیست؛ مثلاً ممکن است با مقدار پاسخ افزایش یابد؛ ناپایایی واریانس خطاها (heteroscedasticity) را می‌توان از شکل قیفی (funnel shape) در نمودار باقیمانده‌ها تشخیص داد؛ راه‌حل: تبدیل پاسخ Y با تابع مقعر مانند log Y یا √Y که باعث انقباض بیشتر پاسخ‌های بزرگ و کاهش heteroscedasticity می‌شود. شکل اسلاید نیز «Response Y» در برابر «Response log(Y)» را نشان می‌دهد.</li>
+<li><strong>اسلاید ۴۰ (۴. Outliers):</strong> روی اسلاید دو نمودار باقیمانده‌ها (Residuals) و باقیمانده‌های استانداردشدهٔ دانشجو (Studentized Residuals) برحسب مقادیر برازش‌شده (Fitted Values) دیده می‌شود.</li>
+<li><strong>اسلاید ۴۱ (۵. High Leverage Points):</strong> شکل FIGURE 3.13 — چپ: مشاهدهٔ 41 نقطهٔ با اهرم بالا است ولی مشاهدهٔ 20 نیست؛ خط قرمز برازش روی همهٔ داده‌ها و خط آبی برازش بدون مشاهدهٔ 41 است؛ وسط: مشاهدهٔ قرمز از نظر مقدار X₁ یا X₂ عجیب نیست اما بیرون از بدنهٔ داده است و اهرم بالا دارد؛ راست: مشاهدهٔ 41 هم اهرم بالا دارد و هم باقیماندهٔ بالا.</li>
+<li><strong>اسلاید ۴۲ (۶. Collinearity):</strong> شکل FIGURE 3.14 — نمودارهای پراکنش داده‌های Credit: چپ نمودار age در برابر limit که این دو متغیر هم‌خط نیستند؛ راست نمودار rating در برابر limit که هم‌خطی بالایی دارند.</li>
+</ul>
+<h3 id="_6">اسلاید ۴۳: جمع‌بندی — بازگشت به پرسش‌ها<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>اسلاید ۴۳ با جملهٔ «We now briefly return to the seven questions about the Advertising data that we set out to answer at the beginning of this chapter» همان هفت پرسش اسلاید ۵ را دوباره فهرست می‌کند (رابطهٔ بودجه و فروش؛ شدت رابطه؛ رسانه‌های مرتبط با فروش؛ اندازهٔ ارتباط هر رسانه؛ دقت پیش‌بینی فروش آینده؛ خطی بودن رابطه؛ هم‌افزایی رسانه‌ها). در فایل جلسه، متن پاسخ مستقلی برای این پرسش‌ها روی این اسلاید ثبت نشده است.</li>
+</ul>
+<h2 id="_7">کدهای جلسه<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>کد کامل <code>statsmodel.py</code> (عیناً از فایل جلسه):</p>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+
+df = pd.read_csv(&quot;D:/Advertising.csv&quot;)
+
+formula = 'sales ~ newspaper'
+model = smf.ols(formula, df).fit()
+
+model.summary()
+
+plt.scatter(model.fittedvalues, df['sales'])
+plt.show()
+
+plt.scatter( df['sales'], model.resid)
+plt.axhline(y=0, color='red', linestyle='--', lw=2)
+</code></pre>
+<p>توضیح خط‌به‌خط (هر تفسیر با شمارهٔ خط کد):</p>
+<ul>
+<li><strong>خطوط ۱–۳:</strong> وارد کردن <code>pandas</code> برای خواندن داده، <code>matplotlib.pyplot</code> برای رسم، و ماژول فرمول‌نویسیِ <code>statsmodels</code> (<code>smf</code>) برای برازش رگرسیون با فرمول.</li>
+<li><strong>خط ۵:</strong> خواندن فایل دادهٔ جلسه با <code>pd.read_csv</code> از مسیر <code>"D:/Advertising.csv"</code> (مسیر ثبت‌شده در فایل کد، ماشین مدرس است؛ هنگام اجرا باید به مسیر واقعیِ <code>Advertising.csv</code> تغییر کند).</li>
+<li><strong>خطوط ۷–۸:</strong> تعریف فرمول <code>'sales ~ newspaper'</code> — یعنی رگرسیون خطی سادهٔ <code>sales</code> بر متغیر <code>newspaper</code> (همان متغیری که اسلاید ۷ دربارهٔ بزرگ بودن p-value آن پرسش مطرح می‌کند)؛ سپس برازش کمترین مربعات عادی (OLS) با <code>smf.ols(formula, df).fit()</code> و ذخیره در <code>model</code>.</li>
+<li><strong>خط ۱۰:</strong> <code>model.summary()</code> جدول کامل نتیجهٔ برازش (ضرایب، خطای معیار، آمارهٔ t و p-value — همان ستون‌های جدول‌های اسلایدهای ۶ و ۷) را می‌سازد.</li>
+<li><strong>خطوط ۱۲–۱۳:</strong> نمودار پراکنش «مقادیر برازش‌شدهٔ مدل» (<code>model.fittedvalues</code>) در برابر «مقدارهای واقعی <code>sales</code>» و نمایش آن — مقایسهٔ بصری برازش و واقعیت (هم‌خوان با مبحث بررسی بصری اسلاید ۴ و ترسیم مدل برازش‌شدهٔ اسلاید ۸).</li>
+<li><strong>خطوط ۱۵–۱۶:</strong> نمودار پراکنش «باقیمانده‌ها» (<code>model.resid</code>) در برابر <code>sales</code> واقعی و رسم خط افقی قرمز نقطه‌چین در <code>y=0</code> به‌عنوان مرجع — دقیقاً از جنس «نمودار باقیمانده‌ها» که در اسلایدهای ۳۶ تا ۴۰ ابزار تشخیص مشکلات (الگوی غیرخطی، قیفی بودن واریانس، دورها) معرفی می‌شود.</li>
+<li>فایل کد، مدل‌های چندگانه یا تعامل یا چندجمله‌ای اسلایدها را اجرا نمی‌کند؛ فقط همین رگرسیون سادهٔ <code>sales ~ newspaper</code> است.</li>
+</ul>
+<p>توصیف فایل دادهٔ <code>Advertising.csv</code> (فقط خواندن با pandas؛ بدون تحلیل جدید):</p>
+<ul>
+<li>ابعاد: <strong>۲۰۰ سطر × ۵ ستون</strong>؛ ستون‌ها به‌ترتیب: شمارهٔ ردیف (<code>Unnamed: 0</code> در خواندن pandas، از ۱ تا ۲۰۰)، <code>TV</code>، <code>radio</code>، <code>newspaper</code>، <code>sales</code>.</li>
+<li>سطرهای نمونه (۸ سطر نخست، عین فایل):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ردیف</th>
+<th>TV</th>
+<th>radio</th>
+<th>newspaper</th>
+<th>sales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>230.1</td>
+<td>37.8</td>
+<td>69.2</td>
+<td>22.1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>44.5</td>
+<td>39.3</td>
+<td>45.1</td>
+<td>10.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>17.2</td>
+<td>45.9</td>
+<td>69.3</td>
+<td>9.3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>151.5</td>
+<td>41.3</td>
+<td>58.5</td>
+<td>18.5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>180.8</td>
+<td>10.8</td>
+<td>58.4</td>
+<td>12.9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8.7</td>
+<td>48.9</td>
+<td>75.0</td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>57.5</td>
+<td>32.8</td>
+<td>23.5</td>
+<td>11.8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>120.2</td>
+<td>19.6</td>
+<td>11.6</td>
+<td>13.2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>همین سطرها با جدول اسلاید ۲ یکسان‌اند و لینک دانلود داده روی همان اسلاید <code>d-learn.ir/advertising/</code> است. محتواهای عددی بیشتر دربارهٔ این داده فقط در جدول‌ها و متن اسلایدها آمده است (مثل TABLE 3.4 در اسلاید ۶)؛ در این درسنامه تحلیل جدیدی از فایل داده انجام نشده است.</li>
+</ul>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+در کد، <code>sales ~ newspaper</code> با رابط فرمول‌نویسیِ <code>statsmodels.formula.api</code> نوشته شده است؛ نماد <code>~</code> یعنی «متغیر پاسخ در برابر متغیر پیش‌بینی‌گر». برای مدل چندگانه می‌بود به‌جای آن نوشت <code>sales ~ TV + radio + newspaper</code> (همان مدل جدول TABLE 3.4 اسلاید ۶) و برای تعامل اسلایدهای ۲۷ و ۳۱ از <code>TV * radio</code> یا <code>Income * Student</code> استفاده کرد؛ این گونه‌ها در فایل کد جلسه نیامده و فقط برای فهم syntax فرمول ذکر می‌شود.</p>
+</blockquote>
+<h2 id="_8">ریز مطالب تدریس‌شده<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>منبع</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>اسلاید ۱</td>
+<td>صفحهٔ عنوان</td>
+<td>«رگرسیون خطی» — ۱۴۰۵ — علیرضا کدیور</td>
+</tr>
+<tr>
+<td>اسلاید ۲</td>
+<td>مسئلهٔ اثربخشی تبلیغات</td>
+<td>انتخاب روش تبلیغ بهینه؛ جدول TV/radio/newspaper/sales؛ لینک d-learn.ir/advertising/</td>
+</tr>
+<tr>
+<td>اسلاید ۳</td>
+<td>نقش پیش‌بینی‌گر و پاسخ</td>
+<td>سه رسانهٔ تبلیغ به‌عنوان ورودی، فروش به‌عنوان پاسخ</td>
+</tr>
+<tr>
+<td>اسلاید ۴</td>
+<td>بررسی بصری دوبه‌دو</td>
+<td>FIGURE 2.1: sales برحسب سه بودجه برای ۲۰۰ بازار + خط کمترین مربعات ساده</td>
+</tr>
+<tr>
+<td>اسلاید ۵</td>
+<td>هفت پرسش اصلی</td>
+<td>رابطه، شدت، رسانه‌های مرتبط، اندازهٔ ارتباط، دقت پیش‌بینی، خطی بودن، هم‌افزایی</td>
+</tr>
+<tr>
+<td>اسلاید ۶</td>
+<td>ضرایب رگرسیون چندگانه</td>
+<td>TABLE 3.4: Intercept 2.939؛ TV 0.046؛ radio 0.189؛ newspaper −0.001 با p=0.8599</td>
+</tr>
+<tr>
+<td>اسلاید ۷</td>
+<td>تضاد newspaper</td>
+<td>همبستگی دوبه‌دو با فروش هست ولی p-value در مدل چندگانه بزرگ است</td>
+</tr>
+<tr>
+<td>اسلاید ۸</td>
+<td>ترسیم مدل برازش‌شده</td>
+<td>FIGURE 3.4: در فضای سه‌بعدی خط رگرسیون به صفحه تبدیل می‌شود؛ کمینه‌سازی مجموع مربعات فاصلهٔ عمودی</td>
+</tr>
+<tr>
+<td>اسلاید ۹</td>
+<td>چهار پرسش رگرسیون</td>
+<td>مفید بودن حداقل یک پیش‌بینی‌گر، زیرمجموعهٔ مفید، کیفیت برازش، دقت پیش‌بینی</td>
+</tr>
+<tr>
+<td>اسلاید ۱۰</td>
+<td>آزمون F</td>
+<td>H₀: همهٔ β صفر در برابر Hₐ: حداقل یکی ناصفر؛ TABLE 3.6: RSE=1.69، R²=0.897، F=570</td>
+</tr>
+<tr>
+<td>اسلاید ۱۱</td>
+<td>انتخاب متغیرهای مهم</td>
+<td>۲^p مدل برای p متغیر؛ گام نخست: F-statistic و p-value آن؛ خطر false discoveries</td>
+</tr>
+<tr>
+<td>اسلاید ۱۲</td>
+<td>سه روش انتخاب متغیر</td>
+<td>Forward / Backward / Mixed selection</td>
+</tr>
+<tr>
+<td>اسلاید ۱۳</td>
+<td>Forward selection</td>
+<td>شروع از مدل پوچ؛ افزودن متغیر با کمترین RSS؛ تا قانون توقف</td>
+</tr>
+<tr>
+<td>اسلاید ۱۴</td>
+<td>Backward selection</td>
+<td>شروع با همهٔ متغیرها؛ حذف بزرگ‌ترین p-value؛ تا قانون توقف</td>
+</tr>
+<tr>
+<td>اسلاید ۱۵</td>
+<td>Mixed selection</td>
+<td>ترکیب رفت‌وبرگشتی افزودن/حذف بر پایهٔ آستانهٔ p-value</td>
+</tr>
+<tr>
+<td>اسلاید ۱۶</td>
+<td>ویژگی رویکردها</td>
+<td>backward با p&gt;n ممکن نیست؛ forward حریصانه است؛ mixed جبران می‌کند</td>
+</tr>
+<tr>
+<td>اسلاید ۱۷</td>
+<td>R²</td>
+<td>سه رسانه: R²=0.8972؛ فقط TV+radio: R²=0.89719؛ R² با هر متغیر جدید بالا می‌رود</td>
+</tr>
+<tr>
+<td>اسلاید ۱۸</td>
+<td>RSE</td>
+<td>TV+radio: 1.681؛ با newspaper: 1.686؛ فقط TV: 3.26</td>
+</tr>
+<tr>
+<td>اسلاید ۱۹</td>
+<td>بازهٔ اطمینان و پیش‌بینی</td>
+<td>CI ۹۵٪ [10,985, 11,528] و PI ۹۵٪ [7,930, 14,580]؛ هر دو حول 11,256؛ PI پهن‌تر</td>
+</tr>
+<tr>
+<td>اسلایدهای ۲۰–۲۱</td>
+<td>متغیر رسته‌ای/دوحالتی</td>
+<td>factor و level؛ کدگذاری‌های 0/1 و −1/1</td>
+</tr>
+<tr>
+<td>اسلایدهای ۲۲–۲۳</td>
+<td>تفسیر ضرایب dummy</td>
+<td>کد 0/1: β₀ پایهٔ غیرمالکان؛ کد −1/1: β₀ میانگین کل و β₁ نصف حالت قبل</td>
+</tr>
+<tr>
+<td>اسلاید ۲۴</td>
+<td>رستهٔ بیش از دو سطح</td>
+<td>South/West/East با دو dummy؛ حالت پایه East</td>
+</tr>
+<tr>
+<td>اسلاید ۲۵</td>
+<td>ترسیم سه‌بعدی</td>
+<td>FIGURE 3.5: برازش sales بر TV و radio؛ باقیمانده‌ها الگوی غیرخطی را نشان می‌دهند</td>
+</tr>
+<tr>
+<td>اسلاید ۲۶</td>
+<td>فرض‌های مدل</td>
+<td>additivity و linearity؛ پرسش راه برای تعدیل یا کنار گذاشتن</td>
+</tr>
+<tr>
+<td>اسلاید ۲۷</td>
+<td>Interaction / Synergy</td>
+<td>sales ≈ β₀+β₁TV+β₂radio+β₃(radio×TV)+ε (رابطهٔ 3.33)</td>
+</tr>
+<tr>
+<td>اسلاید ۲۸</td>
+<td>ضرایب مدل با تعامل</td>
+<td>TABLE 3.9: TV×radio با p-value کوچک و t=20.73</td>
+</tr>
+<tr>
+<td>اسلاید ۲۹</td>
+<td>اصل سلسله‌مراتبی</td>
+<td>با تعامل، اثرهای اصلی هم باید در مدل بمانند</td>
+</tr>
+<tr>
+<td>اسلایدهای ۳۰–۳۱</td>
+<td>تعامل با متغیر رسته‌ای</td>
+<td>Balance بر Income و Student؛ FIGURE 3.7: خطوط موازی بدون تعامل، متفاوت با تعامل</td>
+</tr>
+<tr>
+<td>اسلاید ۳۲</td>
+<td>تعامل با HouseOwnership</td>
+<td>مدل با West و South و جملات تعاملی آن‌ها با تملک خانه</td>
+</tr>
+<tr>
+<td>اسلایدهای ۳۳–۳۴</td>
+<td>رگرسیون چندجمله‌ای</td>
+<td>FIGURE 3.8 (درجه‌های ۱، ۲ و ۵ روی Auto)؛ TABLE 3.10: horsepower² با t=10.1</td>
+</tr>
+<tr>
+<td>اسلاید ۳۵</td>
+<td>شش مشکل رگرسیون خطی</td>
+<td>غیرخطی بودن، همبستگی خطاها، واریانس ناپایا، دورها، نقاط اهرمی، هم‌خطی</td>
+</tr>
+<tr>
+<td>اسلایدهای ۳۶–۳۷</td>
+<td>تشخیص غیرخطی بودن</td>
+<td>FIGURE 3.9: الگوی باقیمانده‌ها؛ راه‌حل: تبدیل‌های log X، √X و X²</td>
+</tr>
+<tr>
+<td>اسلاید ۳۸</td>
+<td>همبستگی جملات خطا</td>
+<td>در داده‌های سری زمانی زیاد رخ می‌دهد؛ نمودار باقیمانده برحسب مشاهده</td>
+</tr>
+<tr>
+<td>اسلاید ۳۹</td>
+<td>واریانس ناپایای خطاها</td>
+<td>شکل قیفی در نمودار باقیمانده (heteroscedasticity)؛ تبدیل log Y یا √Y</td>
+</tr>
+<tr>
+<td>اسلاید ۴۰</td>
+<td>دورها (outliers)</td>
+<td>نگاه به باقیمانده‌ها و باقیمانده‌های استانداردشدهٔ دانشجو</td>
+</tr>
+<tr>
+<td>اسلاید ۴۱</td>
+<td>نقاط اهرمی</td>
+<td>FIGURE 3.13: مشاهدهٔ 41 اهرم بالا؛ خط قرمز با همهٔ داده و آبی بدون مشاهدهٔ 41</td>
+</tr>
+<tr>
+<td>اسلاید ۴۲</td>
+<td>هم‌خطی</td>
+<td>FIGURE 3.14: age و limit هم‌خط نیستند؛ rating و limit هم‌خطی بالا</td>
+</tr>
+<tr>
+<td>اسلاید ۴۳</td>
+<td>جمع‌بندی</td>
+<td>بازگشت به هفت پرسش آغازین (The Marketing Plan)</td>
+</tr>
+<tr>
+<td>statsmodel.py (کد جلسه)</td>
+<td>اجرای رگرسیون ساده</td>
+<td>sales ~ newspaper با smf.ols؛ summary؛ دو نمودار برازش و باقیمانده</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">در این جلسه نیامده<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>رگرسیون لجستیک و مسائل طبقه‌بندی:</strong> در هیچ اسلایدی نام یا بحثی از آن نیست.</li>
+<li><strong>پیاده‌سازی کد مدل‌های چندگانه، تعامل و چندجمله‌ای:</strong> فایل کد جلسه فقط رگرسیون سادهٔ <code>sales ~ newspaper</code> را اجرا می‌کند؛ مدل‌های جدول‌های TABLE 3.4، 3.9 و 3.10 و رابطهٔ 3.33 در کد نیامده‌اند.</li>
+<li><strong>پیاده‌سازی سه روش انتخاب متغیر (Forward / Backward / Mixed) در کد:</strong> این روش‌ها فقط توضیح مفهومی روی اسلایدهای ۱۲ تا ۱۶ دارند.</li>
+<li><strong>شاخص‌های VIF یا معیار عددی هم‌خطی:</strong> اسلاید ۴۲ هم‌خطی را فقط با نمودار پراکنش و توضیح شکل نشان می‌دهد.</li>
+<li><strong>تمرین یا نوت‌بوک:</strong> در فایل‌های جلسه هیچ تمرین یا نوت‌بوکی ثبت نشده است.</li>
+<li><strong>مطالعهٔ تجربی/مشاهداتی و موضوعات متن‌نگارانهٔ رگرسیون (مانند bootstrap):</strong> هیچ اشاره‌ای به آن‌ها در اسلایدها نیست.</li>
+</ul>
+<h2 id="_10">تمرین‌های جلسه<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>— (تمرینی برای این جلسه در فایل‌های جلسه ثبت نشده است)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../10/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../12/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۱۲ — مقدمه ای بر A B test">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۱۲ — مقدمه ای بر A B test
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

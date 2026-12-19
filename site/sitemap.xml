@@ -2,98 +2,330 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://arashalidadi.github.io/d-learn-courses/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/01/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/01/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/01/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/02/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/02/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/02/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/03/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/03/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/03/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/03/04/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/03/05/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/04/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/04/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/04/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/04/04/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/04/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/05/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/06/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/07/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/08/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/09/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/10/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/05/11/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/04/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/05/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/06/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/07/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/08/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/09/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/10/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/11/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/12/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/13/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/06/14/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/07/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/08/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/08/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/02/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/03/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/04/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/05/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/06/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/07/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/08/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/09/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/10/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/11/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/09/12/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://arashalidadi.github.io/d-learn-courses/10/01/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/02/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/01/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/03/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/02/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/04/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/03/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/05/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/04/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/06/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/05/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/07/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/06/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/08/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/07/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/09/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/08/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/10/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/09/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/11/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/10/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/12/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/11/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/13/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/12/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/14/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/13/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/15/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/14/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/16/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/15/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/17/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/16/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/18/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/17/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/19/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/18/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/20/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/19/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/21/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/20/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/22/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/21/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://arashalidadi.github.io/d-learn-courses/10/23/</loc>
-         <lastmod>2026-12-17</lastmod>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/22/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/11/23/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/12/01/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://arashalidadi.github.io/d-learn-courses/13/01/</loc>
+         <lastmod>2026-12-19</lastmod>
     </url>
 </urlset>

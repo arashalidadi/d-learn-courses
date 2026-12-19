@@ -1,0 +1,4244 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/11/05/">
+      
+      
+        <link rel="prev" href="../04/">
+      
+      
+        <link rel="next" href="../06/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک) - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۷: تعریف متریک و نقشهٔ راه جلسه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۱۰: دسته‌بندی متریک‌های استاندارد و مراحل عمر کاربر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۲: کسب‌کاربر و فعال‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۳–۱۵: نگهداشت و ریزش
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۶–۱۷: تعامل و درآمد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۸–۲۳: متریک‌های تجربهٔ کاربر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۵: KPI و متریک ستارهٔ شمالی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۶–۲۷: چه چیزی یک متریک خوب را می‌سازد؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۸–۳۲: نسبت در برابر مقدار مطلق
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۳–۳۶: استاندارد در برابر سفارشی و مستقیم در برابر جانشین
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۷–۳۹: پیش‌رو در برابر پس‌رو و سوگیرانه در برابر بی‌سوگیری
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۰–۴۴: نکاتی برای تحلیل یک متریک
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۵–۵۲: تمرین‌های کلاسی و اپندیکس
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۷: تعریف متریک و نقشهٔ راه جلسه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۱۰: دسته‌بندی متریک‌های استاندارد و مراحل عمر کاربر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۲: کسب‌کاربر و فعال‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۳–۱۵: نگهداشت و ریزش
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۶–۱۷: تعامل و درآمد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۸–۲۳: متریک‌های تجربهٔ کاربر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۵: KPI و متریک ستارهٔ شمالی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۶–۲۷: چه چیزی یک متریک خوب را می‌سازد؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۸–۳۲: نسبت در برابر مقدار مطلق
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۳–۳۶: استاندارد در برابر سفارشی و مستقیم در برابر جانشین
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۷–۳۹: پیش‌رو در برابر پس‌رو و سوگیرانه در برابر بی‌سوگیری
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۰–۴۴: نکاتی برای تحلیل یک متریک
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۵–۵۲: تمرین‌های کلاسی و اپندیکس
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="05">جلسهٔ 05 — معیارهای ارزیابی سیستم اندازه‌گیری (متریک)<a class="headerlink" href="#05" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> آمار و تحلیل کسب‌وکار (بخش ۱۱ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1LMWutTZgAkv1y_VuSVHXxG1uGuzIHS2_/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Business-Metrics-pyda.pdf (۵۲ اسلاید)</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل جلسه (اسلایدهای Business-Metrics-pyda.pdf) نوشته شده است و هر ادعا به شمارهٔ اسلاید ارجاع دارد.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>جلسه با تعریف «متریک» آغاز می‌شود: تعریف‌های رسمی و یک تعریف عملی «عددی که برای اقدام در یک موقعیت اندازه می‌گیرید» و چهار جزء عدد، اندازه‌گیری، اقدام و موقعیت (اسلایدهای ۲ تا ۵).</li>
+<li>ضرورت شناخت متریک‌ها با جملهٔ «اگر نتوانی چیزی را اندازه بگیری، نمی‌توانی آن را مدیریت کنی» تبیین می‌شود (اسلاید ۶).</li>
+<li>بخش اصلی جلسه، مرور متریک‌های استاندارد کسب‌وکارهای آنلاین در دو دستهٔ «مراحل عمر کاربر» (کسب‌کاربر، فعال‌سازی، نگهداشت، تعامل، درآمد) و «تجربهٔ کاربر» است، همراه با تعریف KPI و متریک ستارهٔ شمالی (اسلایدهای ۸ تا ۲۵).</li>
+<li>سپس پنج دوگانه برای قضاوت دربارهٔ کیفیت یک متریک مطرح می‌شود: نسبت در برابر مقدار مطلق، استاندارد در برابر سفارشی، مستقیم در برابر جانشین، پیش‌رو در برابر پس‌رو، و سوگیرانه در برابر بی‌سوگیری (اسلایدهای ۲۶ تا ۳۹).</li>
+<li>در ادامه چهار توصیه برای تحلیل متریک‌ها ارائه می‌شود: شناخت کسب‌وکار و محصول، مقایسه‌پذیر کردن داده‌ها، استفاده از آمار و اجرای آزمون A/B (اسلایدهای ۴۰ تا ۴۴).</li>
+<li>پایان جلسه به تمرین طراحی داشبورد KPI در سه کسب‌وکار سنپ، دیوار و دیجی‌کالا و همچنین چند داشبورد نمونه در اپندیکس اختصاص دارد (اسلایدهای ۴۵ تا ۵۲).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۷: تعریف متریک و نقشهٔ راه جلسه<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید عنوان جلسه است: «Business Metrics — Fall 1405» (اسلاید ۱).</p>
+<p><img alt="اسلاید ۱" src="../../slides-png/s05/page-01.png" /></p>
+<p>بخش نخست با عنوان «متریک چیست؟» شروع می‌شود (اسلاید ۲). در اسلاید بعد دو تعریف رسمی از متریک آمده است:</p>
+<p><img alt="اسلاید ۲" src="../../slides-png/s05/page-02.png" /></p>
+<p><img alt="اسلاید ۳" src="../../slides-png/s05/page-03.png" /></p>
+<ul>
+<li>متریک یک سیستم اندازه‌گیری است که یک روند، پویایی یا ویژگی را کمّی می‌کند (اسلاید ۳).</li>
+<li>متریک راهی برای اندازه‌گیری یا ارزشیابی یک پدیده یا قلم مشخص است (اسلاید ۳).</li>
+</ul>
+<p>سپس تعریف عملی (مبتکر جلسه) ارائه می‌شود: «عددی که برای اقدام در یک موقعیت اندازه می‌گیرید». مثال اسلاید: اگر نگران وزن خود باشید، شاخص جرم بدنی (BMI) خود را اندازه می‌گیرید؛ اگر ۳۲ باشد (بالای ۳۰)، تصمیم می‌گیرید ورزش کنید و سالم غذا بخورید (اسلاید ۴).</p>
+<p><img alt="اسلاید ۴" src="../../slides-png/s05/page-04.png" /></p>
+<p>اسلاید بعد، تعریف عملی را به چهار جزء شکسته است (اسلاید ۵):</p>
+<p><img alt="اسلاید ۵" src="../../slides-png/s05/page-05.png" /></p>
+<ul>
+<li><strong>عدد:</strong> کمّی است، نه کیفی.</li>
+<li><strong>اندازه‌گیری:</strong> اندازه می‌گیرد، نه توصیف.</li>
+<li><strong>اقدام:</strong> متریک باید منجر به اقدام شود؛ صرفِ دانستن کافی نیست.</li>
+<li><strong>موقعیت:</strong> همیشه یک مسئله یا یک پرسش وجود دارد.</li>
+</ul>
+<p>اهمیت موضوع با این جمله بیان شده: «اگر نتوانی آن را اندازه بگیری، نمی‌توانی آن را مدیریت کنی»؛ متریک‌ها به ما امکان می‌دهند پیگیری کنیم که کسب‌وکار واقعاً در مسیر درست حرکت می‌کند و پیشرفت و موفقیت را پایش کنیم (اسلاید ۶).</p>
+<p><img alt="اسلاید ۶" src="../../slides-png/s05/page-06.png" /></p>
+<p>نقشهٔ راه جلسه چهار محور دارد: متریک‌های استاندارد در کسب‌وکارهای آنلاین، چه چیزی یک متریک خوب را می‌سازد، نکاتی برای تحلیل متریک‌ها، و چند مثال (اسلاید ۷).</p>
+<p><img alt="اسلاید ۷" src="../../slides-png/s05/page-07.png" /></p>
+<h3 id="_4">اسلایدهای ۸–۱۰: دسته‌بندی متریک‌های استاندارد و مراحل عمر کاربر<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۸" src="../../slides-png/s05/page-08.png" /></p>
+<p><img alt="اسلاید ۹" src="../../slides-png/s05/page-09.png" /></p>
+<p><img alt="اسلاید ۱۰" src="../../slides-png/s05/page-10.png" /></p>
+<p>متریک‌های استاندارد در دو نوع دسته‌بندی می‌شوند (اسلاید ۹):</p>
+<ul>
+<li><strong>متریک‌های مراحل عمر کاربر:</strong> عمدتاً در سطح شرکت‌اند و کل عمر یک کاربر را توصیف می‌کنند.</li>
+<li><strong>متریک‌های تجربهٔ کاربر:</strong> عمدتاً در سطح تیم یا واحد سازمانی‌اند و تعامل کاربران با بخش‌های مختلف یک محصول یا خدمت را توصیف می‌کنند.</li>
+</ul>
+<p>مراحل عمر کاربر در پنج مرحله معرفی شده است: کسب‌کاربر (Acquisition)، فعال‌سازی (Activation)، نگهداشت (Retention)، تعامل (Engagement) و درآمد (Revenue) (اسلاید ۱۰). در ادامه، هر مرحله با متریک‌های رایجش مرور می‌شود.</p>
+<h3 id="_5">اسلایدهای ۱۱–۱۲: کسب‌کاربر و فعال‌سازی<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۱" src="../../slides-png/s05/page-11.png" /></p>
+<p>متریک‌های رایج کسب‌کاربر عبارت‌اند از (اسلاید ۱۱):</p>
+<ul>
+<li>تعداد کاربران جدید در یک بازهٔ زمانی؛</li>
+<li>درصد کاربران جدید از کل کاربران در یک بازهٔ زمانی؛</li>
+<li>سهم کانال‌های کسب‌کاربر؛</li>
+<li>هزینهٔ acquisition مشتری (Customer Acquisition Cost یا CAC).</li>
+</ul>
+<p><img alt="اسلاید ۱۲" src="../../slides-png/s05/page-12.png" /></p>
+<p>متریک فعال‌سازی (تبدیل/Conversion): درصد کاربران جدیدِ فعال از کل کاربران جدید. مطابق اسلاید، فعال‌سازی در هر کسب‌وکاری متفاوت است و چند مثال آورده شده (اسلاید ۱۲): در سنپ تکمیل یک سفر، در دیوار ثبت یک آگهی، و در دیجی‌کالا تکمیل یک خرید.</p>
+<h3 id="_6">اسلایدهای ۱۳–۱۵: نگهداشت و ریزش<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۳" src="../../slides-png/s05/page-13.png" /></p>
+<p><img alt="اسلاید ۱۴" src="../../slides-png/s05/page-14.png" /></p>
+<p><img alt="اسلاید ۱۵" src="../../slides-png/s05/page-15.png" /></p>
+<p>دو متریک رایج نگهداشت معرفی می‌شوند: نرخ نگهداشت (Retention rate) و نرخ ریزش (Churn rate) (اسلاید ۱۳).</p>
+<ul>
+<li><strong>نرخ نگهداشت:</strong> درصد کاربران فعال در یک بازهٔ زمانی مشخص که پس از گذشت یک بازهٔ زمانی همچنان فعال هستند. مثال اسلاید: دیجی‌کالا در ژانویهٔ ۲۰۲۳ ۱۰ میلیون کاربر فعال داشته و ۱ میلیون نفر از آن‌ها در فوریه نیز فعال بوده‌اند؛ در این مثال نرخ نگهداشت ۱۰٪ است (اسلاید ۱۴). در همین اسلاید، عبارت «تحلیل نگهداشت هم‌گروهی (cohort retention analysis)» فقط به‌عنوان «مطالعهٔ بیشتر» نام برده شده است.</li>
+<li><strong>نرخ ریزش:</strong> قرینهٔ نرخ نگهداشت؛ درصد کاربران فعال در یک بازهٔ زمانی مشخص که پس از یک بازهٔ زمانی فعال نیستند (ریزش کرده‌اند). در مثال دیجی‌کالای اسلاید قبل، نرخ ریزش ۹۰٪ است (اسلاید ۱۵).</li>
+</ul>
+<p>مطابق اسلاید ۱۵، تواتر اندازه‌گیری نگهداشت و ریزش به کسب‌وکار شما بستگی دارد (روزانه، هفتگی، ماهانه یا بیشتر).</p>
+<h3 id="_7">اسلایدهای ۱۶–۱۷: تعامل و درآمد<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۶" src="../../slides-png/s05/page-16.png" /></p>
+<p><img alt="اسلاید ۱۷" src="../../slides-png/s05/page-17.png" /></p>
+<p>متریک‌های رایج تعامل عبارت‌اند از (اسلاید ۱۶):</p>
+<ul>
+<li>تعداد کاربران فعال در یک بازهٔ زمانی (DAU، WAU یا MAU)؛</li>
+<li>میانگین زمان حضور در اپلیکیشن/وب‌سایت برای هر کاربر/جلسه؛</li>
+<li>تعداد یک اقدام مشخص در یک بازهٔ زمانی (مثلاً سفرها در سنپ)؛</li>
+<li>تعداد یک اقدام مشخص برای هر کاربر در یک بازهٔ زمانی.</li>
+</ul>
+<p>متریک‌های رایج درآمد عبارت‌اند از (اسلاید ۱۷): درآمد کل؛ میانگین درآمد به‌ازای هر کاربر (ARPU)؛ و ارزش طول عمر مشتری (LTV یا CLV). در همین اسلاید، عبارت «نحوهٔ محاسبهٔ ارزش طول عمر مشتری» فقط به‌عنوان «مطالعهٔ بیشتر» نام برده شده است.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+اسلاید ۱۶ مخفف‌های DAU، WAU و MAU را بدون توضیح آورده است. این مخفف‌ها به‌ترتیب یعنی تعداد کاربران فعال روزانه (Daily Active Users)، فعال هفتگی (Weekly Active Users) و فعال ماهانه (Monthly Active Users)؛ یعنی همان «تعداد کاربران فعال در یک بازهٔ زمانی» با بازهٔ روز/هفته/ماه.</p>
+</blockquote>
+<h3 id="_8">اسلایدهای ۱۸–۲۳: متریک‌های تجربهٔ کاربر<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۱۸" src="../../slides-png/s05/page-18.png" /></p>
+<p>پنج متریک تجربهٔ کاربر در اسلاید ۱۸ فهرست شده‌اند: نرخ پذیرش ویژگی (Feature adoption rate)، نرخ تبدیل (Conversion rate)، قیف‌ها (Funnels)، نرخ پرش و نرخ کلیک (Bounce rate و Click through rate)، و زمان انجام کار (Time on task). در ادامه هر یک تعریف می‌شود.</p>
+<p><img alt="اسلاید ۱۹" src="../../slides-png/s05/page-19.png" /></p>
+<p><img alt="اسلاید ۲۰" src="../../slides-png/s05/page-20.png" /></p>
+<ul>
+<li><strong>نرخ پذیرش ویژگی:</strong> درصد کاربرانی که از یک ویژگی استفاده کرده‌اند، از میان کاربرانی که به آن دسترسی داشته‌اند. مطابق اسلاید، این متریک پس از انتشار ویژگی‌های جدید در محصول به کار می‌رود (اسلاید ۱۹).</li>
+<li><strong>نرخ تبدیل:</strong> درصد کاربران (یا نشست‌ها) که یک اقدام مطلوب را با موفقیت کامل کرده‌اند، از میان کاربرانی که آن را آغاز کرده‌اند. مثال اسلاید از دیجی‌کالا: درصد کاربرانی که خرید را کامل کرده‌اند از میان کاربرانی که کالایی به سبد خرید خود اضافه کرده‌اند (اسلاید ۲۰).</li>
+</ul>
+<p><img alt="اسلاید ۲۱" src="../../slides-png/s05/page-21.png" /></p>
+<p><img alt="اسلاید ۲۲" src="../../slides-png/s05/page-22.png" /></p>
+<ul>
+<li><strong>قیف‌ها:</strong> درصد کاربران (یا نشست‌ها) که همهٔ مراحل یک فرایند چندمرحله‌ای را کامل می‌کنند. مثال اسلاید یک قیف سه‌مرحله‌ای در دیوار است (اسلاید ۲۱): مرحلهٔ ۱ جست‌وجوی یک کلیدواژه در دیوار و دیدن فهرست آگهی‌ها؛ مرحلهٔ ۲ کلیک روی یک آگهی در فهرست؛ مرحلهٔ ۳ تماس با فروشنده.</li>
+<li><strong>نرخ پرش (Bounce rate):</strong> درصد بازدیدهایی از یک صفحه در وب‌سایت یا اپلیکیشن موبایل که به هیچ تعاملی منجر نمی‌شود. <strong>نرخ کلیک (Click through rate):</strong> درصد بازدیدهایی که به کلیک روی یک فراخوان اقدام مشخص منجر می‌شود (اسلاید ۲۲).</li>
+</ul>
+<p><img alt="اسلاید ۲۳" src="../../slides-png/s05/page-23.png" /></p>
+<ul>
+<li><strong>زمان انجام کار:</strong> مدت‌زمانی که طول می‌کشد تا کاربر یک کار را کامل کند، یا مدت‌زمانی که برای کامل شدن یک کار باید منتظر بماند. مثال‌های اسلاید: مدت‌زمان از شروع جست‌وجو تا اولین کلیک روی یک آگهی در دیوار؛ و مدت‌زمان از درخواست سفر تا پذیرش سفر توسط راننده در سنپ (اسلاید ۲۳).</li>
+</ul>
+<h3 id="kpi">اسلایدهای ۲۴–۲۵: KPI و متریک ستارهٔ شمالی<a class="headerlink" href="#kpi" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۲۴" src="../../slides-png/s05/page-24.png" /></p>
+<p><img alt="اسلاید ۲۵" src="../../slides-png/s05/page-25.png" /></p>
+<p>در یک یادداشت جانبی، KPI (شاخص کلیدی عملکرد، Key Performance Indicator) به‌عنوان «متریک مهمی از یک شرکت یا تیم که جنبه‌های کلیدی عملکرد آن را اندازه می‌گیرد» تعریف می‌شود (اسلاید ۲۴).</p>
+<p>متریک ستارهٔ شمالی (North Star Metric): هر کسب‌وکار در هر لحظه باید یک متریک داشته باشد که بیش از همه اهمیت دارد. این متریک مهم‌ترین پرسشِ آن لحظه را پاسخ می‌دهد و کل شرکت را متمرکز می‌کند (اسلاید ۲۵).</p>
+<h3 id="_9">اسلایدهای ۲۶–۲۷: چه چیزی یک متریک خوب را می‌سازد؟<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۲۶" src="../../slides-png/s05/page-26.png" /></p>
+<p><img alt="اسلاید ۲۷" src="../../slides-png/s05/page-27.png" /></p>
+<p>پاسخ اسلایدها، پنج دوگانه برای قضاوت دربارهٔ متریک‌ها است (اسلایدهای ۲۶ و ۲۷): نسبت در برابر مقدار مطلق (Ratio vs absolute value)، استاندارد در برابر سفارشی (Standard vs custom)، مستقیم در برابر جانشین (Direct vs proxy)، پیش‌رو در برابر پس‌رو (Leading vs lagging)، و سوگیرانه در برابر بی‌سوگیری (Biased vs unbiased). هر دوگانه در اسلایدهای بعدی باز می‌شود.</p>
+<h3 id="_10">اسلایدهای ۲۸–۳۲: نسبت در برابر مقدار مطلق<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۲۸" src="../../slides-png/s05/page-28.png" /></p>
+<p><img alt="اسلاید ۲۹" src="../../slides-png/s05/page-29.png" /></p>
+<p>مثال‌های متریک‌های نسبتی در اسلاید ۲۸: نرخ رشد، نرخ تبدیل، و تعداد رخداد به‌ازای هر کاربر (یا هر بخش از کاربران). مطابق اسلاید، می‌توان یک متریکِ مقدار مطلق را با نرمال‌سازی آن بر چیزی به یک متریک نسبتی تبدیل کرد.</p>
+<p>مطابق اسلاید ۲۹، متریک‌های نسبتی محتمل‌تر اینکه بینش‌بخش باشند و مقادیر مطلق محتمل‌تر اینکه «متریک‌های غرورآفرین» (vanity metrics) باشند. مثال مقایسه‌ای اسلاید: صفحهٔ A صد هزار بازدید و صفحهٔ B دویست هزار بازدید داشته است؛ اما CTR صفحهٔ A برابر ۱۰٪ و صفحهٔ B برابر ۸٪ است.</p>
+<p><img alt="اسلاید ۳۰" src="../../slides-png/s05/page-30.png" /></p>
+<p><img alt="اسلاید ۳۱" src="../../slides-png/s05/page-31.png" /></p>
+<p><img alt="اسلاید ۳۲" src="../../slides-png/s05/page-32.png" /></p>
+<p>نسبت‌ها مقایسه‌پذیرترند (در طول زمان، با بخش‌های دیگر، با کسب‌وکارهای دیگر و غیره). مثال مقایسه‌ای اسلاید ۳۰: تعداد سفرها در شهر A برابر ۱۵۰ هزار و در شهر B برابر ۹۰۰ هزار است؛ اما سفر به‌ازای هر کاربر در شهر A برابر ۸ و در شهر B برابر ۷ است.</p>
+<p>نکتهٔ اسلاید ۳۱: تفسیر متریک‌های نسبتی به دقت بیشتری نیاز دارد، زیرا تغییرها در جهت‌های مخالف ممکن است نتیجهٔ یکسان داشته باشند. مثال اسلاید: «تعداد سفر به‌ازای هر سرنشین (rider) در این ماه ۱۰٪ افزایش یافته است» — خبر خوب است یا بد؟ (پاسخ در اسلاید داده نمی‌شود و به داوری خواننده واگذار شده است.)</p>
+<p>جمع‌بندی اسلاید ۳۲: برای انتخاب بین متریک مطلق یا نسبتی پاسخ واحدی برای همهٔ موارد وجود ندارد؛ انتخاب به چیزی که قصد اندازه‌گیری آن را دارید بستگی دارد. اما به‌عنوان قاعدهٔ کلی، متریک‌های نسبتی ترجیح داده می‌شوند.</p>
+<h3 id="_11">اسلایدهای ۳۳–۳۶: استاندارد در برابر سفارشی و مستقیم در برابر جانشین<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۳۳" src="../../slides-png/s05/page-33.png" /></p>
+<p>متریک‌های استاندارد (اگر به کار بیایند) عموماً انتخاب‌های بهتری از متریک‌های سفارشی‌اند، زیرا فهم و انتقال آن‌ها آسان‌تر است، محاسبه‌شان آسان‌تر است و تفسیرشان آسان‌تر است (اسلاید ۳۳).</p>
+<p><img alt="اسلاید ۳۴" src="../../slides-png/s05/page-34.png" /></p>
+<p><img alt="اسلاید ۳۵" src="../../slides-png/s05/page-35.png" /></p>
+<p><img alt="اسلاید ۳۶" src="../../slides-png/s05/page-36.png" /></p>
+<p>متریک جانشین (proxy) متریکی است که پدیده‌ای همبسته با پدیدهٔ اصلی را اندازه می‌گیرد؛ متریک‌های جانشین غالباً وقتی به کار می‌روند که اندازه‌گیری متریک مستقیم دشوار یا ناممکن باشد. دو مثال اسلاید ۳۴: «پرداخت به‌ازای هر کاربر» به‌عنوان جانشینِ تمایل کاربران به پرداخت؛ و CTR به‌عنوان جانشینِ تناسب (relevancy) آیتم در نتایج جست‌وجو.</p>
+<p>مطابق اسلاید ۳۵، متریک‌های مستقیم در حالت ایده‌آل به متریک‌های جانشین ترجیح دارند، اما در مسائل دنیای واقعی استفاده از متریک جانشین اغلب اجتناب‌ناپذیر است. متریک‌های جانشین محاسبه‌شان آسان‌تر اما تفسیرشان ظریف‌تر است؛ بین تلاش و بینش‌مندی یک بده‌بستان وجود دارد.</p>
+<p>مثال اسلاید ۳۶: فرض کنیم می‌خواهیم برای آگهی‌های اجارهٔ خانه در دیوار، متریکی برای سنجش «اطلاعات‌رسانی» آگهی بسازیم؛ آگهیِ اطلاع‌رسان باید نیاز به پرس‌وجوهای تکراری دربارهٔ مشخصات آیتم را از بین ببرد. دو متریک جانشین پیشنهادی اسلاید برای بررسی و پیشنهاد شما: تعداد عکس‌ها؛ و نسبت کلیک روی «تماس» به کلیک‌های روی آگهی. (این مثال در قالب بحث کلاسی مطرح شده و پاسخ در اسلاید داده نمی‌شود.)</p>
+<h3 id="_12">اسلایدهای ۳۷–۳۹: پیش‌رو در برابر پس‌رو و سوگیرانه در برابر بی‌سوگیری<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۳۷" src="../../slides-png/s05/page-37.png" /></p>
+<p><img alt="اسلاید ۳۸" src="../../slides-png/s05/page-38.png" /></p>
+<p><img alt="اسلاید ۳۹" src="../../slides-png/s05/page-39.png" /></p>
+<p>متریک‌های پیش‌رو (Leading) قبل از رخ‌دادن چیزی تغییر می‌کنند و به ما امکان پیش‌بینی آینده را می‌دهند؛ متریک‌های پس‌رو (Lagging) اثرات یک رخ‌دادند و بعد از آن اتفاق می‌افتند. دو مثال اسلاید ۳۷: متریک‌های تعامل، متریک‌های پیش‌رو برای ریزش و نگهداشت‌اند؛ ریزش و نگهداشت، متریک‌های پیش‌رو برای درآمدند.</p>
+<p>هر دو نوع متریک می‌توانند بینش‌بخش باشند اما کاربردهای متفاوتی دارند: متریک‌های پیش‌رو عمدتاً در تحلیل پیش‌بینانه به کار می‌روند و متریک‌های پس‌رو عمدتاً در گزارش‌های عملکرد گذشته (اسلاید ۳۸).</p>
+<p>متریک‌های سوگیرانه نمونه‌ای سوگیرانه از کل جمعیت می‌گیرند؛ بنابراین باید در تفسیرشان دقت شود، وگرنه ممکن است گمراه‌کننده باشند. مثال اسلاید ۳۹: میانگین زمان از درخواست سفر تا پذیرش سفر، به‌عنوان سنجهٔ زمان انتظار برای سفر.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+اسلاید ۳۹ می‌گوید «میانگین زمان از درخواست سفر تا پذیرش سفر» به‌عنوان سنجهٔ زمان انتظار برای سفر، یک متریک سوگیرانه است؛ اما دلیل آن را توضیح نمی‌دهد. دلیل، شرطی‌شدن نمونه است: این میانگین فقط روی درخواست‌هایی محاسبه می‌شود که بالاخره پذیرش شده‌اند، و درخواست‌هایی که کاربر پیش از پذیرش راننده از آن صرف‌نظر کرده (و انتظار طولانی‌تری داشته) از نمونه کنار می‌افتند؛ در نتیجه میانگین به‌دست‌آمده نمونه‌ای سوگیرانه از کل جمعیت انتظارهاست.</p>
+</blockquote>
+<h3 id="_13">اسلایدهای ۴۰–۴۴: نکاتی برای تحلیل یک متریک<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۴۰" src="../../slides-png/s05/page-40.png" /></p>
+<p><img alt="اسلاید ۴۱" src="../../slides-png/s05/page-41.png" /></p>
+<p><img alt="اسلاید ۴۲" src="../../slides-png/s05/page-42.png" /></p>
+<p><img alt="اسلاید ۴۳" src="../../slides-png/s05/page-43.png" /></p>
+<p><img alt="اسلاید ۴۴" src="../../slides-png/s05/page-44.png" /></p>
+<p>چهار توصیهٔ این بخش عبارت‌اند از:</p>
+<ol>
+<li>
+<p><strong>کسب‌وکار و محصول خود را بشناسید.</strong> مطابق اسلاید ۴۱ باید بدانید: چگونه ارزش می‌سازید و چه مسئله‌ای را حل می‌کنید؛ سفر کاربران در محصول شما چیست؛ پویایی سیستم و نحوهٔ تعامل عناصر با هم چگونه است؛ و در حال حاضر روی چه چیزی تمرکز دارید.</p>
+</li>
+<li>
+<p><strong>داده‌های خود را مقایسه‌پذیر کنید.</strong> مطابق اسلاید ۴۲: کنار اعداد تجمیعی، روند (trend) را هم ببینید و اگر این کار را می‌کنید به فصلی‌بودن (seasonalities) در روندها توجه کنید؛ متریک‌های خود را به بخش‌های (segment) مختلف بشکنید؛ و به‌ویژه در رقبا به‌دنبال معیار مرجع (benchmark) بگردید.</p>
+</li>
+<li>
+<p><strong>از آمار استفاده کنید.</strong> مطابق اسلاید ۴۳ باید بتوانید: حجم نمونهٔ موردنیاز را محاسبه کنید؛ داده‌های دورافتاده (outlier) را پیدا و مدیریت کنید؛ فاصلهٔ اطمینان حساب کنید؛ و معناداری آماری تغییرها در متریک‌ها را آزمون کنید.</p>
+</li>
+<li>
+<p><strong>آزمون A/B اجرا کنید.</strong> مطابق اسلاید ۴۴: در آزمون‌های A/B تغییری را به یک گروه آزمون اعمال می‌کنیم و متریک‌های آن را با گروه کنترل مقایسه می‌کنیم؛ اگر گروه آزمون به‌درستی نمونه‌گیری شده باشد، تغییرها در متریک‌ها را می‌توان به تغییرهای محصول نسبت داد؛ و آزمون‌های A/B رایج‌ترین راه آزمایش در کسب‌وکارهای آنلاین‌اند.</p>
+</li>
+</ol>
+<h3 id="_14">اسلایدهای ۴۵–۵۲: تمرین‌های کلاسی و اپندیکس<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p><img alt="اسلاید ۴۵" src="../../slides-png/s05/page-45.png" /></p>
+<p><img alt="اسلاید ۴۶" src="../../slides-png/s05/page-46.png" /></p>
+<p><img alt="اسلاید ۴۷" src="../../slides-png/s05/page-47.png" /></p>
+<p><img alt="اسلاید ۴۸" src="../../slides-png/s05/page-48.png" /></p>
+<p><img alt="اسلاید ۴۹" src="../../slides-png/s05/page-49.png" /></p>
+<p><img alt="اسلاید ۵۰" src="../../slides-png/s05/page-50.png" /></p>
+<p><img alt="اسلاید ۵۱" src="../../slides-png/s05/page-51.png" /></p>
+<p><img alt="اسلاید ۵۲" src="../../slides-png/s05/page-52.png" /></p>
+<p>بخش پایانی با عنوان «وقت تمرین!» فرض را بر این می‌گذارد که شما تحلیل‌گر داده در یکی از این سه شرکت هستید: الف) سنپ (تاکسی اینترنتی)، ب) دیوار، ج) دیجی‌کالا (اسلایدهای ۴۵ و ۴۶).</p>
+<ul>
+<li><strong>مسئلهٔ ۱ — KPI‌های سطح شرکت:</strong> باید برای مدیرعاملی که قصد دارد به‌طور مکرر (ترجیحاً روزانه یا هفتگی) عملکرد کسب‌وکار را پایش کند، یک داشبورد طراحی کنید. کدام متریک‌ها را برای این داشبورد انتخاب می‌کنید؟ از شما خواسته شده طرح ساده‌شدهٔ داشبورد را روی کاغذ بکشید و آن را حداقلی نگه دارید، چون مدیرعامل خیلی سرش شلوغ است. راهنمای اسلاید: متریک‌های استاندارد را مرور کنید و خود را در بستر کسب‌وکار بگذارید (اسلاید ۴۷).</li>
+<li><strong>مسئلهٔ ۲ — KPI‌های محصول:</strong> برای پایش عملکرد این محصولات داشبورد طراحی کنید (اسلایدهای ۴۸ تا ۵۰):</li>
+<li><strong>الف) محصول Matching سنپ:</strong> این محصول درخواست‌های سفر را با راننده‌ها تطبیق می‌دهد و تجربهٔ سرنشین و راننده را از لحظهٔ درخواست سفر (پس از تنظیم مبدأ، مقصد و دانستن قیمت) تا سوار شدن به خودرو و شروع سفر مدیریت می‌کند (اسلاید ۴۸).</li>
+<li><strong>ب) محصول ثبت آگهی در اپلیکیشن موبایل دیوار:</strong> این محصول مسئول تجربهٔ کاربر پس از کلیک روی دکمهٔ «ثبت آگهی» تا لحظهٔ ثبت آگهی و ارسال آن به فرایند بررسی است (اسلاید ۴۹).</li>
+<li><strong>ج) صفحهٔ اصلی سایت دیجی‌کالا:</strong> این صفحه شامل لینک‌هایی به صفحات دسته‌بندی، فهرست‌های گزیده، آیتم‌های پیشنهادی و عناصر دیگری برای تسهیل پیمایش کاربر و بهبود تجربهٔ خرید است (اسلاید ۵۰).</li>
+</ul>
+<p>اپندیکس فایل جلسه، شش داشبورد نمونه را فهرست کرده است: کانال‌های acquisition و درآمد تجارت الکترونیک (eCommerce acquisition channels &amp; revenue)، نمای کلی تبلیغات بازاریابی (Marketing Ads Overview)، KPI‌های تجارت الکترونیک (eCommerce KPIs)، کسب مشتری (Customer Acquisition)، عملکرد تجارت الکترونیک و تبلیغات (eCommerce and Ads Performance)، و گزارش ترافیک وب‌سایت (Website Traffic Report) (اسلاید ۵۱). اسلاید پایانی نیز اسلاید تشکر است (اسلاید ۵۲).</p>
+<h2 id="_15">کدهای جلسه<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p>فایل جلسه (Business-Metrics-pyda.pdf) هیچ کد، نوت‌بوک یا مجموعه‌داده‌ای ندارد؛ این جلسه مفهومی است و همهٔ محتوای آن در ۵۲ اسلاید ارائه شده است.</p>
+<h2 id="_16">ریز مطالب تدریس‌شده<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ اسلاید</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱–۱</td>
+<td>عنوان جلسه</td>
+<td>Business Metrics — Fall 1405</td>
+</tr>
+<tr>
+<td>۲–۵</td>
+<td>تعریف متریک</td>
+<td>تعریف عملی: عددی که برای اقدام در یک موقعیت اندازه می‌گیرید؛ چهار جزء عدد، اندازه‌گیری، اقدام، موقعیت</td>
+</tr>
+<tr>
+<td>۶–۷</td>
+<td>ضرورت متریک‌ها و نقشهٔ راه</td>
+<td>«اگر نتوانی اندازه بگیری، نمی‌توانی مدیریت کنی»؛ چهار محور جلسه</td>
+</tr>
+<tr>
+<td>۸–۱۰</td>
+<td>دسته‌بندی متریک‌های استاندارد</td>
+<td>دو نوع: متریک‌های مراحل عمر کاربر (سطح شرکت) و متریک‌های تجربهٔ کاربر (سطح تیم/واحد)؛ پنج مرحلهٔ عمر کاربر</td>
+</tr>
+<tr>
+<td>۱۱–۱۲</td>
+<td>کسب‌کاربر و فعال‌سازی</td>
+<td>متریک‌های acquisition و CAC؛ فعال‌سازی (تبدیل) با مثال سنپ، دیوار و دیجی‌کالا</td>
+</tr>
+<tr>
+<td>۱۳–۱۵</td>
+<td>نگهداشت و ریزش</td>
+<td>نرخ نگهداشت و نرخ ریزش؛ مثال دیجی‌کالا: نگهداشت ۱۰٪ و ریزش ۹۰٪</td>
+</tr>
+<tr>
+<td>۱۶–۱۷</td>
+<td>تعامل و درآمد</td>
+<td>DAU/WAU/MAU و زمان حضور؛ درآمد کل، ARPU و LTV/CLV</td>
+</tr>
+<tr>
+<td>۱۸–۲۳</td>
+<td>متریک‌های تجربهٔ کاربر</td>
+<td>پذیرش ویژگی، نرخ تبدیل، قیف، نرخ پرش و CTR، زمان انجام کار با مثال‌های دیوار و سنپ</td>
+</tr>
+<tr>
+<td>۲۴–۲۵</td>
+<td>KPI و ستارهٔ شمالی</td>
+<td>تعریف KPI؛ هر کسب‌وکار در هر لحظه یک متریک مهم‌تر از همه</td>
+</tr>
+<tr>
+<td>۲۶–۲۷</td>
+<td>معیارهای متریک خوب</td>
+<td>فهرست پنج دوگانه برای قضاوت دربارهٔ متریک‌ها</td>
+</tr>
+<tr>
+<td>۲۸–۳۲</td>
+<td>نسبت در برابر مطلق</td>
+<td>نسبتی‌ها بینش‌بخش‌تر و مطلق‌ها غرورآفرین‌تر؛ مقایسه‌پذیری؛ تفسیر حساس؛ قاعدهٔ کلی: نسبتی ترجیح دارد</td>
+</tr>
+<tr>
+<td>۳۳–۳۳</td>
+<td>استاندارد در برابر سفارشی</td>
+<td>استانداردها آسان‌تر در فهم، محاسبه و تفسیر</td>
+</tr>
+<tr>
+<td>۳۴–۳۶</td>
+<td>مستقیم در برابر جانشین</td>
+<td>تعریف متریک جانشین، بده‌بستان تلاش/بینش، مثال آگهی اجاره در دیوار</td>
+</tr>
+<tr>
+<td>۳۷–۳۸</td>
+<td>پیش‌رو در برابر پس‌رو</td>
+<td>تعامل پیش‌روی ریزش/نگهداشت؛ ریزش و نگهداشت پیش‌روی درآمد؛ کاربرد پیش‌بینی در برابر گزارش گذشته</td>
+</tr>
+<tr>
+<td>۳۹–۳۹</td>
+<td>سوگیرانه در برابر بی‌سوگیری</td>
+<td>مثال میانگین زمان درخواست تا پذیرش سفر به‌عنوان متریک سوگیرانه</td>
+</tr>
+<tr>
+<td>۴۰–۴۴</td>
+<td>نکات تحلیل متریک</td>
+<td>شناخت کسب‌وکار، مقایسه‌پذیری داده، ابزارهای آماری، آزمون A/B</td>
+</tr>
+<tr>
+<td>۴۵–۵۰</td>
+<td>تمرین‌های کلاسی</td>
+<td>طراحی داشبورد KPI سطح شرکت و سطح محصول برای سنپ، دیوار و دیجی‌کالا</td>
+</tr>
+<tr>
+<td>۵۱–۵۲</td>
+<td>اپندیکس و پایانی</td>
+<td>نام شش داشبورد نمونه؛ اسلاید تشکر</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_17">در این جلسه نیامده<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<ul>
+<li>هیچ کد، نوت‌بوک یا مجموعه‌داده‌ای در فایل جلسه نیست؛ جلسه کاملاً مفهومی است.</li>
+<li>«تحلیل نگهداشت هم‌گروهی» فقط در اسلاید ۱۴ به‌عنوان «مطالعهٔ بیشتر» نام برده شده است و در جلسه تدریس نشده است (فقط نام برده شده).</li>
+<li>«نحوهٔ محاسبهٔ ارزش طول عمر مشتری» فقط در اسلاید ۱۷ به‌عنوان «مطالعهٔ بیشتر» نام برده شده است (فقط نام برده شده).</li>
+<li>هیچ فرمول یا روش محاسبهٔ عددی برای متریک‌ها داده نشده است؛ تعریف‌ها مفهومی‌اند و مثال‌ها عددیِ آماده‌اند (مانند مثال دیجی‌کالا در اسلایدهای ۱۴ و ۱۵).</li>
+<li>پاسخ تمرین‌ها در اسلایدها داده نشده است؛ برای مسئله‌های ۱ و ۲ فقط صورت مسئله و راهنما آمده است (اسلایدهای ۴۷ تا ۵۰).</li>
+<li>اپندیکس (اسلاید ۵۱) فقط نام شش داشبورد نمونه را آورده است و نحوهٔ ساخت یا جزئیات داشبوردها تدریس نشده است.</li>
+<li>نام هیچ ابزار، کتابخانه یا سرویس مشخصی برای اندازه‌گیری متریک‌ها در اسلایدها نیامده است.</li>
+</ul>
+<h2 id="_18">تمرین‌های جلسه<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<p>تمرین‌های جلسه همان بخش «Practice time!» در اسلایدهای ۴۵ تا ۵۰ هستند:</p>
+<ol>
+<li><strong>مسئلهٔ ۱ — طراحی داشبورد KPI سطح شرکت (اسلاید ۴۷):</strong> برای مدیرعامل یکی از سه شرکت (سنپ، دیوار یا دیجی‌کالا) که می‌خواهد روزانه یا هفتگی عملکرد را پایش کند، فهرست متریک‌های داشبورد را حداقلی طراحی کنید و طرح ساده‌شدهٔ آن را روی کاغذ بکشید. راهنما: مرور متریک‌های استاندارد و قرار گرفتن در بستر کسب‌وکار.</li>
+<li><strong>مسئلهٔ ۲ — طراحی داشبورد KPI محصول (اسلایدهای ۴۸ تا ۵۰):</strong> برای یکی از سه محصول زیر داشبورد پایش طراحی کنید:</li>
+<li>محصول Matching سنپ (از درخواست سفر تا شروع سفر)؛</li>
+<li>محصول ثبت آگهی اپلیکیشن دیوار (از کلیک روی «ثبت آگهی» تا ارسال آگهی به بررسی)؛</li>
+<li>صفحهٔ اصلی سایت دیجی‌کالا (لینک‌های دسته‌بندی، فهرست‌های گزیده، آیتم‌های پیشنهادی و …).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../04/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

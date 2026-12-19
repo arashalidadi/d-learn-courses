@@ -1,0 +1,4136 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/05/04/">
+      
+      
+        <link rel="prev" href="../03/">
+      
+      
+        <link rel="next" href="../05/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#04-matplotlib" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۱ تا ۲۴: الگوی پایهٔ رسم و سه نمایش از دادهٔ جمعیت
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۲۵ تا ۴۰: رنگ، برچسب محورها، عنوان و تیک‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۴۱ تا ۶۱: پیش‌بینی آینده و تفکیک گذشته/آینده
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy-numpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۶۲ تا ۷۰: رسم با numpy؛ اندازه و شفافیت نشان‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy-legend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۷۱ تا ۹۷: سبک‌های خط، legend، اندازهٔ شکل، فونت و ذخیرهٔ تصویر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۹۸ تا ۱۲۶: نمودار میله‌ای؛ مرتب‌سازی و برجسته‌سازی یک شهر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۱۲۷ تا ۱۴۵: هیستوگرام
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۱ تا ۲۴: الگوی پایهٔ رسم و سه نمایش از دادهٔ جمعیت
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۲۵ تا ۴۰: رنگ، برچسب محورها، عنوان و تیک‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۴۱ تا ۶۱: پیش‌بینی آینده و تفکیک گذشته/آینده
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy-numpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۶۲ تا ۷۰: رسم با numpy؛ اندازه و شفافیت نشان‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy-legend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۷۱ تا ۹۷: سبک‌های خط، legend، اندازهٔ شکل، فونت و ذخیرهٔ تصویر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۹۸ تا ۱۲۶: نمودار میله‌ای؛ مرتب‌سازی و برجسته‌سازی یک شهر
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting-in-python-by-matplotlib-pylabpy_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۱۲۷ تا ۱۴۵: هیستوگرام
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="04-matplotlib">جلسهٔ 04 — مصورسازی داده با کتابخانه matplotlib<a class="headerlink" href="#04-matplotlib" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده (بخش ۵ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1h7XY6WqnpKmTauWQfkl4xPl4LOFhWVF5/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Plotting-in-Python-by-matplotlib-pylab.py</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل‌های جلسه نوشته شده و هر ادعا با «نام فایل + شمارهٔ خط» ارجاع دارد. این جلسه فایل اسلاید ندارد و تنها فایل آن <code>Plotting-in-Python-by-matplotlib-pylab.py</code> است (۱۴۸ خط)؛ همهٔ ارجاع‌های درون متن به همین فایل است و کد کامل آن، بخش‌به‌بخش و با شمارهٔ خط، در بخش «کدهای جلسه» آمده است.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>الگوی پایهٔ رسم با pyplot معرفی می‌شود: <code>import matplotlib.pyplot as plt</code> و زوج فراخوانی <code>plt.plot()</code> و <code>plt.show()</code>؛ نظرنویس خط ۶ یادآوری می‌کند که به‌جای plot می‌توان «نوع دیگر نمودار» را فراخوانی کرد (خط‌های ۴ تا ۷).</li>
+<li>دادهٔ نمونهٔ جلسه دو فهرست هم‌طول با ۹ عضو است: سال‌های ۱۸۰۰ تا ۲۰۲۳ در <code>year</code> و مقدارهای ۱ تا ۸٫۰ در <code>pop</code> (خط‌های ۹ و ۱۰).</li>
+<li>سه نمایش از همین داده می‌آید: نمودار پراکنش با <code>plt.scatter</code>، نمودار خطی با <code>plt.plot</code> و ترکیب هر دو در یک شکل (خط‌های ۱۳ تا ۲۴).</li>
+<li>شخصی‌سازی نمودار با رنگ (<code>c = 'blue'</code>)، برچسب محورها (<code>xlabel</code> و <code>ylabel</code>)، عنوان (<code>title</code>) و تیک‌های محور عمودی با <code>plt.yticks([3, 6], ["3 B", "6 B"])</code> نشان داده می‌شود؛ دو شکل دیگر yticks به‌صورت نظرنویس مانده‌اند (خط‌های ۲۷ تا ۴۰).</li>
+<li>داده با الحاق سال‌های آیندهٔ ۲۰۳۸ و ۲۰۵۰ و مقدارهای ۹ و ۹٫۷ گسترش می‌یابد و با <code>index_present = 8</code> و برش فهرست، گذشته/حال (آبی، خط پیوسته) از آینده (تیره‌قرمز، خط‌چین) تفکیک می‌شود (خط‌های ۴۲ تا ۶۱).</li>
+<li>با <code>np.linspace(0,5,50)</code> دو خط <code>2*x+3</code> و <code>-2*x+13</code> با پارامترهای رنگ، شفافیت <code>alpha</code> و اندازهٔ نشان <code>s = 5</code> رسم می‌شوند (خط‌های ۶۴ تا ۷۰).</li>
+<li>هفت منحنی <code>x*0</code>، <code>x</code>، <code>x**2</code>، <code>x**3</code>، <code>sqrt</code>، <code>ln</code> و <code>2**x</code> روی بازهٔ <code>np.linspace(0,2,100)</code> با چهار سبک خط (<code>-</code>، <code>--</code>، <code>:</code>، <code>-.</code>)، <code>label</code> و <code>plt.legend()</code> رسم می‌شوند؛ اندازهٔ شکل با <code>figsize = (45, 35)</code>، فونت با <code>matplotlib.rc('font', **font)</code> (خانوادهٔ Garamond، اندازهٔ ۲۲) تنظیم و خروجی با <code>plt.savefig('D:/plts.png')</code> ذخیره و شکل با <code>plt.close()</code> بسته می‌شود (خط‌های ۷۲ تا ۹۷).</li>
+<li>نمودار میله‌ای عمودی و افقی (<code>bar</code> و <code>barh</code>) روی دادهٔ ۱۷ شهر ترسیم و با <code>np.argsort(Pop)</code> مرتب می‌شود؛ میلهٔ تهران با ماسک <code>Cities == "Tehran"</code> به رنگ قرمز برجسته می‌شود (خط‌های ۹۹ تا ۱۲۶).</li>
+<li>هیستوگرام با <code>plt.hist</code> روی آرایه‌ای ۳۲ عضوی رسم می‌شود؛ نخست بدون تعیین bins و سپس با <code>bins=5</code> (خط‌های ۱۳۲ تا ۱۴۵).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۱ تا ۲۴: الگوی پایهٔ رسم و سه نمایش از دادهٔ جمعیت<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy" title="Permanent link">&para;</a></h3>
+<p>سرصفحهٔ فایل در خط‌های ۱ و ۲ است: <code># LINE CHART AND SCATTER PLOT</code>. خط ۴ کتابخانه را وارد می‌کند: <code>import matplotlib.pyplot as plt</code>. خط ۶ کمینه‌ترین رسم را نشان می‌دهد: <code>plt.plot() # or other chart types</code> — یعنی بدون هیچ داده‌ای plot فرا خوانده شده و نظرنویس یادآوری می‌کند که توابع دیگر رسم هم در دسترس است؛ خط ۷ با <code>plt.show()</code> نتیجه را نمایش می‌دهد.</p>
+<p>خط‌های ۹ و ۱۰ دادهٔ جلسه را می‌سازند: <code>year</code> فهرستی از نه سال (۱۸۰۰، ۱۸۵۰، ۱۹۰۰، ۱۹۳۰، ۱۹۵۰، ۱۹۷۰، ۱۹۹۰، ۲۰۱۰، ۲۰۲۳) و <code>pop</code> فهرستی هم‌طول با آن از نه مقدار (۱، ۱٫۳، ۱٫۶، ۲، ۲٫۵، ۳٫۷، ۵٫۳، ۷٫۰، ۸٫۰). سپس سه نمایش از همین داده می‌آید: خط‌های ۱۳ تا ۱۵ با <code>plt.scatter(year, pop)</code> نمودار پراکنش (نقطه‌ها) را می‌کشند؛ خط‌های ۱۷ تا ۱۹ با <code>plt.plot(year, pop)</code> همان داده را به‌صورت نمودار خطی می‌کشند؛ و خط‌های ۲۱ تا ۲۴ هر دو را پشت‌سرهم فرا می‌خوانند تا خط و نقطه‌ها روی یک شکل بیایند و با <code>plt.show()</code> نمایش داده شوند.</p>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy_1">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۲۵ تا ۴۰: رنگ، برچسب محورها، عنوان و تیک‌ها<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy_1" title="Permanent link">&para;</a></h3>
+<p>خط ۲۷ با <code>plt.clf()</code> شکل را پاک می‌کند (معنای این تابع در نظرنویس خط ۷۶ همان فایل ثبت شده است: «# to clear the figure») و خط ۲۸ سرصفحهٔ «# more customizations» را می‌گذارد. خط‌های ۲۹ و ۳۰ همان plot و scatter بخش قبل‌اند با یک تفاوت: پارامتر <code>c = 'blue'</code> رنگ هر دو را آبی می‌کند. خط‌های ۳۱ تا ۳۳ برچسب محور افقی (<code>plt.xlabel('year')</code>)، محور عمودی (<code>plt.ylabel('population')</code>) و عنوان شکل (<code>plt.title('World Population Over Time')</code>) را تعیین می‌کنند.</p>
+<p>خط‌های ۳۴ تا ۳۶ دو شکل دیگر از yticks را به‌صورت نظرنویس نگه داشته‌اند: نسخهٔ نخست فقط جای تیک‌ها را با <code>[x for x in range(9)]</code> تعیین می‌کند و نسخهٔ دوم علاوه بر آن با <code>[str(x)+' B ' ...]</code> برچسب متنی هم می‌سازد. نسخهٔ فعال در خط ۳۸ است: <code>plt.yticks([3, 6], ["3 B", "6 B"])</code>؛ یعنی تنها دو تیک ۳ و ۶ روی محور عمودی با برچسب‌های «3 B» و «6 B». خط ۴۰ شکل را نشان می‌دهد.</p>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy_2">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۴۱ تا ۶۱: پیش‌بینی آینده و تفکیک گذشته/آینده<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy_2" title="Permanent link">&para;</a></h3>
+<p>خط ۴۲ سرصفحهٔ «# future projections» است. خط‌های ۴۳ و ۴۴ با الحاق دو لیست، داده را گسترش می‌دهند: <code>year = year + [2038, 2050]</code> و <code>pop = pop + [9, 9.7]</code>؛ از این‌جا هر دو فهرست ۱۱ عضو دارند. خط ۴۶ شکل را پاک می‌کند و خط ۴۸ مرز «اکنون» را تعیین می‌کند: <code>index_present = 8</code>؛ در فهرست یازده‌عضوی <code>year</code> عضو اندیس ۸ برابر ۲۰۲۳ است.</p>
+<p>خط‌های ۴۹ و ۵۰ دو scatter می‌کشند: نقطه‌های آینده با برش <code>year[(index_present+1):]</code> (اندیس‌های ۹ و ۱۰، یعنی ۲۰۳۸ و ۲۰۵۰) به رنگ <code>darkred</code>، و نقطه‌های گذشته و حال با برش <code>year[:(index_present+1)]</code> (اندیس‌های ۰ تا ۸) به رنگ آبی؛ در هر دو <code>alpha = 1</code> است. خط ۵۲ خط پیوستهٔ آبی روی بخش گذشته و حال می‌کشد و خط‌های ۵۳ و ۵۴ خط بخش آینده را با <code>c = 'darkred'</code> و <code>linestyle = '--'</code> می‌کشند؛ نظرنویس پایانی همین خط دو سبک دیگر را یادآوری می‌کند: «# some other linetsyles: '-.', ':'» (املای linetsyles در فایل همین‌گونه است). چون برش دوم از خودِ اندیس ۸ آغاز می‌شود، خط تیره‌قرمز از نقطهٔ ۲۰۲۳ می‌گذرد و دو خط در همین سال به هم می‌رسند.</p>
+<p>خط‌های ۵۶ تا ۵۸ دوباره برچسب محورها و عنوان را می‌گذارند و خط ۵۹ تیک‌های محور عمودی را بازتنظیم می‌کند: <code>plt.yticks([x for x in range(11)], [str(x)+' B' for x in range(11)])</code>؛ یعنی تیک‌های ۰ تا ۱۰ با برچسب‌های «0 B» تا «10 B». خط ۶۱ شکل را نشان می‌دهد.</p>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy-numpy">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۶۲ تا ۷۰: رسم با numpy؛ اندازه و شفافیت نشان‌ها<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy-numpy" title="Permanent link">&para;</a></h3>
+<p>خط ۶۳ جداکننده است و خط ۶۴ <code>import numpy as np</code> را وارد می‌کند. خط ۶۶ با <code>x = np.linspace(0,5,50)</code> پنجاه نقطهٔ هم‌فاصله از ۰ تا ۵ می‌سازد. خط‌های ۶۸ و ۶۹ دو خط راست رسم می‌کنند: <code>plt.scatter(x, 2*x+3, c = "black", alpha = 1, s = 5)</code> برای y = 2x+3 به رنگ سیاه، و <code>plt.scatter(x, -2*x+13, c = "red", alpha = .6, s = 5)</code> برای y = -2x+13 به رنگ قرمز با شفافیت ۰٫۶؛ در هر دو اندازهٔ نشان‌ها با <code>s = 5</code> کوچک شده است. خط ۷۰ شکل را نشان می‌دهد.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+در scatter پارامتر s اندازهٔ نشان‌ها و alpha شفافیت آن‌ها را تعیین می‌کند؛ مقدار ۱ یعنی کاملاً مات و مقدارهای کوچک‌تر یعنی نیمه‌شفاف.</p>
+</blockquote>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy-legend">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۷۱ تا ۹۷: سبک‌های خط، legend، اندازهٔ شکل، فونت و ذخیرهٔ تصویر<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy-legend" title="Permanent link">&para;</a></h3>
+<p>سرصفحهٔ این بخش در خط ۷۲ است: <code># different linestyles, legend, size, font and save</code>. خط ۷۳ بازهٔ جدید را می‌سازد: <code>x = np.linspace(0,2,100)</code>. خط ۷۶ با نظرنویس «# to clear the figure» شکل را پاک می‌کند و خط ۷۷ اندازهٔ شکل را تعیین می‌کند: <code>plt.figure(figsize = (45, 35))</code>. خط ۷۹ خودِ ماژول <code>matplotlib</code> را وارد می‌کند تا تنظیمات سراسری آن در دسترس باشد. خط‌های ۸۱ و ۸۲ دیکشنری فونت را می‌سازند: <code>font = {'family' : 'Garamond', 'size' : 22}</code>. خط ۸۴ شکلی از همین تنظیم را به‌صورت نظرنویس دارد (<code># matplotlib.rc(group = 'font', ...)</code>) و خط ۸۵ تنظیم را اعمال می‌کند: <code>matplotlib.rc('font', **font)</code>؛ ستارهٔ دوتایی، دیکشنری فونت را به آرگومان‌های نامی باز می‌کند تا خانوادهٔ Garamond و اندازهٔ ۲۲ روی متن‌های شکل بنشیند.</p>
+<p>خط‌های ۸۷ تا ۹۳ هفت plot پشت‌سرهم می‌کشند: خط افقی <code>x*0</code> با <code>alpha = .4</code> و رنگ سیاه (خط ۸۷) و سپس شش تابع با برچسب و سبک خط — <code>x</code> با <code>'-'</code> و label <code>'linear'</code> (خط ۸۸)، <code>x**2</code> با <code>'--'</code> و label <code>'squar'</code> (خط ۸۹)، <code>x**3</code> با <code>':'</code> و label <code>'cube'</code> (خط ۹۰)، <code>np.sqrt(x)</code> با <code>'-.'</code> و label <code>'sqrt'</code> (خط ۹۱)، <code>np.log(x)</code> با <code>'-.'</code> و label <code>'ln'</code> (خط ۹۲) و <code>2**x</code> با <code>'-.'</code> و label <code>'2**x'</code> (خط ۹۳) — املای برچسب‌ها عیناً از فایل است. خط ۹۴ با <code>plt.legend()</code> راهنمای برچسب‌ها را روی شکل می‌گذارد. خط ۹۶ تصویر را ذخیره می‌کند: <code>plt.savefig('D:/plts.png')</code> و خط ۹۷ با نظرنویس «# to close the figure» شکل را می‌بندد.</p>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy_3">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۹۸ تا ۱۲۶: نمودار میله‌ای؛ مرتب‌سازی و برجسته‌سازی یک شهر<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy_3" title="Permanent link">&para;</a></h3>
+<p>خط‌های ۹۹ و ۱۰۰ جداکننده‌اند و خط ۱۰۱ سرصفحهٔ <code># BAR PLOT</code> را می‌گذارد. خط‌های ۱۰۲ تا ۱۰۶ فهرست <code>Cities</code> را با ۱۷ نام شهر می‌سازند (Lahore، Paris، Seoul، London، Sao Paulo، Karachi، Istanbul، Moscow، Tehran، New York، Baghdad، Riyadh، Madrid، Toronto، Tokyo، Delhi، Shanghai) و خط‌های ۱۰۷ و ۱۰۸ فهرست <code>Pop</code> را با ۱۷ مقدار هم‌تراز با آن می‌سازند (۱۲، ۱۱، ۱۰، ۹، ۲۱، ۱۶، ۱۵، ۱۲، ۹، ۹، ۷، ۷، ۶، ۶، ۳۷، ۲۹، ۲۶). خط ۱۱۰ با <code>plt.bar(Cities, Pop)</code> نمودار میله‌ای عمودی می‌کشد (نظرنویس: «# vertical barplot») و خط ۱۱۳ با <code>plt.barh(Cities, Pop)</code> نمودار میله‌ای افقی (نظرنویس: «# horizental barplot» با همان املای فایل)؛ پس از هر یک <code>plt.show()</code> آمده است.</p>
+<p>خط ۱۱۶ با نظرنویس «# better to SORT them first and then plot» توصیهٔ مرتب‌سازی را ثبت می‌کند. خط‌های ۱۱۸ و ۱۱۹ دو فهرست را با <code>np.array</code> به آرایهٔ numpy تبدیل می‌کنند و خط‌های ۱۲۱ و ۱۲۲ با <code>np.argsort(Pop)</code> ترتیب اندیس‌ها بر پایهٔ مقدار جمعیت را می‌گیرند و هر دو آرایه را با آن ترتیب بازچینی می‌کنند تا داده بر پایهٔ <code>Pop</code> مرتب شود. خط ۱۲۴ همهٔ میله‌ها را سبز می‌کشد (<code>color = 'green'</code>) و خط ۱۲۵ با ماسک <code>Cities == "Tehran"</code> تنها میلهٔ تهران را دوباره با رنگ قرمز روی همان شکل می‌کشد؛ خط ۱۲۶ شکل را نشان می‌دهد.</p>
+<h3 id="plotting-in-python-by-matplotlib-pylabpy_4">Plotting-in-Python-by-matplotlib-pylab.py، خط‌های ۱۲۷ تا ۱۴۵: هیستوگرام<a class="headerlink" href="#plotting-in-python-by-matplotlib-pylabpy_4" title="Permanent link">&para;</a></h3>
+<p>خط‌های ۱۲۷ تا ۱۳۱ سطر خالی‌اند و خط ۱۳۲ جداکننده است؛ خط ۱۳۳ سرصفحهٔ <code>#  Histograms</code> را می‌گذارد. خط‌های ۱۳۵ و ۱۳۶ آرایهٔ داده را می‌سازند: <code>x = np.array([...])</code> با ۳۲ مقدار صحیح در بازهٔ ۰ تا ۱۳ (در دو سطر کد). خط‌های ۱۳۸ و ۱۳۹ کمینه و بیشینهٔ این آرایه را فرا می‌خوانند (<code>min(x)</code> و <code>max(x)</code>)؛ در فایل خروجی این فراخوانی‌ها ثبت نشده است. خط ۱۴۱ با <code>plt.hist(x)</code> هیستوگرام را بدون تعیین bins می‌کشد و خط ۱۴۴ همین کار را با <code>plt.hist(x, bins=5)</code> تکرار می‌کند؛ پس از هر یک <code>plt.show()</code> آمده است (خط‌های ۱۴۲ و ۱۴۵). پس از خط ۱۴۵ تنها سطرهای خالی در فایل آمده است.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+در plt.hist پارامتر bins تعداد بخش‌هایی را تعیین می‌کند که بازهٔ داده به آن‌ها تقسیم می‌شود تا شمارش هر بخش، ارتفاع میلهٔ همان بخش را بسازد.</p>
+</blockquote>
+<h2 id="_3">کدهای جلسه<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>تنها فایل جلسه <code>Plotting-in-Python-by-matplotlib-pylab.py</code> است؛ کد کامل آن بخش‌به‌بخش، عیناً:</p>
+<p><strong>۱) خط‌های ۱ تا ۲۴ — الگوی پایهٔ رسم و سه نمایش از داده:</strong></p>
+<pre><code class="language-python">#########################################
+# LINE CHART AND SCATTER PLOT
+
+import matplotlib.pyplot as plt
+
+plt.plot() # or other chart types
+plt.show()
+
+year = [1800, 1850, 1900, 1930, 1950, 1970, 1990, 2010, 2023]
+pop = [1, 1.3, 1.6, 2, 2.5, 3.7, 5.3, 7.0, 8.0]
+
+
+# scatter plot
+plt.scatter(year, pop)
+plt.show()
+
+# line chart
+plt.plot(year, pop)
+plt.show()
+
+# line chart &amp; scatter plot
+plt.plot(year, pop)
+plt.scatter(year, pop)
+plt.show()
+</code></pre>
+<p>توضیح: الگوی «رسم کن، نشان بده»؛ scatter نقطه‌ها را می‌کشد، plot خط پیوسته را، و فراخوانی پشت‌سرهم هر دو، خط و نقطه‌ها را روی یک شکل می‌گذارد.</p>
+<p><strong>۲) خط‌های ۲۵ تا ۴۰ — شخصی‌سازی رنگ، برچسب‌ها، عنوان و تیک‌ها:</strong></p>
+<pre><code class="language-python">plt.clf()
+# more customizations
+plt.plot(year, pop, c = 'blue')
+plt.scatter(year, pop, c = 'blue')
+plt.xlabel('year')
+plt.ylabel('population')
+plt.title('World Population Over Time')
+# plt.yticks([x for x in range(9)])
+# plt.yticks([x for x in range(int(max(pop))+1)], 
+#            [str(x)+' B ' for x in range(int(max(pop))+1)])
+
+plt.yticks([3, 6], [&quot;3 B&quot;, &quot;6 B&quot;])
+
+plt.show()
+</code></pre>
+<p>توضیح: <code>plt.clf()</code> شکل پیشین را پاک می‌کند؛ رنگ با <code>c</code> تعیین می‌شود؛ برچسب محورها و عنوان گذاشته می‌شوند؛ yticks فعال تنها دو تیک ۳ و ۶ با برچسب‌های «3 B» و «6 B» می‌گذارد و دو شکل دیگر از yticks در نظرنویس مانده‌اند.</p>
+<p><strong>۳) خط‌های ۴۱ تا ۶۱ — پیش‌بینی آینده و تفکیک گذشته/آینده:</strong></p>
+<pre><code class="language-python"># future projections
+year = year + [2038, 2050]
+pop = pop + [9, 9.7]
+
+plt.clf()
+
+index_present = 8 
+plt.scatter(year[(index_present+1):], pop[(index_present+1):], c = 'darkred', alpha = 1)
+plt.scatter(year[:(index_present+1)], pop[:(index_present+1)], c = 'blue', alpha = 1)
+
+plt.plot(year[:(index_present+1)], pop[:(index_present+1)], c = 'blue')
+plt.plot(year[(index_present):], pop[(index_present):], c = 'darkred', 
+         linestyle = '--') # some other linetsyles: '-.', ':'
+
+plt.xlabel('year')
+plt.ylabel('population')
+plt.title('World Population Over Time')
+plt.yticks([x for x in range(11)], [str(x)+' B' for x in range(11)])
+
+plt.show()
+</code></pre>
+<p>توضیح: داده با دو سال آینده گسترش می‌یابد؛ برش از اندیس ۹ (پس از <code>index_present = 8</code> یعنی پس از ۲۰۲۳) بخش آینده و برش تا اندیس ۸ بخش گذشته/حال را می‌گیرد؛ خط آینده با <code>linestyle = '--'</code> خط‌چین است و دو خط در سال ۲۰۲۳ به هم می‌رسند؛ تیک‌های ۰ تا ۱۰ با برچسب‌های «… B» تنظیم می‌شوند.</p>
+<p><strong>۴) خط‌های ۶۲ تا ۷۰ — دو خط راست با numpy:</strong></p>
+<pre><code class="language-python">###################
+import numpy as np
+
+x = np.linspace(0,5,50)
+
+plt.scatter(x, 2*x+3, c = &quot;black&quot;, alpha = 1, s = 5)
+plt.scatter(x, -2*x+13, c = &quot;red&quot;, alpha = .6, s = 5)
+plt.show()
+</code></pre>
+<p>توضیح: <code>np.linspace(0,5,50)</code> پنجاه نقطهٔ هم‌فاصله از ۰ تا ۵ می‌سازد؛ دو خط <code>2*x+3</code> و <code>-2*x+13</code> با اندازهٔ نشان <code>s = 5</code> و شفافیت‌های متفاوت رسم می‌شوند.</p>
+<p><strong>۵) خط‌های ۷۱ تا ۹۷ — سبک‌های خط، legend، فونت، اندازهٔ شکل و ذخیره:</strong></p>
+<pre><code class="language-python"># different linestyles, legend, size, font and save
+x = np.linspace(0,2,100)
+
+
+plt.clf() # to clear the figure
+plt.figure(figsize = (45, 35))
+
+import matplotlib
+
+font = {'family' : 'Garamond',
+        'size' : 22}
+
+# matplotlib.rc(group = 'font', family = &quot;Garamond&quot;, size = 22)
+matplotlib.rc('font', **font)
+
+plt.plot(x, x*0, alpha = .4, linestyle = '-', c = 'black')
+plt.plot(x, x, linestyle = '-', label = 'linear')
+plt.plot(x, x**2, linestyle = '--', label = 'squar')
+plt.plot(x, x**3, linestyle = ':', label = 'cube')
+plt.plot(x, np.sqrt(x), linestyle = '-.', label = 'sqrt')
+plt.plot(x, np.log(x), linestyle = '-.', label = 'ln')
+plt.plot(x, 2**x, linestyle = '-.', label = '2**x')
+plt.legend()
+
+plt.savefig('D:/plts.png')
+plt.close() # to close the figure
+</code></pre>
+<p>توضیح: چهار سبک <code>'-'</code>، <code>'--'</code>، <code>':'</code> و <code>'-.'</code> منحنی‌ها را از هم تفکیک می‌کنند؛ <code>label</code> و <code>plt.legend()</code> راهنما می‌سازند؛ <code>figsize</code> اندازهٔ شکل و <code>matplotlib.rc('font', **font)</code> فونت سراسری را تعیین می‌کنند؛ <code>savefig</code> تصویر را در <code>'D:/plts.png'</code> می‌نویسد و <code>close</code> شکل را می‌بندد.</p>
+<p><strong>۶) خط‌های ۹۸ تا ۱۲۶ — نمودار میله‌ای و مرتب‌سازی:</strong></p>
+<pre><code class="language-python">#######################################
+################
+# BAR PLOT
+Cities = ['Lahore', 'Paris', 'Seoul', 'London', 
+          'Sao Paulo', 'Karachi', 'Istanbul', 
+          'Moscow', 'Tehran', 'New York', 'Baghdad', 
+          'Riyadh', 'Madrid', 'Toronto', 'Tokyo', 
+          'Delhi', 'Shanghai']
+Pop = [12, 11, 10, 9, 21, 16, 15, 12, 9, 
+       9, 7, 7, 6, 6, 37, 29, 26]
+
+plt.bar(Cities, Pop) # vertical barplot
+plt.show()
+
+plt.barh(Cities, Pop) # horizental barplot
+plt.show()
+
+# better to SORT them first and then plot
+
+Cities = np.array(Cities)
+Pop = np.array(Pop)
+
+Cities = Cities[np.argsort(Pop)]
+Pop = Pop[np.argsort(Pop)]
+
+plt.barh(Cities, Pop, color = 'green') # horizental barplot
+plt.barh(Cities[Cities == &quot;Tehran&quot;], Pop[Cities == &quot;Tehran&quot;], color= &quot;red&quot;) # horizental barplot
+plt.show()
+</code></pre>
+<p>توضیح: <code>bar</code> عمودی و <code>barh</code> افقی؛ پس از تبدیل به آرایهٔ numpy، <code>np.argsort(Pop)</code> هر دو آرایه را بر پایهٔ جمعیت بازچینی می‌کند؛ میلهٔ تهران با ماسک <code>Cities == "Tehran"</code> به رنگ قرمز روی میله‌های سبز می‌نشیند.</p>
+<p><strong>۷) خط‌های ۱۲۷ تا ۱۴۵ — هیستوگرام:</strong></p>
+<pre><code class="language-python">#############################################
+#  Histograms
+
+x = np.array([1, 2, 3, 4, 2, 11, 13, 3, 4, 5, 5, 4, 5, 6, 7, 5, 4,
+              5, 6, 7, 6, 7, 5, 7, 8, 9, 0, 7, 6, 8, 9, 10])
+
+min(x)
+max(x)
+
+plt.hist(x)
+plt.show()
+
+plt.hist(x, bins=5)
+plt.show()
+</code></pre>
+<p>توضیح: آرایه‌ای ۳۲ عضوی با مقدارهای ۰ تا ۱۳؛ هیستوگرام نخست بدون تعیین bins و سپس با <code>bins=5</code> رسم می‌شود؛ <code>min</code> و <code>max</code> بدون ثبت خروجی فرا خوانده شده‌اند. پس از خط ۱۴۵ تنها سطرهای خالی در فایل است.</p>
+<h2 id="_4">ریز مطالب تدریس‌شده<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ خط</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱–۲</td>
+<td>سرصفحهٔ فایل</td>
+<td><code># LINE CHART AND SCATTER PLOT</code></td>
+</tr>
+<tr>
+<td>۴–۷</td>
+<td>وارد کردن pyplot و کمینه‌ترین رسم</td>
+<td><code>plt.plot()</code> با نظرنویس «or other chart types»؛ <code>plt.show()</code></td>
+</tr>
+<tr>
+<td>۹–۱۰</td>
+<td>دادهٔ جمعیت</td>
+<td><code>year</code> با ۹ سال (۱۸۰۰ تا ۲۰۲۳) و <code>pop</code> با ۹ مقدار (۱ تا ۸٫۰)</td>
+</tr>
+<tr>
+<td>۱۳–۲۴</td>
+<td>سه نمایش از یک داده</td>
+<td>scatter (۱۳–۱۵)؛ line (۱۷–۱۹)؛ ترکیب هر دو (۲۱–۲۴)</td>
+</tr>
+<tr>
+<td>۲۷–۴۰</td>
+<td>شخصی‌سازی نمودار</td>
+<td><code>plt.clf()</code>؛ <code>c = 'blue'</code>؛ xlabel/ylabel/title؛ <code>plt.yticks([3, 6], ["3 B", "6 B"])</code>؛ دو yticks دیگر در نظرنویس (۳۴–۳۶)</td>
+</tr>
+<tr>
+<td>۴۲–۴۸</td>
+<td>گسترش داده و مرز اکنون</td>
+<td><code>[2038, 2050]</code> و <code>[9, 9.7]</code>؛ <code>plt.clf()</code>؛ <code>index_present = 8</code> (اندیس ۸ = ۲۰۲۳)</td>
+</tr>
+<tr>
+<td>۴۹–۵۴</td>
+<td>تفکیک گذشته/آینده</td>
+<td>scatter آینده <code>darkred</code> و گذشته <code>blue</code>؛ خط آینده با <code>linestyle = '--'</code></td>
+</tr>
+<tr>
+<td>۵۶–۶۱</td>
+<td>برچسب‌ها، عنوان و تیک‌های نهایی</td>
+<td>yticks از ۰ تا ۱۰ با برچسب‌های «… B»؛ <code>plt.show()</code></td>
+</tr>
+<tr>
+<td>۶۳–۷۰</td>
+<td>numpy و دو خط راست</td>
+<td><code>np.linspace(0,5,50)</code>؛ <code>2*x+3</code> سیاه و <code>-2*x+13</code> قرمز با <code>s = 5</code> و alpha متفاوت</td>
+</tr>
+<tr>
+<td>۷۲–۷۷</td>
+<td>آماده‌سازی شکل جدید</td>
+<td><code>np.linspace(0,2,100)</code>؛ <code>plt.clf() # to clear the figure</code>؛ <code>figsize = (45, 35)</code></td>
+</tr>
+<tr>
+<td>۷۹–۸۵</td>
+<td>تنظیم فونت</td>
+<td>دیکشنری Garamond و اندازهٔ ۲۲؛ <code>matplotlib.rc('font', **font)</code>؛ نسخهٔ دیگر در نظرنویس خط ۸۴</td>
+</tr>
+<tr>
+<td>۸۷–۹۴</td>
+<td>هفت منحنی و legend</td>
+<td><code>x*0</code>، <code>x</code>، <code>x**2</code>، <code>x**3</code>، <code>sqrt</code>، <code>ln</code>، <code>2**x</code> با چهار سبک خط و label</td>
+</tr>
+<tr>
+<td>۹۶–۹۷</td>
+<td>ذخیره و بستن</td>
+<td><code>plt.savefig('D:/plts.png')</code>؛ <code>plt.close() # to close the figure</code></td>
+</tr>
+<tr>
+<td>۹۹–۱۰۸</td>
+<td>دادهٔ میله‌ای</td>
+<td>سرصفحهٔ <code># BAR PLOT</code>؛ <code>Cities</code> و <code>Pop</code> هر یک با ۱۷ عضو</td>
+</tr>
+<tr>
+<td>۱۱۰–۱۱۴</td>
+<td>میله‌ای عمودی و افقی</td>
+<td><code>plt.bar</code> (vertical) و <code>plt.barh</code> (horizental)</td>
+</tr>
+<tr>
+<td>۱۱۶–۱۲۲</td>
+<td>مرتب‌سازی</td>
+<td>نظرنویس «better to SORT them first and then plot»؛ تبدیل با <code>np.array</code>؛ بازچینی با <code>np.argsort(Pop)</code></td>
+</tr>
+<tr>
+<td>۱۲۴–۱۲۶</td>
+<td>رنگ‌آمیزی میله‌ها</td>
+<td>همهٔ میله‌ها سبز؛ تهران با ماسک <code>Cities == "Tehran"</code> قرمز</td>
+</tr>
+<tr>
+<td>۱۲۷–۱۳۳</td>
+<td>جداکننده و سرصفحه</td>
+<td><code>#  Histograms</code></td>
+</tr>
+<tr>
+<td>۱۳۵–۱۳۹</td>
+<td>دادهٔ هیستوگرام</td>
+<td>آرایهٔ ۳۲ عضوی (۰ تا ۱۳)؛ فراخوانی <code>min(x)</code> و <code>max(x)</code> بدون ثبت خروجی</td>
+</tr>
+<tr>
+<td>۱۴۱–۱۴۵</td>
+<td>دو هیستوگرام</td>
+<td><code>plt.hist(x)</code> و <code>plt.hist(x, bins=5)</code></td>
+</tr>
+<tr>
+<td>۱۴۶–۱۴۸</td>
+<td>سطرهای پایانی</td>
+<td>خالی</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">در این جلسه نیامده<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li>رسم با رابط شیءگرای matplotlib (ساختن Figure و Axes جدا از pyplot) در فایل نیست؛ همهٔ نمودارها با توابع سطح pyplot مانند <code>plt.plot</code> رسم شده‌اند.</li>
+<li>چند نمودار در یک شکل (subplot) و چیدمان چندتایی تدریس نشده است.</li>
+<li>خواندن داده از فایل بیرونی برای رسم نیامده؛ همهٔ داده‌ها (year/pop، دو خط، Cities/Pop و آرایهٔ هیستوگرام) درون کد نوشته شده‌اند.</li>
+<li>تنظیم تیک محور افقی (xticks)، شبکه (grid) و افزودن متن یا پیکان روی نمودار در فایل نیست؛ تنها <code>xlabel</code>، <code>ylabel</code>، <code>title</code> و <code>yticks</code> به‌کار رفته‌اند.</li>
+<li>توضیح نظری دربارهٔ اینکه هر نوع نمودار برای چه داده‌ای مناسب است در فایل نیامده؛ فایل فقط کد است و متن توضیحی ندارد.</li>
+</ul>
+<h2 id="_6">تمرین‌های جلسه<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>تمرینی در فایل‌های این جلسه نیست. تنها یادداشت روشی فایل، نظرنویس خط ۱۱۶ («# better to SORT them first and then plot») است که مرتب‌سازی داده پیش از رسم میله‌ای را توصیه می‌کند و در خط‌های ۱۱۸ تا ۱۲۶ همان فایل اجرا شده است.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../03/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
