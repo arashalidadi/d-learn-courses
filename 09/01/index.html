@@ -1,0 +1,5241 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/09/01/">
+      
+      
+        <link rel="prev" href="../../08/02/">
+      
+      
+        <link rel="next" href="../02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-sql" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۳: عنوان جلسه؛ بانک اطلاعات چیست؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴–۵: تئوری مجموعه‌ها؛ پایه‌ی فکری SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predicate-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۷: منطق شرطی (Predicate Logic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-of-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۹: انواع داده (Types of Data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۰–۱۱: نمایش داده (Data Representation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۲–۱۳: نرمال‌سازی داده‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۴–۱۵: مفهوم Key در SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duckdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۶: محیط تمرین — پایتون و DuckDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۱۸: نوشتن SELECT Query ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۹: گروه‌بندی (GROUP BY) و توابع تجمعی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#null-sargable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۰: NULL و منطق سه‌مقداری؛ کوئری SARGable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۱: شرط در خروجی (CASE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#top" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۲: محدود کردن خروجی (TOP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pagination-offset-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۳: Pagination با OFFSET و FETCH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۶: تمرین اول
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۷–۲۸: انواع JOIN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۹–۳۱: تمرین دوم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subquery-cte-view-temp-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۲–۳۷: Subquery، CTE، View و Temp Table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۸–۴۰: تمرین سوم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#window-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۱–۴۴: Window Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۵–۴۷: تمرین چهارم
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۳: عنوان جلسه؛ بانک اطلاعات چیست؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴–۵: تئوری مجموعه‌ها؛ پایه‌ی فکری SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predicate-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۷: منطق شرطی (Predicate Logic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-of-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۸–۹: انواع داده (Types of Data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۰–۱۱: نمایش داده (Data Representation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۲–۱۳: نرمال‌سازی داده‌ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۴–۱۵: مفهوم Key در SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duckdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۶: محیط تمرین — پایتون و DuckDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۷–۱۸: نوشتن SELECT Query ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۱۹: گروه‌بندی (GROUP BY) و توابع تجمعی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#null-sargable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۰: NULL و منطق سه‌مقداری؛ کوئری SARGable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۱: شرط در خروجی (CASE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#top" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۲: محدود کردن خروجی (TOP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pagination-offset-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلاید ۲۳: Pagination با OFFSET و FETCH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۶: تمرین اول
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۷–۲۸: انواع JOIN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۹–۳۱: تمرین دوم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subquery-cte-view-temp-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۲–۳۷: Subquery، CTE، View و Temp Table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۸–۴۰: تمرین سوم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#window-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۱–۴۴: Window Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۵–۴۷: تمرین چهارم
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="01-sql">جلسهٔ 01 — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون<a class="headerlink" href="#01-sql" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> آشنایی با SQL (بخش 9 دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1ezXZe7oyMJiKntv34RwQrfFwvbixkDW5/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Data-Representation-·-آشنایی-با-SQL.pdf (۴۷ اسلاید)</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل جلسه (اسلایدهای «Data-Representation-·-آشنایی-با-SQL.pdf») نوشته شده است و هر ادعا به شمارهٔ اسلاید ارجاع دارد. متن اسلایدها از لایهٔ متنی PDF استخراج شده است (رونوشت متنی جداگانه‌ای برای این جلسه موجود نیست) و در همهٔ اسلایدها شمارهٔ صفحه به‌شکل «NN / ۴۷» آمده است. در لایهٔ متنی، به‌دلیل استخراج از PDF، نویسهٔ «لا» در برخی واژه‌ها به‌شکل «ال» آمده است (مانند «اطالعات» به‌جای «اطلاعات»، «کالس» به‌جای «کلاس» و «باال» به‌جای «بالا») و در این درسنامه فقط در موارد مطمئن اصلاح شده است. اسلایدهای ۲، ۴، ۶، ۸، ۱۰، ۱۲، ۱۴، ۱۷، ۲۷، ۳۲ و ۴۱ اسلایدهای جداکنندهٔ «بخش» هستند و فقط عنوان بخش را دارند.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>اسلاید عنوان، «آشنایی با SQL» است با نام مدرس «ریحانه فرجی»، «دوره جامع تحلیل داده با پایتون»، «دانشکده علوم ریاضی · دانشگاه صنعتی شریف» و «پاییز ۱۴۰۵» (اسلاید ۱).</li>
+<li>پایگاه داده «مجموعه‌ای سازمان‌یافته از اطلاعات برای ذخیره، مدیریت و بازیابی داده‌ها» است و به دو دستهٔ رابطه‌ای (Relational) و غیررابطه‌ای (NoSQL) تقسیم می‌شود؛ MySQL، SQL Server، PostgreSQL و Oracle رابطه‌ای و MongoDB غیررابطه‌ای معرفی شده‌اند؛ SQL Server یک سیستم مدیریت پایگاه داده رابطه‌ای (RDBMS) معرفی می‌شود (اسلایدهای ۲–۳).</li>
+<li>تئوری مجموعه‌ها «پایه‌ی فکری SQL» معرفی می‌شود: اعضا با ویژگی‌ها توصیف می‌شوند و باید یکتا باشند؛ پردازش در SQL مبتنی بر مجموعه (Set-based) است، کوئری روی کل جدول اجرا می‌شود و باید از Cursor یا Loop اجتناب کرد (اسلایدهای ۴–۵).</li>
+<li>SQL از منطق سه‌مقداری با حالت‌های TRUE / FALSE / UNKNOWN استفاده می‌کند (به‌دلیل وجود NULL)؛ ترکیب شرط‌ها با AND، OR و NOT و کاربرد منطق شرطی در WHERE، HAVING، JOIN و CASE (اسلایدهای ۶–۷).</li>
+<li>دسته‌بندی داده‌ها از دو جنبه: Structured در برابر Unstructured و Quantitative در برابر Qualitative، همراه با مثال‌های هر گروه (اسلایدهای ۸–۹).</li>
+<li>ساختار جدول رابطه‌ای (Row/Record، Column/Attribute و Dataset) و مفاهیم کلیدی Primary Key، Data Type و Schema (اسلاید ۱۱)؛ نرمال‌سازی با Normal Forms از 1NF تا 3NF و اهداف آن (اسلاید ۱۳).</li>
+<li>مفهوم Key با نمونهٔ سه جدول Customers، Products و Orders و کد CREATE TABLE با PRIMARY KEY و FOREIGN KEY؛ Primary Key باید Unique باشد و نمی‌تواند NULL باشد (اسلایدهای ۱۴–۱۵).</li>
+<li>محیط تمرین کلاس DuckDB در پایتون است؛ مسیر اجرا «CSV / Parquet / DataFrame → DuckDB → SQL Query → Pandas DataFrame» معرفی می‌شود (اسلاید ۱۶).</li>
+<li>ابزارهای کوئری‌نویسی: SELECT با FROM/WHERE/ORDER BY و DISTINCT، گروه‌بندی با GROUP BY و فیلتر تجمعی با HAVING و ترتیب منطقی اجرا، کوئری SARGable، شرط در خروجی با CASE، محدود کردن خروجی با TOP و Pagination با OFFSET/FETCH (اسلایدهای ۱۷–۲۳).</li>
+<li>انواع JOIN با نمودار ون، چهار ابزار Subquery، CTE، View و Temp Table با جدول مقایسه، Window Function با PARTITION BY/ORDER BY/ROWS BETWEEN و توابع LAG/LEAD، و چهار تمرین با پاسخ روی جدول‌های film، category، film_category و payment (اسلایدهای ۲۴–۴۷).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۳: عنوان جلسه؛ بانک اطلاعات چیست؟<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱ عنوان جلسه است: «آشنایی با SQL»، نام مدرس «ریحانه فرجی»، «دوره جامع تحلیل داده با پایتون»، «دانشکده علوم ریاضی · دانشگاه صنعتی شریف» و «پاییز ۱۴۰۵» (اسلاید ۱).</p>
+<p>اسلاید ۲ جداکنندهٔ «بخش ۰۱» با عنوان «بانک اطلاعات چیست؟» است (اسلاید ۲).</p>
+<p>اسلاید ۳ با عنوان «مفهوم پایگاه داده یا بانک اطلاعاتی» این تعریف را می‌آورد: «پایگاه داده مجموعه‌ای سازمان‌یافته از اطلاعات برای ذخیره، مدیریت و بازیابی داده‌ها است و به دو دسته‌ی اصلی تقسیم می‌شود» (اسلاید ۳):</p>
+<table>
+<thead>
+<tr>
+<th>دسته</th>
+<th>توضیح (عیناً)</th>
+<th>نمونه‌های اسلاید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>رابطه‌ای (Relational)</td>
+<td>داده‌ها در قالب جدول‌های مرتبط با هم ذخیره می‌شوند.</td>
+<td>MySQL، SQL Server، PostgreSQL، Oracle</td>
+</tr>
+<tr>
+<td>غیررابطه‌ای (NoSQL)</td>
+<td>ساختار انعطاف‌پذیر و بدون جدول‌های ثابت.</td>
+<td>MongoDB</td>
+</tr>
+</tbody>
+</table>
+<p>پایین اسلاید آمده است: «SQL Server یک سیستم مدیریت پایگاه داده رابطه‌ای (Relational Database Management System) برای ذخیره، مدیریت و بازیابی داده‌ها است.» (اسلاید ۳).</p>
+<h3 id="sql">اسلایدهای ۴–۵: تئوری مجموعه‌ها؛ پایه‌ی فکری SQL<a class="headerlink" href="#sql" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۴ جداکنندهٔ «بخش ۰۲» با عنوان «تئوری مجموعه‌ها» است (اسلاید ۴).</p>
+<p>اسلاید ۵ با عنوان «مجموعه‌ها؛ پایه‌ی فکری SQL» دو ستون دارد (اسلاید ۵):</p>
+<ul>
+<li><strong>ویژگی‌های یک مجموعه:</strong></li>
+<li>«عناصر یک مجموعه «اعضا» نامیده می‌شوند.»</li>
+<li>«مشتری به‌عنوان عضوی از مجموعه‌ی «مشتریان»»</li>
+<li>«عناصر با ویژگی‌ها توصیف می‌شوند: نام، نام خانوادگی، سن…»</li>
+<li>«عناصر باید یکتا باشند: شناسه‌ی مشتری»</li>
+<li><strong>کاربرد در کوئری‌های SQL Server:</strong></li>
+<li>«روی تمام عناصر به‌صورت هم‌زمان عمل می‌کند.»</li>
+<li>«کوئری روی کل جدول اجرا می‌شود.»</li>
+<li>«پردازش مبتنی بر مجموعه (Set-based)»</li>
+<li>«به موتور دیتابیس می‌گویید «چه چیزی» را می‌خواهید.»</li>
+<li>«اجتناب از Cursor یا Loop»</li>
+<li>«هر آیتم را جداگانه پردازش نکنید.»</li>
+</ul>
+<p>دو نکتهٔ پایین اسلاید: «اعضای مجموعه باید یکتا باشند ← کلید یکتا (Unique Key) در جدول تعریف کنید.» و «نظریه‌ی مجموعه‌ها ترتیب عناصر را مشخص نمی‌کند.» (اسلاید ۵).</p>
+<h3 id="predicate-logic">اسلایدهای ۶–۷: منطق شرطی (Predicate Logic)<a class="headerlink" href="#predicate-logic" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۶ جداکنندهٔ «بخش ۰۳» با عنوان «منطق شرطی» است (اسلاید ۶).</p>
+<p>اسلاید ۷ با عنوان «منطق شرطی Predicate Logic در SQL» می‌گوید: «منطق شرطی یکی از پایه‌های اصلی پردازش داده در SQL است و برای ارزیابی و فیلتر کردن داده‌ها استفاده می‌شود.» سه ستون اسلاید (اسلاید ۷):</p>
+<ul>
+<li><strong>هر شرط سه حالت دارد:</strong> TRUE، FALSE، UNKNOWN؛ «به دلیل وجود NULL، SQL از منطق سه‌مقداری (Three-Valued Logic) استفاده می‌کند.»</li>
+<li><strong>کجا به کار می‌رود؟:</strong> WHERE، HAVING، JOIN، CASE.</li>
+<li><strong>ترکیب شرط‌ها:</strong> AND، OR، NOT.</li>
+</ul>
+<p>پایین اسلاید: «درک صحیح Predicate Logic، کلید نوشتن کوئری‌های دقیق، قابل اعتماد و بهینه است.» (اسلاید ۷).</p>
+<h3 id="types-of-data">اسلایدهای ۸–۹: انواع داده (Types of Data)<a class="headerlink" href="#types-of-data" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۸ جداکنندهٔ «بخش ۰۴» با عنوان «Types of Data» است (اسلاید ۸).</p>
+<p>اسلاید ۹ می‌گوید «داده‌ها را می‌توان از دو جنبه‌ی اصلی دسته‌بندی کرد» (اسلاید ۹):</p>
+<table>
+<thead>
+<tr>
+<th>جنبه</th>
+<th>دسته</th>
+<th>ویژگی (عیناً)</th>
+<th>مثال‌های اسلاید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured vs Unstructured</td>
+<td>Structured</td>
+<td>ساختار مشخص (Schema)؛ ذخیره در قالب Table؛ مناسب برای SQL و RDBMS</td>
+<td>SQL Server</td>
+</tr>
+<tr>
+<td>Structured vs Unstructured</td>
+<td>Unstructured</td>
+<td>بدون ساختار ثابت؛ نیازمند پردازش قبل از تحلیل</td>
+<td>Text، Images، Videos، Logs</td>
+</tr>
+<tr>
+<td>Quantitative vs Qualitative</td>
+<td>Quantitative</td>
+<td>عددی و قابل اندازه‌گیری؛ مناسب برای محاسبات و Aggregation</td>
+<td>Price، Revenue، Quantity</td>
+</tr>
+<tr>
+<td>Quantitative vs Qualitative</td>
+<td>Qualitative</td>
+<td>توصیفی و دسته‌بندی‌شده؛ مناسب برای Grouping و Segmentation</td>
+<td>Category، City، Customer Name</td>
+</tr>
+</tbody>
+</table>
+<p>پایین اسلاید: «نوع داده مستقیمًا بر نحوه‌ی ذخیره‌سازی، پردازش و تحلیل داده تأثیر می‌گذارد.» (اسلاید ۹).</p>
+<h3 id="data-representation">اسلایدهای ۱۰–۱۱: نمایش داده (Data Representation)<a class="headerlink" href="#data-representation" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۰ جداکنندهٔ «بخش ۰۵» با عنوان «Data Representation» است (اسلاید ۱۰).</p>
+<p>اسلاید ۱۱ می‌گوید: «در پایگاه داده‌ی رابطه‌ای، داده‌ها معمولاً به‌صورت Table ذخیره می‌شوند.» دو بخش دارد (اسلاید ۱۱):</p>
+<ul>
+<li><strong>ساختار جدول (Table Structure):</strong></li>
+<li>«Row · Record — نمایش‌دهنده‌ی یک موجودیت (مثلاً یک سفارش)»</li>
+<li>«Column · Attribute — ویژگی‌های داده (مثلاً Price یا OrderDate)»</li>
+<li>«Dataset — داده‌های مرتبط برای تحلیل؛ ممکن است شامل چند Table باشد»</li>
+<li><strong>مفاهیم کلیدی:</strong></li>
+<li>«Primary Key ← شناسایی یکتای هر رکورد»</li>
+<li>«Data Type ← نوع داده‌ی هر ستون (INT, VARCHAR, DATE)»</li>
+<li>«Schema ← تعریف ساختار کلی جدول: نام ستون‌ها، نوع داده، PK / FK، Constraints»</li>
+</ul>
+<p>پایین اسلاید: «درک ساختار داده، پایه‌ی نوشتن Queryهای دقیق، قابل اعتماد و بهینه است.» (اسلاید ۱۱).</p>
+<h3 id="_4">اسلایدهای ۱۲–۱۳: نرمال‌سازی داده‌ها<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۲ جداکنندهٔ «بخش ۰۶» با عنوان «نرمال‌سازی داده‌ها (Database Normalization)» است (اسلاید ۱۲).</p>
+<p>اسلاید ۱۳ نرمال‌سازی را چنین تعریف می‌کند: «فرآیندی برای سازمان‌دهی داده‌ها در دیتابیس، با هدف کاهش افزونگی (Redundancy) و جلوگیری از ناهماهنگی (Anomalies).» و می‌افزاید «نرمال‌سازی در قالب Normal Forms تعریف می‌شود» (اسلاید ۱۳):</p>
+<ul>
+<li><strong>1NF:</strong> «هر ستون فقط یک مقدار (Atomic) داشته باشد»؛ «عدم وجود داده‌های تکرارشونده در یک ستون».</li>
+<li><strong>2NF:</strong> «وابستگی کامل هر ستون به کل Primary Key»؛ «حذف وابستگی جزئی».</li>
+<li><strong>3NF:</strong> «عدم وجود وابستگی بین ستون‌های غیرکلیدی (حذف Transitive Dependency)».</li>
+</ul>
+<p>«هدف اصلی» در اسلاید سه مورد است: «حذف داده‌های تکراری»، «افزایش یکپارچگی داده‌ها» و «ساده‌تر شدن Insert / Update / Delete» (اسلاید ۱۳).</p>
+<h3 id="key-sql">اسلایدهای ۱۴–۱۵: مفهوم Key در SQL<a class="headerlink" href="#key-sql" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۴ جداکنندهٔ «بخش ۰۷» با عنوان «مفهوم Key در SQL» است (اسلاید ۱۴).</p>
+<p>اسلاید ۱۵ تعریف می‌کند: «Key در پایگاه داده ستونی (یا ترکیبی از ستون‌ها) است که برای شناسایی یکتای هر رکورد استفاده می‌شود و باعث می‌شود: داده‌ها تکراری نشوند، ارتباط بین جداول برقرار شود، جستجو سریع‌تر شود.» (اسلاید ۱۵). دو نوع کلید معرفی می‌شود:</p>
+<ul>
+<li><strong>Primary Key:</strong> «شناسه‌ی یکتای هر رکورد»؛ «باید Unique باشد و نمی‌تواند NULL باشد.»</li>
+<li><strong>Foreign Key:</strong> «به Primary Key جدول دیگر اشاره می‌کند»؛ «برای ایجاد ارتباط بین جداول».</li>
+</ul>
+<p>سمت چپ اسلاید، نمونهٔ «SCHEMA.SQL» با سه جدول آمده است (اسلاید ۱۵):</p>
+<ul>
+<li><strong>Customers · PK: CustomerID</strong> — ستون‌های CustomerID، CustomerName، Phone با سه ردیف: «1 / Ali / 0912xxxx»، «2 / Sara / 0935xxxx»، «3 / Reza / 0910xxxx».</li>
+<li><strong>Products · PK: ProductID</strong> — ستون‌های ProductID، ProductName، Price با سه ردیف: «101 / Laptop / 45000000»، «102 / Mouse / 800000»، «103 / Keyboard / 1500000».</li>
+<li><strong>Orders · PK: OrderID · FK: CustomerID, ProductID</strong> — ستون‌های OrderID، CustomerID، ProductID، Qty با سه ردیف: «1 / 1 / 101 / 1»، «2 / 2 / 102 / 2»، «3 / 1 / 103 / 1».</li>
+</ul>
+<p>کد SQL همین اسلاید (عیناً):</p>
+<pre><code class="language-sql">CREATE TABLE Customers (
+    id   INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+CREATE TABLE Products (
+    id      INT PRIMARY KEY,
+    product VARCHAR(50)
+);
+CREATE TABLE Orders (
+    id          INT PRIMARY KEY,
+    customer_id INT,
+    product_id  INT,
+    FOREIGN KEY (customer_id)
+        REFERENCES Customers(id),
+    FOREIGN KEY (product_id)
+        REFERENCES Products(id)
+);
+</code></pre>
+<h3 id="duckdb">اسلاید ۱۶: محیط تمرین — پایتون و DuckDB<a class="headerlink" href="#duckdb" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۶ با عنوان «Python Environment &amp; SQL with DuckDB» محیط تمرین کلاس را معرفی می‌کند: «DuckDB یک دیتابیس تحلیلی سبک است که مستقیم داخل Python اجرا می‌شود؛ برای تمرین SQL نیازی به راه‌اندازی Database Server نداریم.» (اسلاید ۱۶).</p>
+<p>مزیت‌های روی اسلاید (چرا برای این کلاس مناسب است؟): «نصب و اجرای سریع»، «داخل محیط پایتون»، «خروجی آماده — مستقیم به Pandas DataFrame به‌جای Server و Driver»، «تمرکز روی خود SQL» و «Query مستقیم روی فایل CSV، Parquet یا DataFrame» (اسلاید ۱۶).</p>
+<p>کد اسلاید در دو گام «Setup» و «Run SQL &amp; return a DataFrame» آمده است (اسلاید ۱۶؛ کد کامل در بخش «کدهای جلسه»). پایین اسلاید «خلاصه‌ی مسیر اجرا» چنین است: «CSV / Parquet / DataFrame → DuckDB → SQL Query → Pandas DataFrame» (اسلاید ۱۶).</p>
+<h3 id="select-query">اسلایدهای ۱۷–۱۸: نوشتن SELECT Query ها<a class="headerlink" href="#select-query" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۷ جداکنندهٔ «بخش ۰۸» با عنوان «نوشتن SELECT Query ها» است (اسلاید ۱۷).</p>
+<p>اسلاید ۱۸ می‌گوید: «دستور SELECT برای استخراج و خواندن داده‌ها از دیتابیس استفاده می‌شود.» و کلیدواژه‌های SELECT · FROM · WHERE · ORDER BY را کنار هم می‌آورد (اسلاید ۱۸). «ساختار کلی نوشتار ★» روی اسلاید:</p>
+<pre><code class="language-sql">SELECT    col1, col2
+FROM      database.schema.table AS alias
+WHERE     condition
+ORDER BY  col;
+</code></pre>
+<p>چهار الگوی شماره‌گذاری‌شدهٔ اسلاید (عیناً):</p>
+<ol>
+<li><strong>انتخاب تمام ستون‌ها:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT *
+FROM schema.table;
+</code></pre>
+<ol>
+<li><strong>حذف مقادیر تکراری:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT DISTINCT col1
+FROM schema.table;
+</code></pre>
+<ol>
+<li><strong>انتخاب ستون‌های مشخص از یک جدول:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT col1, col2
+FROM schema.table AS alias;
+</code></pre>
+<ol>
+<li><strong>فیلتر و مرتب‌سازی داده‌ها:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT    col1
+FROM      schema.table
+WHERE     col1 = value
+ORDER BY  col1 DESC;      -- یا ASC
+</code></pre>
+<h3 id="group-by">اسلاید ۱۹: گروه‌بندی (GROUP BY) و توابع تجمعی<a class="headerlink" href="#group-by" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۹ می‌گوید: «دستور GROUP BY برای گروه‌بندی داده‌ها و Aggregation». «SYNTAX» اسلاید:</p>
+<pre><code class="language-sql">SELECT   col1, AGG(col2)
+FROM     schema.table
+WHERE    condition
+GROUP BY col1
+HAVING   condition
+ORDER BY col1;
+</code></pre>
+<p>«توابع تجمعی» روی اسلاید: SUM، COUNT، AVG، MIN، MAX، … (اسلاید ۱۹). مقایسهٔ WHERE و HAVING: «WHERE — فیلتر قبل از گروه‌بندی» و «HAVING — فیلتر بعد از گروه‌بندی». «ترتیب منطقی اجرا (Logical Query Processing)» روی اسلاید: «FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY» (اسلاید ۱۹).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+در نوشتار، SELECT در ابتدای کوئری می‌آید، اما طبق «ترتیب منطقی اجرا»ی همان اسلاید ۱۹، موتور دیتابیس FROM و WHERE و GROUP BY و HAVING را پیش از SELECT پردازش می‌کند؛ به همین دلیل در HAVING می‌توان به نتیجهٔ توابع تجمعی (مثل <code>SUM(col2)</code>) ارجاع داد.</p>
+</blockquote>
+<p>«EXAMPLE» اسلاید ۱۹:</p>
+<pre><code class="language-sql">SELECT   col1, SUM(col2) AS total_col2
+FROM     schema.table
+WHERE    col2 &gt; 0
+GROUP BY col1
+HAVING   SUM(col2) &gt; 100;
+</code></pre>
+<h3 id="null-sargable">اسلاید ۲۰: NULL و منطق سه‌مقداری؛ کوئری SARGable<a class="headerlink" href="#null-sargable" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۰ با عنوان «NULL و منطق سه‌مقداری (Three-Valued Logic)» سه قاعدهٔ مقایسه با NULL را می‌دهد (اسلاید ۲۰):</p>
+<ul>
+<li>«column = NULL — ✕ اشتباه»</li>
+<li>«column IS NULL — ✓ درست»</li>
+<li>«column IS NOT NULL — ✓ درست»</li>
+</ul>
+<p>تعریف اسلاید: «SARGable Query — مخفف Search ARGument Able: شرطی در کوئری که بتواند توسط Index برای جستجوی مستقیم (Seek) استفاده شود.» دو نمونهٔ اسلاید (عیناً):</p>
+<ul>
+<li><strong>Non-SARGable (تابع روی ستون):</strong></li>
+</ul>
+<pre><code class="language-sql">SELECT   col1, col2, col3
+FROM     schema.table
+WHERE    ISNULL(col1, 0) &lt;&gt; 0
+ORDER BY col1, col3 DESC;
+</code></pre>
+<ul>
+<li><strong>SARGable (شرط مستقیم روی ستون):</strong></li>
+</ul>
+<pre><code class="language-sql">SELECT   col1, col2, col3
+FROM     schema.table
+WHERE    col1 IS NOT NULL
+  AND    col1 &lt;&gt; 0
+ORDER BY col1, col3 DESC;
+</code></pre>
+<h3 id="case">اسلاید ۲۱: شرط در خروجی (CASE)<a class="headerlink" href="#case" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۱ با عنوان «CASE» می‌گوید: «در T-SQL دو نوع CASE داریم» (اسلاید ۲۱):</p>
+<ol>
+<li><strong>Simple CASE — مقایسه‌ی یک مقدار:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT col1,
+       CASE col1
+           WHEN 1 THEN 'A'
+           WHEN 2 THEN 'B'
+           ELSE 'Other'
+       END AS result
+FROM schema.table;
+</code></pre>
+<ol>
+<li><strong>Searched CASE — بررسی شرط‌ها:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT col1, col2, col3,
+    CASE
+        WHEN col3 &lt; 1000 THEN 'Less than 1000'
+        WHEN col3 BETWEEN 1000 AND 3000
+             THEN 'Between 1000 and 3000'
+        WHEN col3 &gt; 3000 THEN 'More than 3000'
+        ELSE 'Unknown'
+    END AS category
+FROM schema.table;
+</code></pre>
+<h3 id="top">اسلاید ۲۲: محدود کردن خروجی (TOP)<a class="headerlink" href="#top" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۲ با عنوان «TOP» می‌گوید: «برای محدود کردن تعداد ردیف‌های خروجی.» سه صورت روی اسلاید (اسلاید ۲۲):</p>
+<ol>
+<li><strong>TOP — تعداد ثابت:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT TOP (n) col1, col2
+FROM schema.table
+ORDER BY col;
+</code></pre>
+<ol>
+<li><strong>TOP PERCENT — درصدی:</strong></li>
+</ol>
+<pre><code class="language-sql">SELECT TOP (n) PERCENT
+   col1,
+   col2
+FROM schema.table
+ORDER BY col2 DESC;
+</code></pre>
+<ol>
+<li><strong>WITH TIES</strong> (با توضیح «جلوگیری از حذف رکوردهای هم‌مقدار»):</li>
+</ol>
+<pre><code class="language-sql">SELECT TOP (n) WITH TIES
+   col1,
+   col2
+FROM schema.table
+ORDER BY col2 DESC;
+</code></pre>
+<p>هشدار پایین اسلاید: «بدون ORDER BY، نتیجه‌ی TOP قابل اعتماد نیست.» (اسلاید ۲۲).</p>
+<h3 id="pagination-offset-fetch">اسلاید ۲۳: Pagination با OFFSET و FETCH<a class="headerlink" href="#pagination-offset-fetch" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۳ با عنوان «Pagination» و زیرعنوان «OFFSET · FETCH» می‌گوید: «برای Pagination و گرفتن بخشی از داده‌ها.» (اسلاید ۲۳). ساختار اسلاید:</p>
+<pre><code class="language-sql">SELECT
+    col1,
+    col2,
+    col3
+FROM schema.table
+ORDER BY col2, col1
+OFFSET n ROWS            -- صرف‌نظر از n ردیف
+FETCH NEXT m ROWS ONLY;  -- دریافت m ردیف
+</code></pre>
+<p>دو تعریف اسلاید: «n — تعداد ردیف‌هایی که صرف‌نظر (Skip) می‌شوند» و «m — تعداد ردیف‌هایی که فراخوانی (Fetch) می‌شوند». هشدار اسلاید: «استفاده از ORDER BY الزامی است!» (اسلاید ۲۳).</p>
+<h3 id="_5">اسلایدهای ۲۴–۲۶: تمرین اول<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۴ صورت تمرین را می‌دهد (عیناً): «می‌خواهیم فیلم‌ها را بر اساس rental_rate تحلیل کنیم. یک کوئری بنویسید که برای هر rental_rate موارد زیر را محاسبه کند:» — «۱ تعداد فیلم‌ها»، «۲ میانگین مدت زمان فیلم‌ها»، «۳ بیشترین مدت زمان فیلم»، «۴ سطح قیمت فیلم‌ها» با این قواعد: «rental_rate &gt; 4 → Expensive»، «2 ≤ rental_rate ≤ 4 → Medium»، «rental_rate &lt; 2 → Cheap». شرط پایانی اسلاید: «فقط گروه‌هایی نمایش داده شوند که میانگین مدت زمان بیشتر از 100 باشد؛ خروجی بر اساس میانگین مدت زمان به‌صورت نزولی مرتب شود.» (اسلاید ۲۴).</p>
+<p>اسلاید ۲۵ «ورودی و خروجی مورد انتظار» را نشان می‌دهد (اسلاید ۲۵). ورودی (Input · film):</p>
+<table>
+<thead>
+<tr>
+<th>film_id</th>
+<th>title</th>
+<th>rental_rate</th>
+<th>length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACADEMY DINOSAUR</td>
+<td>0.99</td>
+<td>86</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ACE GOLDFINGER</td>
+<td>4.99</td>
+<td>120</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ADAPTATION HOLES</td>
+<td>2.99</td>
+<td>115</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AFFAIR PREJUDICE</td>
+<td>4.99</td>
+<td>130</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ALABAMA DEVIL</td>
+<td>0.99</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<p>خروجی مورد انتظار:</p>
+<table>
+<thead>
+<tr>
+<th>rental_rate</th>
+<th>total_films</th>
+<th>avg_length</th>
+<th>max_length</th>
+<th>price_level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.99</td>
+<td>2</td>
+<td>125</td>
+<td>130</td>
+<td>Expensive</td>
+</tr>
+<tr>
+<td>2.99</td>
+<td>1</td>
+<td>115</td>
+<td>115</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<p>«توضیح» اسلاید: «فیلم‌ها بر اساس rental_rate گروه‌بندی می‌شوند. توابع تجمعی برای هر گروه محاسبه می‌شوند. گروه‌هایی با avg_length ≤ 100 حذف می‌شوند.» (اسلاید ۲۵).</p>
+<p>اسلاید ۲۶ پاسخ را با نام «ANSWER_1.SQL» می‌دهد و روی قطعه‌های آن حاشیه‌نویسی دارد: «GROUP BY — یک ردیف برای هر rental_rate»، «CASE — برچسب سطح قیمت»، «HAVING — فیلتر روی نتیجه‌ی تجمعی» (اسلاید ۲۶؛ کد عیناً در بخش «کدهای جلسه»).</p>
+<h3 id="join">اسلایدهای ۲۷–۲۸: انواع JOIN<a class="headerlink" href="#join" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۷ جداکنندهٔ «بخش ۰۹» با عنوان «JOIN» است (اسلاید ۲۷).</p>
+<p>اسلاید ۲۸ با عنوان «انواع JOIN» و زیرعنوان «SQL JOINs with Venn Diagrams» هشت حالت را با نمودار ون و کوئری می‌آورد (اسلاید ۲۸):</p>
+<table>
+<thead>
+<tr>
+<th>نوع (عیناً از اسلاید)</th>
+<th>کوئری (عیناً)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LEFT JOIN</td>
+<td><code>SELECT * FROM A LEFT JOIN B ON A.key = B.key;</code></td>
+</tr>
+<tr>
+<td>RIGHT JOIN</td>
+<td><code>SELECT * FROM A RIGHT JOIN B ON A.key = B.key;</code></td>
+</tr>
+<tr>
+<td>INNER JOIN</td>
+<td><code>SELECT * FROM A INNER JOIN B ON A.key = B.key;</code></td>
+</tr>
+<tr>
+<td>FULL OUTER JOIN</td>
+<td><code>SELECT * FROM A FULL OUTER JOIN B ON A.key = B.key;</code></td>
+</tr>
+<tr>
+<td>LEFT JOIN excluding INNER</td>
+<td><code>SELECT * FROM A LEFT JOIN B ON A.key = B.key WHERE B.key IS NULL;</code></td>
+</tr>
+<tr>
+<td>RIGHT JOIN excluding INNER</td>
+<td><code>SELECT * FROM A RIGHT JOIN B ON A.key = B.key WHERE A.key IS NULL;</code></td>
+</tr>
+<tr>
+<td>FULL OUTER JOIN excluding INNER</td>
+<td><code>SELECT * FROM A FULL OUTER JOIN B ON A.key = B.key WHERE A.key IS NULL OR B.key IS NULL;</code></td>
+</tr>
+<tr>
+<td>CROSS JOIN</td>
+<td><code>SELECT * FROM A CROSS JOIN B;</code></td>
+</tr>
+</tbody>
+</table>
+<p>برای CROSS JOIN، به‌جای نمودار ون، اسلاید دو ستون نمونه می‌کشد: ستون a با مقادیر «1» و «2» و ستون b با مقادیر «a»، «b» و «c» (اسلاید ۲۸).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+سه حالت «excluding INNER» در اسلاید ۲۸ همان JOINهای عادی‌اند که شرط <code>IS NULL</code> به آن‌ها اضافه شده؛ یعنی بخشِ مشترکِ دو مجموعه — همان چیزی که INNER JOIN برمی‌گرداند — با شرط <code>WHERE … IS NULL</code> از خروجی کنار گذاشته می‌شود.</p>
+</blockquote>
+<h3 id="_6">اسلایدهای ۲۹–۳۱: تمرین دوم<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۹ صورت تمرین را می‌دهد (عیناً): «می‌خواهیم تعداد فیلم‌های هر دسته‌بندی را محاسبه کنیم. یک کوئری بنویسید که برای هر Category نمایش دهد:» — «۱ نام دسته‌بندی» و «۲ تعداد فیلم‌ها». شرط پایانی: «خروجی بر اساس تعداد فیلم‌ها به‌صورت نزولی مرتب شود.» (اسلاید ۲۹).</p>
+<p>اسلاید ۳۰ «ورودی و خروجی مورد انتظار» را نشان می‌دهد (اسلاید ۳۰). ورودی (Input · category):</p>
+<table>
+<thead>
+<tr>
+<th>category_id</th>
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Action</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Comedy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Drama</td>
+</tr>
+</tbody>
+</table>
+<p>ورودی (Input · film_category):</p>
+<table>
+<thead>
+<tr>
+<th>film_id</th>
+<th>category_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>خروجی مورد انتظار:</p>
+<table>
+<thead>
+<tr>
+<th>category_name</th>
+<th>total_films</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Comedy</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Drama</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>«توضیح» اسلاید: «category با film_category روی category_id جوین می‌شود. فیلم‌ها برای هر دسته شمرده می‌شوند.» (اسلاید ۳۰).</p>
+<p>اسلاید ۳۱ پاسخ را با نام «ANSWER_2.SQL» می‌دهد با حاشیه‌نویسی: «JOIN … ON — اتصال دسته‌ها به فیلم‌ها»، «COUNT — شمارش فیلم‌های هر دسته»، «ORDER BY … DESC — مرتب‌سازی نزولی» (اسلاید ۳۱؛ کد عیناً در بخش «کدهای جلسه»).</p>
+<h3 id="subquery-cte-view-temp-table">اسلایدهای ۳۲–۳۷: Subquery، CTE، View و Temp Table<a class="headerlink" href="#subquery-cte-view-temp-table" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳۲ جداکنندهٔ «بخش ۱۰» با عنوان «CTE, Subquery, View &amp; Temp Table» است (اسلاید ۳۲).</p>
+<p>اسلاید ۳۳ با عنوان «کوئری داخل کوئری (Subqueries)»: «ساب‌کوئری‌ها، کوئری‌هایی هستند که داخل یک کوئری دیگر نوشته می‌شوند و می‌توانند یک مقدار یا مجموعه‌ای از نتایج را برگردانند تا در کوئری اصلی استفاده شوند.» نمونهٔ اسلاید (عیناً):</p>
+<pre><code class="language-sql">SELECT col1, col2
+FROM schema.table
+WHERE col2 &gt; (
+    SELECT AVG(col2)
+    FROM schema.table
+);
+</code></pre>
+<p>«چرا از Subquery استفاده کنیم؟»: «برای محاسبات داینامیک و فیلتر کردن داده‌ها بسیار مناسب‌اند» و «در بخش‌های مختلف کوئری اصلی قابل استفاده‌اند» (اسلاید ۳۳).</p>
+<p>اسلاید ۳۴ با عنوان «جدول موقت داخل کوئری (CTE · Common Table Expression)»: «یک کوئری موقت که فقط در یک کوئری خاص تعریف و استفاده می‌شود؛ مثل جدولی موقتی که فقط برای همان اجرای کوئری وجود دارد.» نمونهٔ اسلاید (عیناً):</p>
+<pre><code class="language-sql">WITH cte_table AS (
+    SELECT col1, SUM(col2) AS total_col2
+    FROM schema.table
+    GROUP BY col1
+)
+SELECT col1, total_col2
+FROM cte_table
+WHERE total_col2 &gt; 1000;
+</code></pre>
+<p>«چه زمانی از CTE استفاده کنیم؟»: «شکستن کوئری‌های پیچیده به بخش‌های خواناتر» و «وقتی یک نتیجه‌ی موقت را چند بار در همان Query نیاز داریم» (اسلاید ۳۴).</p>
+<p>اسلاید ۳۵ با عنوان «جدول مجازی (Views)»: «ویوها مانند جدول‌های مجازی هستند که بر اساس یک کوئری SQL ساخته می‌شوند. ویو داده‌ها را به‌صورت فیزیکی ذخیره نمی‌کند و با تغییر جداول اصلی، به‌روز می‌شود.» نمونهٔ اسلاید (عیناً):</p>
+<pre><code class="language-sql">CREATE VIEW vw_table AS
+SELECT col1, col2
+FROM schema.table
+WHERE col2 &gt; 1000;
+
+SELECT *
+FROM vw_table;
+</code></pre>
+<p>«چرا از View استفاده کنیم؟»: «ساده‌سازی کوئری‌های پیچیده با تبدیل آن‌ها به یک جدول مجازی» و «افزایش امنیت با محدود کردن دسترسی به بخش‌های خاصی از داده‌ها» (اسلاید ۳۵).</p>
+<p>اسلاید ۳۶ با عنوان «ذخیره‌ی موقت (Temporary Tables)»: «جدول‌های موقت آبجکت‌هایی هستند که فقط در طول Session یا Transaction دیتابیس وجود دارند.» نمونهٔ اسلاید (عیناً):</p>
+<pre><code class="language-sql">CREATE TEMPORARY TABLE temp_table AS
+SELECT col1, col2
+FROM schema.table
+WHERE col2 &gt; 1000;
+</code></pre>
+<p>«چرا از Temp Table استفاده کنیم؟»: «ذخیره‌ی داده‌ها؛ مناسب برای پردازش‌های پیچیده (مثل ETL)» و «استفاده‌ی چندباره در همان Session بدون اجرای مجدد کوئری اصلی» (اسلاید ۳۶).</p>
+<p>اسلاید ۳۷ با عنوان «جمع‌بندی» چهار ابزار را مقایسه می‌کند: «چهار ابزار پرکاربرد برای مدیریت و ساده‌سازی کوئری‌ها، از نظر دوام، محل استفاده، خوانایی و ذخیره‌ی داده» (اسلاید ۳۷):</p>
+<table>
+<thead>
+<tr>
+<th>ویژگی</th>
+<th>Subquery</th>
+<th>CTE</th>
+<th>View</th>
+<th>Temp Table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دوام</td>
+<td>موقتی</td>
+<td>موقتی</td>
+<td>دائمی</td>
+<td>موقتی</td>
+</tr>
+<tr>
+<td>محل استفاده</td>
+<td>داخل Query</td>
+<td>همان Query</td>
+<td>همه‌جا</td>
+<td>Session</td>
+</tr>
+<tr>
+<td>خوانایی</td>
+<td>کم</td>
+<td>بالا</td>
+<td>متوسط</td>
+<td>بالا</td>
+</tr>
+<tr>
+<td>ذخیره‌ی دیتا</td>
+<td>✕</td>
+<td>✕</td>
+<td>✕</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">اسلایدهای ۳۸–۴۰: تمرین سوم<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳۸ صورت تمرین را می‌دهد (عیناً): «می‌خواهیم فیلم‌هایی را پیدا کنیم که rental_rate آن‌ها بیشتر از میانگین rental_rate کل فیلم‌هاست. خروجی شامل:» — «۱ عنوان فیلم»، «۲ مبلغ اجاره‌ی فیلم»، «۳ میانگین مبلغ اجاره‌ی کل فیلم‌ها». شرط پایانی: «خروجی بر اساس rental_rate به‌صورت نزولی مرتب شود.» (اسلاید ۳۸).</p>
+<p>اسلاید ۳۹ «ورودی و خروجی مورد انتظار» را نشان می‌دهد (اسلاید ۳۹). ورودی (Input · film):</p>
+<table>
+<thead>
+<tr>
+<th>film_id</th>
+<th>title</th>
+<th>rental_rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACADEMY DINOSAUR</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ACE GOLDFINGER</td>
+<td>4.99</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ADAPTATION HOLES</td>
+<td>2.99</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AFFAIR PREJUDICE</td>
+<td>4.99</td>
+</tr>
+</tbody>
+</table>
+<p>خروجی مورد انتظار:</p>
+<table>
+<thead>
+<tr>
+<th>title</th>
+<th>rental_rate</th>
+<th>avg_rental_rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACE GOLDFINGER</td>
+<td>4.99</td>
+<td>3.49</td>
+</tr>
+<tr>
+<td>AFFAIR PREJUDICE</td>
+<td>4.99</td>
+<td>3.49</td>
+</tr>
+</tbody>
+</table>
+<p>«توضیح» اسلاید: «ابتدا میانگین rental_rate محاسبه می‌شود. فقط فیلم‌هایی که rental_rate آن‌ها بیشتر از میانگین است برگردانده می‌شوند.» (اسلاید ۳۹).</p>
+<p>اسلاید ۴۰ پاسخ را با نام «ANSWER_3.SQL» می‌دهد با حاشیه‌نویسی: «CTE — محاسبه‌ی میانگین در یک جدول موقت»، «CROSS JOIN — افزودن میانگین کنار هر فیلم»، «WHERE — فیلم‌های بالاتر از میانگین» (اسلاید ۴۰؛ کد عیناً در بخش «کدهای جلسه»).</p>
+<h3 id="window-function">اسلایدهای ۴۱–۴۴: Window Function<a class="headerlink" href="#window-function" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۴۱ جداکنندهٔ «بخش ۱۱» با عنوان «Window Function» است (اسلاید ۴۱).</p>
+<p>اسلاید ۴۲ با عنوان «محاسبه بدون ادغام ردیف‌ها (Window Function)»: «توابع Window روی مجموعه‌ای از ردیف‌های مرتبط با هر ردیف محاسبه انجام می‌دهند، بدون اینکه ردیف‌ها ادغام شوند (برخلاف GROUP BY که خروجی را کاهش می‌دهد).» (اسلاید ۴۲). «SYNTAX» اسلاید:</p>
+<pre><code class="language-sql">SELECT
+  column1,
+  window_function(column2) OVER (
+    PARTITION BY column3
+    ORDER BY column4
+    ROWS BETWEEN ... AND ...
+  ) AS new_column
+FROM schema.table;
+</code></pre>
+<p>سه جزء syntax در اسلاید توضیح داده شده است: «PARTITION BY — داده‌ها را به گروه‌ها تقسیم می‌کند؛ محاسبه برای هر گروه مستقل است»، «ORDER BY — ترتیب پردازش ردیف‌ها داخل هر گروه» و «ROWS BETWEEN — محدوده‌ی ردیف‌هایی که تابع روی آن‌ها حساب می‌شود». نمونهٔ «RUNNING TOTAL» اسلاید:</p>
+<pre><code class="language-sql">SELECT
+    customer_id,
+    payment_date,
+    amount,
+    SUM(amount) OVER (
+        PARTITION BY customer_id
+        ORDER BY payment_date
+        ROWS BETWEEN UNBOUNDED
+        PRECEDING AND CURRENT ROW
+    ) AS cumulative_amount
+FROM payment;
+</code></pre>
+<p>نکتهٔ پایین اسلاید: «بدون PARTITION BY، کل جدول یک گروه در نظر گرفته می‌شود.» (اسلاید ۴۲).</p>
+<p>اسلاید ۴۳ «انواع Window Function» را دو دسته می‌کند (اسلاید ۴۳):</p>
+<ul>
+<li><strong>توابع Aggregation — «محاسبات تجمعی روی هر گروه»:</strong> SUM، AVG، COUNT، MAX، MIN.</li>
+<li><strong>توابع Ranking — «رتبه‌بندی ردیف‌ها در هر گروه»:</strong> ROW_NUMBER، RANK، DENSE_RANK، NTILE.</li>
+</ul>
+<p>«EXAMPLE» اسلاید:</p>
+<pre><code class="language-sql">SELECT col1,
+       col2,
+       AVG(col2) OVER (PARTITION BY col3) AS avg_col2,
+       RANK() OVER (PARTITION BY col3
+                    ORDER BY col2 DESC) AS rnk
+FROM schema.table;
+</code></pre>
+<p>جدول «مقایسه‌ی توابع رتبه‌بندی» اسلاید (عیناً):</p>
+<table>
+<thead>
+<tr>
+<th>val</th>
+<th>row_number</th>
+<th>rank</th>
+<th>dense_rank</th>
+<th>ntile(2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>20</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>20</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>30</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>اسلاید ۴۴ «توابع Offset و Value» را معرفی می‌کند: «برای دسترسی به ردیف‌های قبل و بعد و همچنین اولین و آخرین مقدار در هر گروه.» — «LAG / LEAD: مقایسه‌ی ردیف‌ها (مثلاً تغییرات)» و «FIRST_VALUE / LAST_VALUE: گرفتن ابتدا و انتهای هر گروه» (اسلاید ۴۴). نمونهٔ اسلاید (عیناً):</p>
+<pre><code class="language-sql">SELECT col1,
+       col2,
+       LAG(col2)  OVER (PARTITION BY col3 ORDER BY col1) AS prev_val,
+       col2 AS val,
+       LEAD(col2) OVER (PARTITION BY col3 ORDER BY col1) AS next_val
+FROM schema.table;
+</code></pre>
+<p>جدول نمونهٔ اسلاید (عیناً):</p>
+<table>
+<thead>
+<tr>
+<th>val</th>
+<th>prev_val</th>
+<th>next_val</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>NULL</td>
+<td>200</td>
+</tr>
+<tr>
+<td>200</td>
+<td>100</td>
+<td>300</td>
+</tr>
+<tr>
+<td>300</td>
+<td>200</td>
+<td>400</td>
+</tr>
+<tr>
+<td>400</td>
+<td>300</td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table>
+<p>دو هشدار پایین اسلاید: «بدون ORDER BY نتیجه قابل اعتماد نیست؛ برای LAST_VALUE باید Frame مشخص شود.» (اسلاید ۴۴).</p>
+<h3 id="_8">اسلایدهای ۴۵–۴۷: تمرین چهارم<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۴۵ صورت تمرین را می‌دهد (عیناً): «می‌خواهیم روند پرداخت هر مشتری را بررسی کنیم. یک کوئری بنویسید که برای هر پرداخت نمایش دهد:» — «۱ شناسه‌ی مشتری»، «۲ تاریخ پرداخت»، «۳ مبلغ پرداخت»، «۴ مبلغ پرداخت قبلی همان مشتری»، «۵ مبلغ پرداخت بعدی همان مشتری»، «۶ مجموع تجمعی پرداخت‌ها تا همان پرداخت». شرط پایانی: «خروجی بر اساس customer_id و payment_date مرتب شود.» (اسلاید ۴۵).</p>
+<p>اسلاید ۴۶ «ورودی و خروجی مورد انتظار» را نشان می‌دهد (اسلاید ۴۶). ورودی (Input · payment):</p>
+<table>
+<thead>
+<tr>
+<th>payment_id</th>
+<th>customer_id</th>
+<th>amount</th>
+<th>payment_date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2.99</td>
+<td>2024-01-01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>4.99</td>
+<td>2024-01-03</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1.99</td>
+<td>2024-01-05</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>5.99</td>
+<td>2024-01-02</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>3.99</td>
+<td>2024-01-04</td>
+</tr>
+</tbody>
+</table>
+<p>خروجی مورد انتظار:</p>
+<table>
+<thead>
+<tr>
+<th>customer_id</th>
+<th>payment_date</th>
+<th>amount</th>
+<th>previous_amount</th>
+<th>next_amount</th>
+<th>cumulative_amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2024-01-01</td>
+<td>2.99</td>
+<td>NULL</td>
+<td>4.99</td>
+<td>2.99</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2024-01-03</td>
+<td>4.99</td>
+<td>2.99</td>
+<td>1.99</td>
+<td>7.98</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2024-01-05</td>
+<td>1.99</td>
+<td>4.99</td>
+<td>NULL</td>
+<td>9.97</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2024-01-02</td>
+<td>5.99</td>
+<td>NULL</td>
+<td>3.99</td>
+<td>5.99</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2024-01-04</td>
+<td>3.99</td>
+<td>5.99</td>
+<td>NULL</td>
+<td>9.98</td>
+</tr>
+</tbody>
+</table>
+<p>«توضیح» اسلاید: «LAG پرداخت قبلی هر مشتری را برمی‌گرداند. LEAD پرداخت بعدی هر مشتری را برمی‌گرداند. SUM OVER جمع تجمعی هر مشتری را حساب می‌کند.» (اسلاید ۴۶).</p>
+<p>اسلاید ۴۷ پاسخ را با نام «ANSWER_4.SQL» می‌دهد با حاشیه‌نویسی: «LAG — مبلغ پرداخت قبلی همان مشتری»، «LEAD — مبلغ پرداخت بعدی همان مشتری»، «SUM … OVER — جمع تجمعی تا همان پرداخت» (اسلاید ۴۷؛ کد عیناً در بخش «کدهای جلسه»).</p>
+<h2 id="_9">کدهای جلسه<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>همهٔ قطعه‌کدهای سینتکسِ تدریس (SELECT، GROUP BY، SARGable، CASE، TOP، OFFSET/FETCH، JOINها، Subquery، CTE، View، Temp Table و Window Function) در بخش «درسنامهٔ کامل» عیناً و با شمارهٔ اسلاید آمده‌اند؛ اینجا کدهای اصلی جلسه و پاسخ چهار تمرین یک‌جا می‌آیند.</p>
+<p><strong>۱) ساخت سه جدول با PRIMARY KEY و FOREIGN KEY (اسلاید ۱۵):</strong></p>
+<pre><code class="language-sql">CREATE TABLE Customers (
+    id   INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+CREATE TABLE Products (
+    id      INT PRIMARY KEY,
+    product VARCHAR(50)
+);
+CREATE TABLE Orders (
+    id          INT PRIMARY KEY,
+    customer_id INT,
+    product_id  INT,
+    FOREIGN KEY (customer_id)
+        REFERENCES Customers(id),
+    FOREIGN KEY (product_id)
+        REFERENCES Products(id)
+);
+</code></pre>
+<p>توضیح: هر جدول یک <code>PRIMARY KEY</code> یکتا دارد؛ در جدول Orders دو <code>FOREIGN KEY</code> به ترتیب به <code>Customers(id)</code> و <code>Products(id)</code> اشاره می‌کنند تا ارتباط بین جداول برقرار شود (اسلاید ۱۵).</p>
+<p><strong>۲) اجرای SQL در پایتون با DuckDB (اسلاید ۱۶):</strong></p>
+<pre><code class="language-python">import duckdb
+import pandas as pd
+</code></pre>
+<pre><code class="language-python">df = duckdb.sql(&quot;&quot;&quot;
+  SELECT
+      category,
+      SUM(revenue) AS total_revenue
+  FROM 'sales.csv'
+  GROUP BY category
+&quot;&quot;&quot;).df()
+
+df.head()
+</code></pre>
+<p>توضیح: گام اول «Setup» ماژول‌ها را می‌آورد؛ گام دوم «Run SQL &amp; return a DataFrame» یک کوئری SQL را مستقیم روی فایل <code>sales.csv</code> اجرا می‌کند و خروجی را با <code>.df()</code> به Pandas DataFrame تبدیل می‌کند و با <code>df.head()</code> نمایش می‌دهد. مسیر اجرا: «CSV / Parquet / DataFrame → DuckDB → SQL Query → Pandas DataFrame» (اسلاید ۱۶).</p>
+<p><strong>۳) پاسخ تمرین اول — ANSWER_1.SQL (اسلاید ۲۶):</strong></p>
+<pre><code class="language-sql">SELECT
+    rental_rate,
+    COUNT(*)      AS total_films,
+    AVG(length)   AS avg_length,
+    MAX(length)   AS max_length,
+    CASE
+        WHEN rental_rate &gt; 4 THEN 'Expensive'
+        WHEN rental_rate BETWEEN 2 AND 4 THEN 'Medium'
+        ELSE 'Cheap'
+    END AS price_level
+FROM film
+GROUP BY rental_rate
+HAVING AVG(length) &gt; 100
+ORDER BY avg_length DESC;
+</code></pre>
+<p>توضیح: یک ردیف برای هر rental_rate با GROUP BY؛ <code>COUNT</code>، <code>AVG</code> و <code>MAX</code> تعداد، میانگین و بیشترین مدت زمان هر گروه را می‌دهند؛ CASE برچسب سطح قیمت (Expensive/Medium/Cheap) می‌سازد؛ HAVING گروه‌هایی با میانگین مدت زمان بیشتر از 100 را نگه می‌دارد و خروجی بر اساس avg_length نزولی مرتب می‌شود (اسلایدهای ۲۴–۲۶).</p>
+<p><strong>۴) پاسخ تمرین دوم — ANSWER_2.SQL (اسلاید ۳۱):</strong></p>
+<pre><code class="language-sql">SELECT
+    c.name              AS category_name,
+    COUNT(fc.film_id)   AS total_films
+FROM category c
+JOIN film_category fc
+    ON c.category_id = fc.category_id
+GROUP BY c.name
+ORDER BY total_films DESC;
+</code></pre>
+<p>توضیح: جدول category با film_category روی category_id جوین می‌شود؛ <code>COUNT(fc.film_id)</code> فیلم‌های هر دسته را می‌شمارد و خروجی بر اساس total_films نزولی مرتب می‌شود (اسلایدهای ۲۹–۳۱).</p>
+<p><strong>۵) پاسخ تمرین سوم — ANSWER_3.SQL (اسلاید ۴۰):</strong></p>
+<pre><code class="language-sql">WITH avg_rate AS (
+    SELECT
+        AVG(rental_rate) AS avg_rental_rate
+    FROM film
+)
+SELECT
+    f.title,
+    f.rental_rate,
+    ar.avg_rental_rate
+FROM film f
+CROSS JOIN avg_rate ar
+WHERE f.rental_rate &gt; ar.avg_rental_rate
+ORDER BY f.rental_rate DESC;
+</code></pre>
+<p>توضیح: CTE به نام avg_rate میانگین rental_rate کل فیلم‌ها را حساب می‌کند؛ CROSS JOIN میانگین را کنار هر فیلم می‌آورد؛ WHERE فقط فیلم‌های بالاتر از میانگین را نگه می‌دارد و خروجی نزولی مرتب می‌شود (اسلایدهای ۳۸–۴۰).</p>
+<p><strong>۶) پاسخ تمرین چهارم — ANSWER_4.SQL (اسلاید ۴۷):</strong></p>
+<pre><code class="language-sql">SELECT
+    customer_id,
+    payment_date,
+    amount,
+    LAG(amount) OVER (
+        PARTITION BY customer_id
+        ORDER BY payment_date, payment_id
+    ) AS previous_amount,
+    LEAD(amount) OVER (
+        PARTITION BY customer_id
+        ORDER BY payment_date, payment_id
+    ) AS next_amount,
+    SUM(amount) OVER (
+        PARTITION BY customer_id
+        ORDER BY payment_date, payment_id
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS cumulative_amount
+FROM payment
+ORDER BY customer_id, payment_date, payment_id;
+</code></pre>
+<p>توضیح: <code>LAG</code> مبلغ پرداخت قبلی همان مشتری و <code>LEAD</code> مبلغ پرداخت بعدی همان مشتری را می‌دهد؛ <code>SUM … OVER</code> با فریم «UNBOUNDED PRECEDING AND CURRENT ROW» جمع تجمعی تا همان پرداخت را حساب می‌کند؛ گروه‌بندی با PARTITION BY customer_id و مرتب‌سازی با customer_id، payment_date و payment_id (اسلایدهای ۴۵–۴۷).</p>
+<h2 id="_10">ریز مطالب تدریس‌شده<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ اسلاید</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td>عنوان جلسه</td>
+<td>«آشنایی با SQL»؛ مدرس: ریحانه فرجی؛ دوره جامع تحلیل داده با پایتون؛ پاییز ۱۴۰۵</td>
+</tr>
+<tr>
+<td>۲–۳</td>
+<td>بخش ۰۱ — بانک اطلاعات چیست؟</td>
+<td>تعریف پایگاه داده؛ دو دسته رابطه‌ای/غیررابطه‌ای با نمونه‌ها؛ تعریف RDBMS و SQL Server</td>
+</tr>
+<tr>
+<td>۴–۵</td>
+<td>بخش ۰۲ — تئوری مجموعه‌ها</td>
+<td>مجموعه پایه‌ی فکری SQL؛ پردازش Set-based؛ اجتناب از Cursor/Loop؛ یکتایی اعضا و Unique Key</td>
+</tr>
+<tr>
+<td>۶–۷</td>
+<td>بخش ۰۳ — منطق شرطی</td>
+<td>Predicate Logic؛ منطق سه‌مقداری TRUE/FALSE/UNKNOWN به‌دلیل NULL؛ کاربرد در WHERE/HAVING/JOIN/CASE</td>
+</tr>
+<tr>
+<td>۸–۹</td>
+<td>بخش ۰۴ — Types of Data</td>
+<td>Structured/Unstructured و Quantitative/Qualitative با مثال‌های هر گروه</td>
+</tr>
+<tr>
+<td>۱۰–۱۱</td>
+<td>بخش ۰۵ — Data Representation</td>
+<td>Row/Column/Dataset؛ مفاهیم Primary Key، Data Type و Schema</td>
+</tr>
+<tr>
+<td>۱۲–۱۳</td>
+<td>بخش ۰۶ — نرمال‌سازی</td>
+<td>کاهش Redundancy و جلوگیری از Anomalies؛ 1NF/2NF/3NF؛ سه هدف اصلی</td>
+</tr>
+<tr>
+<td>۱۴–۱۵</td>
+<td>بخش ۰۷ — مفهوم Key</td>
+<td>تعریف Key؛ Primary Key (یکتا، بدون NULL) و Foreign Key؛ نمونهٔ سه‌جدولی و کد CREATE TABLE</td>
+</tr>
+<tr>
+<td>۱۶</td>
+<td>محیط تمرین</td>
+<td>DuckDB داخل پایتون؛ خروجی مستقیم به Pandas DataFrame؛ مسیر اجرا تا DataFrame</td>
+</tr>
+<tr>
+<td>۱۷–۱۸</td>
+<td>بخش ۰۸ — نوشتن SELECT Query ها</td>
+<td>ساختار SELECT/FROM/WHERE/ORDER BY؛ چهار الگوی <code>*</code>، DISTINCT، ستون‌های مشخص و فیلتر/مرتب‌سازی</td>
+</tr>
+<tr>
+<td>۱۹</td>
+<td>GROUP BY</td>
+<td>توابع تجمعی SUM/COUNT/AVG/MIN/MAX؛ WHERE قبل و HAVING بعد از گروه‌بندی؛ ترتیب منطقی اجرا</td>
+</tr>
+<tr>
+<td>۲۰</td>
+<td>NULL و SARGable</td>
+<td>IS NULL / IS NOT NULL به‌جای <code>= NULL</code>؛ کوئری SARGable در برابر Non-SARGable</td>
+</tr>
+<tr>
+<td>۲۱</td>
+<td>CASE</td>
+<td>دو نوع CASE در T-SQL: Simple (مقایسه مقدار) و Searched (بررسی شرط‌ها)</td>
+</tr>
+<tr>
+<td>۲۲</td>
+<td>محدود کردن خروجی — TOP</td>
+<td>TOP (n)، TOP (n) PERCENT و WITH TIES؛ بدون ORDER BY نتیجه قابل اعتماد نیست</td>
+</tr>
+<tr>
+<td>۲۳</td>
+<td>Pagination — OFFSET/FETCH</td>
+<td>OFFSET n ROWS (Skip) و FETCH NEXT m ROWS ONLY (Fetch)؛ ORDER BY الزامی است</td>
+</tr>
+<tr>
+<td>۲۴–۲۶</td>
+<td>تمرین اول</td>
+<td>تحلیل film بر اساس rental_rate با COUNT/AVG/MAX، CASE و HAVING؛ پاسخ ANSWER_1.SQL</td>
+</tr>
+<tr>
+<td>۲۷–۲۸</td>
+<td>بخش ۰۹ — JOIN</td>
+<td>هشت حالت JOIN با نمودار ون (شامل excluding INNER و CROSS JOIN)</td>
+</tr>
+<tr>
+<td>۲۹–۳۱</td>
+<td>تمرین دوم</td>
+<td>شمارش فیلم هر دسته با JOIN دو جدول category و film_category؛ پاسخ ANSWER_2.SQL</td>
+</tr>
+<tr>
+<td>۳۲–۳۷</td>
+<td>بخش ۱۰ — Subquery، CTE، View و Temp Table</td>
+<td>تعریف، نمونه‌کد و «چرا/چه زمانی» هر ابزار؛ جدول مقایسه دوام/محل استفاده/خوانایی/ذخیرهٔ دیتا</td>
+</tr>
+<tr>
+<td>۳۸–۴۰</td>
+<td>تمرین سوم</td>
+<td>فیلم‌های بالاتر از میانگین rental_rate با CTE و CROSS JOIN؛ پاسخ ANSWER_3.SQL</td>
+</tr>
+<tr>
+<td>۴۱–۴۴</td>
+<td>بخش ۱۱ — Window Function</td>
+<td>PARTITION BY/ORDER BY/ROWS BETWEEN؛ توابع Aggregation و Ranking؛ LAG/LEAD و FIRST_VALUE/LAST_VALUE</td>
+</tr>
+<tr>
+<td>۴۵–۴۷</td>
+<td>تمرین چهارم</td>
+<td>روند پرداخت هر مشتری با LAG/LEAD و SUM OVER روی جدول payment؛ پاسخ ANSWER_4.SQL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_11">در این جلسه نیامده<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<ul>
+<li>دستورهای تغییر دادهٔ INSERT، UPDATE و DELETE تدریس نشده‌اند؛ فقط در متن اسلاید ۱۳ («ساده‌تر شدن Insert / Update / Delete») نامشان آمده است.</li>
+<li>کلیدواژهٔ LIMIT در هیچ اسلایدی نیامده است؛ محدود کردن خروجی فقط با TOP (اسلاید ۲۲) و OFFSET/FETCH (اسلاید ۲۳) نشان داده شده است.</li>
+<li>ساختن و مدیریت ایندکس آموزش داده نشده است؛ اسلاید ۲۰ فقط نقش Index در کوئری‌های SARGable و جستجوی مستقیم (Seek) را توضیح می‌دهد.</li>
+<li>نصب و راه‌اندازی SQL Server یا ابزار مدیریتی آن در اسلایدها نیست؛ SQL Server فقط تعریف شده (اسلاید ۳) و محیط تمرین کلاس DuckDB در پایتون است (اسلاید ۱۶).</li>
+<li>مثال کاربردی برای NTILE و FIRST_VALUE / LAST_VALUE ارائه نشده است؛ فقط نام این توابع آمده است (اسلایدهای ۴۳ و ۴۴) (فقط نام برده شده).</li>
+<li>طراحی مدل داده از صفر (مانند روابط چند‌به‌چند و جدول واسط) شرح داده نشده است؛ فقط نمونهٔ سه‌جدولی Customers/Products/Orders با PK و FK ارائه شده است (اسلاید ۱۵).</li>
+</ul>
+<h2 id="_12">تمرین‌های جلسه<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>چهار تمرین روی اسلایدها هست (هر تمرین سه اسلاید: صورت، ورودی/خروجی مورد انتظار، پاسخ):</p>
+<p><strong>تمرین اول (اسلایدهای ۲۴–۲۶):</strong> «می‌خواهیم فیلم‌ها را بر اساس rental_rate تحلیل کنیم. یک کوئری بنویسید که برای هر rental_rate موارد زیر را محاسبه کند: ۱ تعداد فیلم‌ها، ۲ میانگین مدت زمان فیلم‌ها، ۳ بیشترین مدت زمان فیلم، ۴ سطح قیمت فیلم‌ها (rental_rate &gt; 4 → Expensive؛ 2 ≤ rental_rate ≤ 4 → Medium؛ rental_rate &lt; 2 → Cheap).» و «فقط گروه‌هایی نمایش داده شوند که میانگین مدت زمان بیشتر از 100 باشد؛ خروجی بر اساس میانگین مدت زمان به‌صورت نزولی مرتب شود.» — پاسخ روی اسلاید ۲۶ (ANSWER_1.SQL).</p>
+<p><strong>تمرین دوم (اسلایدهای ۲۹–۳۱):</strong> «می‌خواهیم تعداد فیلم‌های هر دسته‌بندی را محاسبه کنیم. یک کوئری بنویسید که برای هر Category نمایش دهد: ۱ نام دسته‌بندی، ۲ تعداد فیلم‌ها.» و «خروجی بر اساس تعداد فیلم‌ها به‌صورت نزولی مرتب شود.» — پاسخ روی اسلاید ۳۱ (ANSWER_2.SQL).</p>
+<p><strong>تمرین سوم (اسلایدهای ۳۸–۴۰):</strong> «می‌خواهیم فیلم‌هایی را پیدا کنیم که rental_rate آن‌ها بیشتر از میانگین rental_rate کل فیلم‌هاست. خروجی شامل: ۱ عنوان فیلم، ۲ مبلغ اجاره‌ی فیلم، ۳ میانگین مبلغ اجاره‌ی کل فیلم‌ها.» و «خروجی بر اساس rental_rate به‌صورت نزولی مرتب شود.» — پاسخ روی اسلاید ۴۰ (ANSWER_3.SQL).</p>
+<p><strong>تمرین چهارم (اسلایدهای ۴۵–۴۷):</strong> «می‌خواهیم روند پرداخت هر مشتری را بررسی کنیم. یک کوئری بنویسید که برای هر پرداخت نمایش دهد: ۱ شناسه‌ی مشتری، ۲ تاریخ پرداخت، ۳ مبلغ پرداخت، ۴ مبلغ پرداخت قبلی همان مشتری، ۵ مبلغ پرداخت بعدی همان مشتری، ۶ مجموع تجمعی پرداخت‌ها تا همان پرداخت.» و «خروجی بر اساس customer_id و payment_date مرتب شود.» — پاسخ روی اسلاید ۴۷ (ANSWER_4.SQL).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../../08/02/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۲ — شاخه و ادغام با گیت">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۲ — شاخه و ادغام با گیت
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

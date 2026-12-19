@@ -1,0 +1,4918 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/09/08/">
+      
+      
+        <link rel="prev" href="../07/">
+      
+      
+        <link rel="next" href="../09/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۸ — پارتیشن بندی داده parquet - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#08-parquet" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۸ — پارتیشن بندی داده parquet
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۲: داده بزرگ، نتیجه کوچک؛ نقشهٔ کارگاه (سلول‌های ۱–۴)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etl-elt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳–۵: داده حجیم، سه نقش، ETL یا ELT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etl-001-code-csv-xlsx-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۸: یک ETL کوچک؛ مقدار 001 در ستون code؛ نوع داده در CSV، XLSX و Parquet (سلول‌های ۵–۱۰)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۹–۱۰: همان داده، چهار حجم؛ فشرده‌سازی فقط یک بخش ماجراست (سلول ۱۲)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۲: کدگذاری قبل از فشرده‌سازی؛ سه مثال
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۳–۱۴: کدام بخش سرعت را بهتر می‌کند؛ Projection (سلول‌های ۱۳–۱۴)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#union_by_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۵–۱۹: دادهٔ تاکسی، پارتیشن پوشه‌ای، محاسبهٔ برداری، اتصال و union_by_name (سلول‌های ۱۵–۱۷)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-explain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۰–۲۳: SQL روی فایل؛ خلاصه‌سازی؛ EXPLAIN؛ سه راه برای کمتر خواندن (سلول‌های ۱۸–۲۳)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۸: مرتب‌سازی و آمار گروه ردیف؛ انتخاب پارتیشن؛ اندازه‌ها؛ چک‌لیست (سلول‌های ۲۶–۲۹)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۹–۳۳: نوشتن با پارتیشن؛ بنویس، دوباره بخوان، بررسی کن؛ اسم پوشه کافی نیست؛ نوبت شما؛ حدس ساعت (سلول‌های ۲۴–۲۵ و ۳۰–۳۸)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۴–۳۷: اسم ناحیه‌ها؛ تمرین پنج ناحیه؛ راستی‌آزمایی؛ تست سرعت منصفانه (سلول‌های ۳۹–۵۰)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warehouse-lake-lakehouse-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۸–۴۰: Warehouse، Lake و Lakehouse؛ فرمت جدول؛ Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۱–۴۴: Spark؛ کدام ابزار؛ منابع؛ جمع‌بندی (سلول‌های ۵۱–۵۳)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱–۲: داده بزرگ، نتیجه کوچک؛ نقشهٔ کارگاه (سلول‌های ۱–۴)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etl-elt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳–۵: داده حجیم، سه نقش، ETL یا ELT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etl-001-code-csv-xlsx-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۶–۸: یک ETL کوچک؛ مقدار 001 در ستون code؛ نوع داده در CSV، XLSX و Parquet (سلول‌های ۵–۱۰)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۹–۱۰: همان داده، چهار حجم؛ فشرده‌سازی فقط یک بخش ماجراست (سلول ۱۲)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۱–۱۲: کدگذاری قبل از فشرده‌سازی؛ سه مثال
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۳–۱۴: کدام بخش سرعت را بهتر می‌کند؛ Projection (سلول‌های ۱۳–۱۴)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#union_by_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۱۵–۱۹: دادهٔ تاکسی، پارتیشن پوشه‌ای، محاسبهٔ برداری، اتصال و union_by_name (سلول‌های ۱۵–۱۷)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-explain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۰–۲۳: SQL روی فایل؛ خلاصه‌سازی؛ EXPLAIN؛ سه راه برای کمتر خواندن (سلول‌های ۱۸–۲۳)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۴–۲۸: مرتب‌سازی و آمار گروه ردیف؛ انتخاب پارتیشن؛ اندازه‌ها؛ چک‌لیست (سلول‌های ۲۶–۲۹)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۲۹–۳۳: نوشتن با پارتیشن؛ بنویس، دوباره بخوان، بررسی کن؛ اسم پوشه کافی نیست؛ نوبت شما؛ حدس ساعت (سلول‌های ۲۴–۲۵ و ۳۰–۳۸)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۴–۳۷: اسم ناحیه‌ها؛ تمرین پنج ناحیه؛ راستی‌آزمایی؛ تست سرعت منصفانه (سلول‌های ۳۹–۵۰)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warehouse-lake-lakehouse-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۳۸–۴۰: Warehouse، Lake و Lakehouse؛ فرمت جدول؛ Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اسلایدهای ۴۱–۴۴: Spark؛ کدام ابزار؛ منابع؛ جمع‌بندی (سلول‌های ۵۱–۵۳)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="08-parquet">جلسهٔ 08 — پارتیشن بندی داده parquet<a class="headerlink" href="#08-parquet" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> آشنایی با SQL (بخش 9 دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/1-QLcQEQbcHJZG8K3o84iX5MYCFYWy8B0/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> Parquet_lesson_materials.zip — شامل presentation.pdf (۴۴ اسلاید)، نوت‌بوک parquet_duckdb.ipynb (۵۳ سلول) و پوشهٔ data: census_activity.csv، trips_sample.parquet و trips_sample.csv، taxi_column_guide.csv، taxi_zone_lookup.csv، manifest.json و چهار فایل پارتیشن‌بندی‌شدهٔ student_trips/year=2023|2024/cap_type=green|yellow/sample.parquet</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ فایل‌های جلسه نوشته شده است؛ ارجاع اسلایدی با شمارهٔ صفحهٔ presentation.pdf (همان شمارهٔ اسلاید) و ارجاع نوت‌بوکی با «سلول N» (شمارهٔ سلول در رونوشت parquet_duckdb.ipynb) داده می‌شود.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>دادهٔ محلی کارگاه معرفی می‌شود: حدود ۳٫۹۳ گیگابایت روی دیسک، ۱۰ فایل Parquet و ۱۴۷٫۷ میلیون ردیف سفر تاکسی نیویورک، در پارتیشن‌های سال و نوع تاکسی (اسلاید ۱)؛ نوت‌بوک ضمیمه در حالت نمونهٔ ۱۰۰٬۰۰۰ ردیفی اجرا شده است (سلول ۲).</li>
+<li>نقشهٔ جلسه سه بخش دارد: «فایل بهتر» (تبدیل CSV به Parquet و سنجش نوع و حجم)، «خواندن کمتر» (انتخاب ستون‌ها و فایل‌ها با SQL) و «خروجی قابل بررسی» (بردن خلاصه به Pandas و رسم و ذخیره) (اسلاید ۲).</li>
+<li>چارچوب مفهومی: سه V دادهٔ حجیم (Volume، Velocity، Variety) (اسلاید ۳)، جداسازی سه نقش «فرمت فایل» (Parquet)، «موتور کوئری» (DuckDB) و «فرمت جدول» (Iceberg و Delta) (اسلاید ۴) و تفاوت ETL و ELT در ترتیب و محل تبدیل (اسلاید ۵).</li>
+<li>یک ETL کوچک روی دادهٔ سرشماری اجرا می‌شود و همان داده در چهار حجم ذخیره می‌شود: CSV با 1,671,227 بایت، Parquet بدون codec با 332,331 بایت، Snappy با 255,292 بایت و Zstd با 204,255 بایت (اسلایدهای ۵–۹؛ سلول‌های ۵–۶ و ۱۱–۱۲).</li>
+<li>ساختار Parquet توضیح داده می‌شود: ذخیرهٔ ستونی، گروه ردیف با آمار، کدگذاری Dictionary و Run-length قبل از فشرده‌سازی Snappy/Zstd و سه سطح «کمتر خواندن» فایل، گروه ردیف و ستون (اسلایدهای ۱۰–۱۴ و ۲۳).</li>
+<li>خواندن پارتیشن‌بندی‌شده با DuckDB: نام پوشه‌ها با <code>hive_partitioning</code> به ستون تبدیل می‌شوند، <code>union_by_name=True</code> ستون‌ها را با نام تطبیق می‌دهد و کوئری <code>AVG(fare_amount)</code> گروه‌بندی با سال و نوع تاکسی، ۱۴۷ میلیون ردیف را به ۱۰ ردیف خلاصه می‌رساند (اسلایدهای ۱۵، ۱۹–۲۱؛ سلول‌های ۱۵–۱۹).</li>
+<li>برنامهٔ فیزیکی کوئری با <code>EXPLAIN</code> بررسی می‌شود؛ در دادهٔ کامل از ۱۰ فایل فقط ۱ فایل اسکن می‌شود (Scanning Files: 1/10) و در اجرای نمونهٔ نوت‌بوک ۱ فایل از ۴ فایل انتخاب شد (اسلایدهای ۲۲–۲۳؛ سلول‌های ۲۰–۲۳).</li>
+<li>نوشتن Parquet پارتیشن‌بندی‌شده با <code>COPY ... PARTITION_BY (year, cap_type)</code> و COMPRESSION ZSTD تمرین و با مقایسهٔ تعداد و مجموع کرایهٔ قبل و بعد بررسی می‌شود؛ همچنین مرتب‌سازی بر اساس زمان، گروه‌های نامزد آمار را از ۱۳ به ۱ می‌رساند (اسلایدهای ۲۹–۳۰؛ سلول‌های ۲۴–۲۵ و ۲۶–۳۱).</li>
+<li>تحلیل ژانویهٔ ۲۰۲۴ تاکسی زرد انجام می‌شود: فیلترهای کیفیت داده (۱۰۰٬۰۰۰ → ۹۶٬۷۸۲ ردیف)، خلاصهٔ ساعتی (پرتعدادترین ساعت ۱۷ با ۷۰۵۱ سفر)، اتصال نام ناحیه‌ها با LEFT JOIN (پرتعدادترین ناحیه: JFK Airport با ۶۷۰۱ سفر) و مقایسهٔ زمانی Parquet و CSV (میانهٔ 0.0031 در برابر 0.0207 ثانیه) (اسلایدهای ۳۱–۳۷؛ سلول‌های ۳۲–۵۰).</li>
+<li>چشم‌انداز ابزارها: Data warehouse، Data lake و Lakehouse، فرمت‌های جدول Iceberg/Delta/Hudi، نقش Metadata از جدول تا گروه ردیف، مفاهیم Spark (Driver، Executor، Shuffle) و قاعدهٔ «با نیاز شروع کنین، نه با اسم ابزار» (اسلایدهای ۳۸–۴۲).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">اسلایدهای ۱–۲: داده بزرگ، نتیجه کوچک؛ نقشهٔ کارگاه (سلول‌های ۱–۴)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱ عنوان جلسه است: «داده بزرگ، نتیجه کوچک — Parquet + DuckDB» با سه عدد کلیدی دربارهٔ دادهٔ محلی همین کارگاه: «GB ۳٫۹۳ — حجم روی دیسک»، «۱۰ فایل Parquet — پارتیشن‌های سال و نوع تاکسی» و «۱۴۷٫۷ میلیون — ردیف سفر تاکسی‌های نیویورک» (اسلاید ۱).</p>
+<p>اسلاید ۲ «امروز چه چیزی می‌سازیم؟» با زیرعنوان «از یک فایل آشنا تا یک تحلیل روی داده بزرگ» سه ستون دارد (اسلاید ۲):</p>
+<ul>
+<li><strong>فایل بهتر:</strong> «CSV را به Parquet تبدیل می‌کنیم و نوع و حجم را می‌سنجیم.»</li>
+<li><strong>خواندن کمتر:</strong> «با SQL ستون‌ها و فایل‌های لازم را انتخاب می‌کنیم.»</li>
+<li><strong>خروجی قابل بررسی:</strong> «خلاصه را به Pandas می‌بریم، رسم و ذخیره می‌کنیم.»</li>
+</ul>
+<p>جملهٔ پایین اسلاید: «اول راهنمای ستون‌ها و پنج ردیف نمونه را ببینیم؛ بعد کدها را با هم اجرا می‌کنیم» (اسلاید ۲).</p>
+<p>نوت‌بوک همین نقشه را اجرا می‌کند. سلول ۱ (متنی) می‌گوید با <code>USE_FULL_DATA</code> دادهٔ کامل یا نمونه انتخاب می‌شود و <code>FULL_DATA_ROOT</code> پوشهٔ فایل‌های سفر کامل است؛ <code>duckdb.connect()</code> پایگاه دادهٔ درون‌حافظه‌ای می‌سازد و <code>duckdb.connect("analysis.duckdb")</code> از فایل پایگاه داده استفاده می‌کند؛ همچنین «view روی Parquet بیرونی، فایل‌های منبع را کپی نمی‌کند» (سلول ۱). سلول ۲ محیط را آماده می‌کند (کد در بخش «کدهای جلسه»): خروجی نسخه‌ها <code>{'python': '3.12.0', 'duckdb': '1.2.1', 'pandas': '2.2.3', 'pyarrow': '19.0.0'}</code> و <code>Data mode: Sample data</code> است؛ اتصال با <code>SET threads=2</code> و <code>SET memory_limit='1GB'</code> (با توضیح کد که این محدودیت مال DuckDB است نه همهٔ حافظهٔ Python) و مسیر <code>temp_directory</code> تنظیم می‌شود (سلول ۲).</p>
+<p>سلول ۳ (متنی) موضوع «Taxi columns and row counts» دارد: خواندن نمونه و نمایش معنی ستون‌ها، نوع‌ها و پنج ردیف؛ توضیح داده می‌شود «فاصله بر حسب مایل است و مبلغ‌ها دلار آمریکا؛ fare_amount کرایهٔ متر است و total_amount انعقاد نقدی را ندارد و هیچ‌کدام سود راننده نیست» و دو منبع رسمی TLC (فرهنگ دادهٔ تاکسی زرد و سبز) لینک شده‌اند (سلول ۳). سلول ۴ فایل <code>trips_sample.parquet</code> را با Pandas می‌خواند، جدول راهنمای ستون‌ها (<code>taxi_column_guide.csv</code>) را نشان می‌دهد و view ای به نام <code>all_trips</code> روی الگوی پارتیشن‌ها می‌سازد؛ خروجی شامل معنی ستون‌ها (مثل «Meter start time; yellow taxi» برای <code>tpep_pickup_datetime</code>)، نوع‌های Pandas (<code>datetime64[us]</code>، <code>int64</code>، <code>float64</code>) و پنج ردیف نخست است (سفر نخست: شروع ۲۰۲۴-۰۱-۰۱ ساعت ۰۰:۰۰:۰۰ با <code>fare_amount</code> برابر 4.4) (سلول ۴).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+عددهای روی اسلایدها (۱۴۷٫۷ میلیون ردیف، ۳٫۹۳ گیگابایت و «Scanning Files: 1/10») مربوط به «دادهٔ کامل» کارگاه است؛ نوت‌بوک ضمیمه با <code>USE_FULL_DATA=False</code> روی نمونهٔ ۱۰۰٬۰۰۰ ردیفی اجرا شده و خروجی‌های ثبت‌شدهٔ آن کوچک‌ترند (چهار فایل پارتیشن و «1/4»).</p>
+</blockquote>
+<h3 id="etl-elt">اسلایدهای ۳–۵: داده حجیم، سه نقش، ETL یا ELT<a class="headerlink" href="#etl-elt" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳ «داده حجیم: سه V اصلی» با زیرعنوان «حجم، سرعت ورود و تنوع؛ فقط بزرگی یک فایل نیست» سه بعد را معرفی می‌کند (اسلاید ۳):</p>
+<ul>
+<li><strong>Volume (حجم):</strong> «چقدر داده داریم؟ مثال کلاس: ۱۴۷ میلیون ردیف سفر.»</li>
+<li><strong>Velocity (سرعت):</strong> «داده با چه سرعتی می‌رسد و چقدر زود باید پردازش شود؟ مثال: رویدادهای زندهٔ سفر.»</li>
+<li><strong>Variety (تنوع):</strong> «چه شکل‌ها و منبع‌هایی داریم؟ مثال: جدول سفر، موقعیت GPS و متن.»</li>
+</ul>
+<p>جملهٔ پایین: «این سه بُعد چالش‌های داده حجیم را توصیف می‌کنند؛ حد عددی ثابت ندارند. انتخاب ابزار به نیاز پردازش و منابع هم بستگی دارد» و لینک «راهنمای ابعاد داده حجیم · IBM ↗» دارد (اسلاید ۳).</p>
+<p>اسلاید ۴ «سه نقش را از هم جدا کنیم» با زیرعنوان «ذخیره داده، ساخت جدول و اجرای کوئری» سه نقش را جدا می‌کند (اسلاید ۴):</p>
+<ul>
+<li><strong>فرمت فایل:</strong> «Parquet: داده داخل یک فایل چطور ذخیره شود؟»</li>
+<li><strong>موتور کوئری:</strong> «DuckDB: شرط، اتصال و گروه‌بندی؛ چطور اجرا شود؟»</li>
+<li><strong>فرمت جدول:</strong> «Iceberg و Delta: کدام فایل‌ها و تغییرها عضو یک جدول‌اند؟»</li>
+</ul>
+<p>جملهٔ پایین: «امروز با فایل و موتور کار می‌کنیم» (اسلاید ۴).</p>
+<p>اسلاید ۵ «ETL یا ELT؟» با زیرعنوان «فرق اصلی، ترتیب و محل تبدیل داده است» دو زنجیره را می‌دهد (اسلاید ۵):</p>
+<ul>
+<li><strong>ETL:</strong> خواندن از منبع ← تبدیل بیرون مقصد ← بارگذاری در مقصد.</li>
+<li><strong>ELT:</strong> خواندن از منبع ← بارگذاری در مقصد ← تبدیل داخل مقصد.</li>
+</ul>
+<p>این اسلاید لینک «راهنمای رسمی ↗» دارد (اسلاید ۵).</p>
+<h3 id="etl-001-code-csv-xlsx-parquet">اسلایدهای ۶–۸: یک ETL کوچک؛ مقدار 001 در ستون code؛ نوع داده در CSV، XLSX و Parquet (سلول‌های ۵–۱۰)<a class="headerlink" href="#etl-001-code-csv-xlsx-parquet" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۶ «یک ETL کوچک، با داده آشنا» با زنجیرهٔ «خواندن ← تبدیل ← ذخیره» سه گام را می‌دهد (اسلاید ۶):</p>
+<ul>
+<li><strong>Extract:</strong> «CSV سرشماری را می‌خوانیم.»</li>
+<li><strong>Transform:</strong> «ستون‌های لازم و نوع مناسب را انتخاب می‌کنیم.»</li>
+<li><strong>Load:</strong> «Parquet را می‌نویسیم و دوباره می‌خوانیم.»</li>
+</ul>
+<p>جملهٔ پایین: «مقدار نامشخص را صفر نمی‌کنیم. تعداد ردیف، مقدار نامشخص و مجموع جمعیت را بررسی می‌کنیم» (اسلاید ۶). سلول ۵ (متنی) همین را می‌گوید: خواندن CSV سرشماری، انتخاب ستون‌ها و تعیین نوع صحیح، نوشتن Parquet و بازخوانی؛ «مقدارهای ناموجود نگه داشته می‌شوند» و شمارش ردیف‌ها، مقدارهای ناموجود و مجموع جمعیت بررسی می‌شود (سلول ۵). سلول ۶ این ETL را اجرا می‌کند:</p>
+<pre><code class="language-python">etl_input = pd.read_csv(DATA / 'census_activity.csv')
+etl_result = etl_input[['county_id', 'county_name', 'settlement', 'gender',
+                        'age_group', 'p_active_emp', 'p_active_unemp']].copy()
+for column in ['p_active_emp', 'p_active_unemp']:
+    etl_result[column] = etl_result[column].astype('Int64')
+etl_path = OUTPUT / 'census_etl.parquet'
+etl_result.to_parquet(etl_path, index=False)
+etl_restored = pd.read_parquet(etl_path)
+display(etl_restored.head())
+display(etl_restored.dtypes.to_frame('type'))
+</code></pre>
+<p>خروجی پنج ردیف نخست (شهرستان اهر، شهري، مرد) و نوع ستون‌ها را نشان می‌دهد؛ <code>p_active_emp</code> و <code>p_active_unemp</code> از نوع <code>Int64</code> و بقیه <code>int64</code> یا <code>object</code> هستند (سلول ۶).</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+در سلول ۶ از <code>Int64</code> (با I بزرگ) استفاده شده که نوع صحیحِ قابل‌نال در pandas است؛ همین باعث می‌شود مقدارهای ناموجود CSV (مثل NA) به‌جای تبدیل اجباری به صفر یا float، به‌صورت مقدار ناموجود در ستون صحیح باقی بمانند.</p>
+</blockquote>
+<p>اسلاید ۷ «مقدار 001 در ستون code» یک مثال جدا است: «نام ستون و مقدارهای آن را اول ببینیم.» ستون <code>code</code> با مقدارهای یکتای «001, 002» نشان داده می‌شود و پرسش می‌شود: «اگر این ستون در CSV نوشته شود، خواندن پیش‌فرض چه اثری روی صفرهای اول دارد؟» پاسخ پایین اسلاید: «با dtype صریح، شناسه را متن می‌خوانیم و صفر اول حفظ می‌شود» (اسلاید ۷). سلول ۷ (متنی) تأکید می‌کند این جدول کوچک «مثالی جداگانه است و ستون تاکسی نیست» (سلول ۷). سلول ۸ جدول را می‌سازد و مقدارهای یکتا را چاپ می‌کند:</p>
+<pre><code class="language-python">id_example = pd.DataFrame({'code': ['001', '002']})
+
+print('Column: code')
+display(id_example)
+print('Unique values:', id_example['code'].unique())
+</code></pre>
+<p>خروجی: جدول دو ردیفی با مقادیر <code>001</code> و <code>002</code> و <code>Unique values: ['001' '002']</code> (سلول ۸).</p>
+<p>اسلاید ۸ «مقدار داده و نوع آن چطور ذخیره می‌شوند؟» با مثال «ستون code مقدارهای متنی 001 و 002 دارد» سه فرمت را مقایسه می‌کند (اسلاید ۸):</p>
+<ul>
+<li><strong>CSV:</strong> «مقدارها را به‌شکل متن ذخیره می‌کند؛ نوع ستون را ذخیره نمی‌کند. خواننده ممکن است 001 را عدد 1 فرض کند. برای حفظ شناسه، نوع ستون را صریح تعیین می‌کنیم.»</li>
+<li><strong>XLSX:</strong> «نوع بعضی سلول‌ها، مثل متن و عدد، را ذخیره می‌کند. در یک ستون می‌توان هم متن داشت هم عدد؛ نوع سلول با تعریف نوع کل ستون فرق دارد.»</li>
+<li><strong>Parquet:</strong> «مقدارها و نوع ستون‌ها را ذخیره می‌کند. اگر code را به‌صورت متن بنویسیم، فایل هم آن را متن معرفی می‌کند؛ 001 می‌تواند با صفر اول حفظ شود.»</li>
+</ul>
+<p>جملهٔ پایین: «برای CSV، نوع را هنگام خواندن مشخص می‌کنیم. برای Parquet، نوع از فایل خوانده می‌شود. نتیجه را در هر دو حالت بررسی می‌کنیم» (اسلاید ۸). سلول ۹ (متنی) همین نکته‌ها را می‌گوید: «CSV طرح ستون‌ها را ذخیره نمی‌کند؛ متن 001 باید صفرهای اولش حفظ شود. Parquet نوع ستون‌ها را ذخیره می‌کند و خواننده می‌تواند از metadata برای بازگرداندن نوع‌های pandas هم استفاده کند. XLSX نوع بعضی سلول‌ها را ذخیره می‌کند که طرح ستون نیست» و دو منبع (انواع Parquet و انواع سلول XLSX) لینک شده‌اند (سلول ۹). سلول ۱۰ آزمایش می‌کند:</p>
+<pre><code class="language-python">typed_example = pd.DataFrame({
+    'code': pd.Series(['001', '002'], dtype='string'),
+    'count': pd.Series([1, None], dtype='Int64'),
+    'date': pd.to_datetime(['2024-01-01', '2024-01-02'])
+})
+typed_example.to_csv(OUTPUT / 'types_example.csv', index=False)
+typed_example.to_parquet(OUTPUT / 'types_example.parquet', index=False)
+csv_inferred = pd.read_csv(OUTPUT / 'types_example.csv')
+parquet_restored = pd.read_parquet(OUTPUT / 'types_example.parquet')
+display(pd.DataFrame({
+    'original': typed_example.dtypes.astype(str),
+    'CSV_inferred': csv_inferred.dtypes.astype(str),
+    'Parquet_restored': parquet_restored.dtypes.astype(str)
+}))
+display(csv_inferred)
+csv_explicit = pd.read_csv(OUTPUT / 'types_example.csv',
+    dtype={'code': 'string', 'count': 'Int64'}, parse_dates=['date'])
+</code></pre>
+<p>خروجی جدول مقایسهٔ نوع‌ها است:</p>
+<pre><code>             original CSV_inferred Parquet_restored
+code           string        int64           string
+count           Int64      float64            Int64
+date   datetime64[ns]       object   datetime64[ns]
+</code></pre>
+<p>و نمایش <code>csv_inferred</code> نشان می‌دهد در خواندن پیش‌فرض CSV، مقدار <code>code</code> به عدد تبدیل شده (۱ و ۲ به‌جای 001 و 002)، <code>count</code> به <code>float64</code> با NaN تبدیل شده و ستون تاریخ به متن (<code>object</code>) تبدیل شده است (سلول ۱۰). بازخوانی از Parquet همهٔ نوع‌ها را درست برگردانده است (سلول ۱۰).</p>
+<h3 id="_4">اسلایدهای ۹–۱۰: همان داده، چهار حجم؛ فشرده‌سازی فقط یک بخش ماجراست (سلول ۱۲)<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۹ «همان داده، چهار حجم» با زیرعنوان «سرشماری آشنا را با تنظیم‌های یکسان ذخیره کردیم» چهار اندازه را می‌دهد (اسلاید ۹):</p>
+<table>
+<thead>
+<tr>
+<th>فرمت</th>
+<th>حجم</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td>1,671,227 B</td>
+</tr>
+<tr>
+<td>Parquet بدون codec</td>
+<td>332,331 B</td>
+</tr>
+<tr>
+<td>Snappy</td>
+<td>255,292 B</td>
+</tr>
+<tr>
+<td>Zstd</td>
+<td>204,255 B</td>
+</tr>
+</tbody>
+</table>
+<p>جملهٔ پایین: «مقدارها و مجموع گروه‌ها برابر ماندند. اندازه فایل به داده و تنظیم نوشتن وابسته است» (اسلاید ۹).</p>
+<p>اسلاید ۱۰ «فشرده‌سازی فقط یک بخش ماجراست» با زیرعنوان «Parquet داده را ستونی ذخیره می‌کند» سه مفهوم را می‌دهد (اسلاید ۱۰):</p>
+<ul>
+<li><strong>Codec:</strong> «Snappy و Zstd حجم داده کدگذاری‌شده را کمتر می‌کنند.»</li>
+<li><strong>گروه ردیف:</strong> «فایل به بخش‌هایی تقسیم می‌شود که ستون‌ها و آمار خودشان را دارند.»</li>
+<li><strong>ستون‌های مشابه:</strong> «مقدارهای یک ستون کنار هم قرار می‌گیرند؛ کدگذاری مؤثرتر می‌شود.»</li>
+</ul>
+<p>جملهٔ پایین: «Parquet بدون codec هم کدگذاری داخلی دارد» (اسلاید ۱۰).</p>
+<p>سلول ۱۱ (متنی) نکتهٔ دادهٔ سرشماری را می‌گوید: «هر ردیف یک گروه جمعیتی است، نه یک نفر»؛ همان جدول با بدون-codec، Snappy و Zstd نوشته می‌شود، تنظیم گروه ردیف ثابت نگه داشته می‌شود، هر فایل دوباره خوانده می‌شود و مقدارها و مجموع گروه‌ها بررسی می‌شوند؛ «Parquet بدون codec هم می‌تواند از کدگذاری داخلی استفاده کند» (سلول ۱۱). سلول ۱۲ اجرا می‌شود:</p>
+<pre><code class="language-python">census_path = DATA / 'census_activity.csv'
+census = pd.read_csv(census_path)
+compression_rows = [{'format': 'CSV', 'codec': 'none', 'bytes': census_path.stat().st_size}]
+for label, codec in [('uncompressed', None), ('snappy', 'snappy'), ('zstd', 'zstd')]:
+    path = OUTPUT / f'census_{label}.parquet'
+    census.to_parquet(path, index=False, compression=codec, row_group_size=25000)
+    restored_census = pd.read_parquet(path)
+    pd.testing.assert_frame_equal(census, restored_census)
+    population_columns = ['p_active_emp', 'p_active_unemp']
+    before = census.groupby(['settlement', 'gender'])[population_columns].sum(min_count=1)
+    after = restored_census.groupby(['settlement', 'gender'])[population_columns].sum(min_count=1)
+    compression_rows.append({'format': 'Parquet', 'codec': label, 'bytes': path.stat().st_size})
+compression_table = pd.DataFrame(compression_rows)
+compression_table['relative_to_csv'] = compression_table['bytes'] / census_path.stat().st_size
+display(compression_table)
+display(after)
+compression_table.to_csv(OUTPUT / 'compression_sizes.csv', index=False)
+</code></pre>
+<p>خروجی جدول حجم‌ها با نسبت به CSV است:</p>
+<pre><code>    format         codec    bytes  relative_to_csv
+0      CSV          none  1671227         1.000000
+1  Parquet  uncompressed   332331         0.198854
+2  Parquet        snappy   255292         0.152757
+3  Parquet          zstd   204255         0.122219
+</code></pre>
+<p>و جدول مجموع جمعیت هر گروه (مثلاً <code>p_active_emp</code> برای «شهري/مرد» برابر 13952405.0 و برای «روستايي/زن» برابر 761705.0) که قبل و بعد از نوشتن برابر است؛ برابری کامل دو جدول هم با <code>assert_frame_equal</code> بررسی شده است (سلول ۱۲).</p>
+<h3 id="_5">اسلایدهای ۱۱–۱۲: کدگذاری قبل از فشرده‌سازی؛ سه مثال<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۱ «کدگذاری قبل از فشرده‌سازی» با زیرعنوان «مقدارهای تکراری را با نمایش کوتاه‌تری نگه داریم» سه مفهوم را به‌ترتیب اجرا معرفی می‌کند (اسلاید ۱۱):</p>
+<ul>
+<li><strong>Dictionary:</strong> «yellow و green را در یک فرهنگ کوچک نگه دار؛ برای مقدارها کد ذخیره کن.»</li>
+<li><strong>Run-length:</strong> «تکرار پشت‌سرهم یک مقدار را با مقدار و تعداد تکرار نمایش بده.»</li>
+<li><strong>Codec:</strong> «Snappy یا Zstd روی داده کدگذاری‌شده کار می‌کند.»</li>
+</ul>
+<p>جملهٔ پایین: «این تصویر ساده‌شده است. روش واقعی به نوع ستون، مقدارها و تنظیم نویسنده بستگی دارد» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۱۱).</p>
+<p>اسلاید ۱۲ «سه مثال: کدگذاری و فشرده‌سازی» با زیرعنوان «مقدار را کوتاه نمایش بده؛ الگوی بایت‌ها را هم کوتاه ذخیره کن» سه نمونه می‌دهد (اسلاید ۱۲):</p>
+<ul>
+<li><strong>Dictionary encoding:</strong> ورودی «yellow, green, yellow» با فرهنگ «0 = yellow» و «1 = green» به «0, 1, 0» تبدیل می‌شود؛ «مقدار بلند، با کد کوتاه جایگزین می‌شود.»</li>
+<li><strong>Run-length encoding:</strong> ورودی «A A A A B B» به «A × 4» و «B × 2» تبدیل می‌شود؛ «مقدار + تعداد تکرار آن را ذخیره کن.»</li>
+<li><strong>Repeated byte pattern:</strong> ورودی «ABCABCABCABC» به «ABC + copy earlier ABC three more times» تبدیل می‌شود؛ «فشرده‌ساز می‌تواند به رشته قبلی ارجاع بدهد.»</li>
+</ul>
+<p>جملهٔ پایین: «دو مثال اول، کدگذاری‌اند. مثال سوم، بخشی از ایده فشرده‌سازهایی مثل Zstd و Snappy است؛ Zstd روش‌های دیگری هم دارد. این نمایش‌ها ساده‌شده‌اند» (اسلاید ۱۲).</p>
+<h3 id="projection">اسلایدهای ۱۳–۱۴: کدام بخش سرعت را بهتر می‌کند؛ Projection (سلول‌های ۱۳–۱۴)<a class="headerlink" href="#projection" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۳ «کدام بخش سرعت را بهتر می‌کند؟» با زیرعنوان «کم‌خواندن و سریع‌پردازش‌کردن، دو کار جدا هستند» سه عامل را جدا می‌کند (اسلاید ۱۳):</p>
+<ul>
+<li><strong>ساختار Parquet:</strong> «ستون لازم و گروه ردیف مناسب را بخوانیم.»</li>
+<li><strong>کدگذاری و codec:</strong> «ممکن است حجم انتقال کمتر شود؛ بازکردن فشرده‌سازی هم هزینه دارد.»</li>
+<li><strong>موتور اجرا:</strong> «بسته‌های مقدار را پردازش کند و از چند هسته استفاده کند.»</li>
+</ul>
+<p>جملهٔ پایین: «Parquet همیشه سریع‌تر یا کوچک‌تر نیست. داده، کوئری، دیسک و تنظیم‌ها را باید بسنجیم» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۱۳).</p>
+<p>اسلاید ۱۴ «برای AVG کدام ستون لازم است؟» با زیرعنوان «برای میانگین کرایه، ستون کرایه را می‌خواهیم» سه ستون را نشان می‌دهد: <code>fare_amount</code> (AVG — لازم)، <code>passenger_count</code> (لازم نیست) و <code>payment_type</code> (لازم نیست)؛ جملهٔ پایین: «انتخاب ستون یا Projection می‌تواند خواندن ستون‌های اضافه را حذف کند» (اسلاید ۱۴).</p>
+<p>سلول ۱۳ (متنی) می‌گوید از نمونهٔ کوچک سه ستون خوانده می‌شود و مقدارها و نوع‌ها بررسی می‌شوند (سلول ۱۳). سلول ۱۴ اجرا می‌کند:</p>
+<pre><code class="language-python">small = pd.read_parquet(DATA / 'trips_sample.parquet',
+    columns=['tpep_pickup_datetime', 'trip_distance', 'fare_amount'])
+display(small.head())
+display(small.dtypes.to_frame('type'))
+for name in ['trips_sample.csv', 'trips_sample.parquet']:
+    print(name, (DATA / name).stat().st_size, 'bytes')
+print('Sample rows:', len(small))
+</code></pre>
+<p>خروجی: پنج ردیف نخست سه ستون، نوع‌ها (<code>datetime64[us]</code> و دو <code>float64</code>)، اندازهٔ دو فایل و شمارش ردیف‌ها (سلول ۱۴):</p>
+<pre><code>trips_sample.csv 6863563 bytes
+trips_sample.parquet 2184430 bytes
+Sample rows: 100000
+</code></pre>
+<h3 id="union_by_name">اسلایدهای ۱۵–۱۹: دادهٔ تاکسی، پارتیشن پوشه‌ای، محاسبهٔ برداری، اتصال و union_by_name (سلول‌های ۱۵–۱۷)<a class="headerlink" href="#union_by_name" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۱۵ «حالا بریم سراغ تاکسی‌ها» با زیرعنوان «داده محلی؛ سال‌های ۲۰۲۰ تا ۲۰۲۴؛ تاکسی زرد و سبز» ساختار «پارتیشن پوشه‌ای» را نشان می‌دهد: پوشهٔ <code>trips/</code> با زیرپوشه‌های <code>year=2023/</code>، <code>cap_type=yellow/</code>، <code>cap_type=green/</code>، <code>year=2024/</code> و <code>cap_type=yellow/</code> و <code>cap_type=green/</code>؛ «نام پوشه‌ها مشخص می‌کند هر فایل به کدام سال و نوع تاکسی مربوط است.» جملهٔ پایین: «نام cap_type در همین داده استفاده شده؛ در کوئری هم همین نام را نگه می‌داریم» (اسلاید ۱۵).</p>
+<p>اسلاید ۱۶ «محاسبهٔ برداری یعنی چه؟» با زیرعنوان «به‌جای یک مقدار در هر گام، یک بسته مقدار را پردازش کنیم» دو حالت را مقایسه می‌کند (اسلاید ۱۶):</p>
+<ul>
+<li><strong>یک‌به‌یک:</strong> شرط روی هر مقدار جداگانه (مقدار ۱، مقدار ۲، مقدار ۳).</li>
+<li><strong>بسته‌ای:</strong> بستهٔ [۱۵، ۸، ۰، ۱۲] با شرط «بزرگ‌تر از صفر» به بستهٔ [۱۵، ۸، ۱۲] تبدیل می‌شود.</li>
+</ul>
+<p>جملهٔ پایین: «DuckDB اجرای vectorized دارد. این مدل هزینه تکراری پردازش را کم می‌کند؛ ربطی به کوچک‌کردن فایل ندارد» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۱۶).</p>
+<p>اسلاید ۱۷ «برداری، چند هسته‌ای، توزیع‌شده» با زیرعنوان «سه مفهوم متفاوت که می‌توانند کنار هم باشند» سه سطح را جدا می‌کند (اسلاید ۱۷):</p>
+<ul>
+<li><strong>Vectorized:</strong> «یک بسته مقدار در هر گام پردازش می‌شود.»</li>
+<li><strong>Parallel:</strong> «چند کار هم‌زمان روی چند هسته انجام می‌شود.»</li>
+<li><strong>Distributed:</strong> «کار بین چند فرایند یا دستگاه تقسیم می‌شود.»</li>
+</ul>
+<p>جملهٔ پایین: «برای داده حجیم، اول راه‌حل یک دستگاه را بررسی می‌کنیم» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۱۷).</p>
+<p>اسلاید ۱۸ «اتصال موقت یا پایگاه داده فایل؟» با زیرعنوان «داده محاسبه‌شده با فایل‌های بیرونی فرق دارد» سه حالت را مقایسه می‌کند (اسلاید ۱۸):</p>
+<ul>
+<li><strong>حافظه:</strong> <code>duckdb.connect()</code> — «جدول‌های ساخته‌شده در این اتصال، پایگاه داده ماندگار ندارند.»</li>
+<li><strong>فایل پایگاه داده:</strong> <code>duckdb.connect("analysis.duckdb")</code> — «جدول‌ها می‌توانند در فایل پایگاه داده بمانند.»</li>
+<li><strong>Parquet بیرونی:</strong> «view روی Parquet، فایل را داخل پایگاه داده کپی نمی‌کند؛ مسیر فایل باید قابل دسترسی باشد.»</li>
+</ul>
+<p>این اسلاید لینک «راهنمای DuckDB ↗» دارد (اسلاید ۱۸).</p>
+<p>اسلاید ۱۹ «چند فایل، ستون‌های متفاوت» با زیرعنوان «ستون‌ها را با نامشان کنار هم بگذاریم» سه نکته دربارهٔ <code>union_by_name=True</code> می‌دهد (اسلاید ۱۹):</p>
+<ul>
+<li><strong>تطبیق نام:</strong> «ستون‌ها با نامشان تطبیق داده می‌شوند، نه فقط ترتیبشان.»</li>
+<li><strong>ستون ناموجود:</strong> «اگر ستونی در یک فایل نباشد، مقدار آن برای آن ردیف‌ها NULL است.»</li>
+<li><strong>بررسی لازم:</strong> «نوع‌ها و معنی ستون باید سازگار باشند. این گزینه، پاکسازی مقدارها نیست.»</li>
+</ul>
+<p>این اسلاید لینک «راهنمای DuckDB ↗» دارد (اسلاید ۱۹).</p>
+<p>در نوت‌بوک، سلول ۱۵ (متنی) همین نکته‌ها را می‌گوید: <code>year</code> و <code>cap_type</code> از نام پوشه‌ها می‌آیند؛ view فقط به کوئری نام می‌دهد و ردیف‌ها را به Pandas کپی نمی‌کند؛ «شمارش گروه‌ها باید به شمارش کل برسد»؛ <code>union_by_name=True</code> ستون‌ها را با نام تطبیق می‌دهد و ستون ناموجود NULL می‌شود و مقدارهای نامعتبر را درست نمی‌کند؛ <code>params=[pattern]</code> مسیر فایل Python را به جای‌نگهدار <code>?</code> در SQL می‌دهد (سلول ۱۵). سلول ۱۶ کوئری مستقیم را اجرا می‌کند (کد در «کدهای جلسه») و خروجی چهارگروهی میانگین کرایه را می‌دهد (سلول ۱۶):</p>
+<pre><code>   year cap_type   avg_fare
+0  2023    green  17.013485
+1  2023   yellow  19.497609
+2  2024    green  17.045766
+3  2024   yellow  18.772972
+</code></pre>
+<p>سلول ۱۷ دوباره view <code>all_trips</code> را می‌سازد، <code>DESCRIBE all_trips</code> را نشان می‌دهد (ستون‌های سفر با نوع TIMESTAMP/BIGINT/DOUBLE به‌علاوهٔ <code>cap_type</code> از نوع VARCHAR و <code>year</code> از نوع BIGINT)، شمارش هر پارتیشن را می‌دهد (چهار گروه 25000 ردیفی) و شمارش کل را چاپ می‌کند: <code>Total rows: 100000</code> (سلول ۱۷).</p>
+<h3 id="sql-explain">اسلایدهای ۲۰–۲۳: SQL روی فایل؛ خلاصه‌سازی؛ EXPLAIN؛ سه راه برای کمتر خواندن (سلول‌های ۱۸–۲۳)<a class="headerlink" href="#sql-explain" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۰ «DuckDB: SQL روی فایل» با زیرعنوان «برای شروع، سرور پایگاه داده لازم نداریم» کد کوئری مستقیم روی فایل‌ها را نشان می‌دهد (کد در بخش «کدهای جلسه»، سلول ۱۶) و پایین اسلاید توضیح می‌دهد: «علامت ? جای مسیر فایل است؛ params=[pattern] مقدار مسیر Python را به SQL می‌دهد. نتیجه کوچک با .df() به Pandas می‌رود» (اسلاید ۲۰).</p>
+<p>اسلاید ۲۱ «۱۴۷ میلیون ردیف ← ۱۰ ردیف» با زیرعنوان «خلاصه را بساز، بعد به Pandas ببر» سه عدد را کنار هم می‌گذارد (اسلاید ۲۱):</p>
+<ul>
+<li><strong>ورودی:</strong> M ۱۴۷٫۷ — «۱۰ فایل، حدود ۳٫۹۳ گیگابایت»</li>
+<li><strong>محاسبه:</strong> AVG — «گروه‌بندی با سال و نوع تاکسی»</li>
+<li><strong>خروجی:</strong> ۱۰ — «یک ردیف برای هر گروه»</li>
+</ul>
+<p>جملهٔ پایین: «حجم فایل با حافظه نتیجه یکی نیست. زمان اجرای همین دستگاه را اندازه می‌گیریم» (اسلاید ۲۱). سلول ۱۸ (متنی) می‌گوید میانگین کرایه با گروه‌بندی سال و نوع تاکسی محاسبه می‌شود؛ «دادهٔ کامل ۱۰ ردیف نتیجه می‌دهد و نمونه چهار گروه»؛ «این خلاصهٔ خام است: کرایه‌های منفی را هم دارد و سال ۲۰۲۴ کامل نیست؛ اندازه ورودی و اندازه نتیجه فرق دارند» (سلول ۱۸). سلول ۱۹ اجرا و زمان‌سنجی می‌کند (کد در «کدهای جلسه») و خروجی نمونه چنین است (سلول ۱۹):</p>
+<pre><code>Input bytes: 2645531 Input rows: 100000
+Result rows: 4 Seconds: 0.006
+</code></pre>
+<p>اسلاید ۲۲ «شرط کجا اجرا می‌شود؟» با زیرعنوان «EXPLAIN برنامه فیزیکی کوئری را نشان می‌دهد» کد EXPLAIN را می‌دهد (کد در ادامهٔ همین بخش) و می‌گوید «در PARQUET_SCAN پیدا کنین»: «File Filters: شرط پوشه»، «Filters: شرط تاریخ» و «Projections: ستون کرایه»؛ خروجی نمونه روی اسلاید «Scanning Files: 1/10» است (اسلاید ۲۲). سلول ۲۰ (متنی) می‌گوید: «EXPLAIN برنامهٔ فیزیکی را نشان می‌دهد و کوئری تحلیل را اجرا نمی‌کند؛ File Filters و Scanning Files و Filters و Projections را مقایسه کنید؛ دادهٔ کامل یکی از ۱۰ فایل و نمونه یکی از چهار فایل را انتخاب می‌کند؛ فیلتر اسکن ثابت نمی‌کند چند گروه ردیف رد شده‌اند» و منبع DuckDB EXPLAIN لینک شده است (سلول ۲۰). سلول ۲۱ دو برنامهٔ فیزیکی را چاپ می‌کند (کد در «کدهای جلسه»)؛ برنامهٔ «بدون فیلتر» به‌طور کامل در خروجی ثبت شده است:</p>
+<pre><code>┌───────────────────────────┐
+│    UNGROUPED_AGGREGATE    │
+│    ────────────────────   │
+│    Aggregates: avg(#0)    │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        fare_amount        │
+│                           │
+│        ~100000 Rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       PARQUET_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        PARQUET_SCAN       │
+│                           │
+│        Projections:       │
+│        fare_amount        │
+│                           │
+│        ~100000 Rows       │
+└───────────────────────────┘
+</code></pre>
+<p>و برنامهٔ «با فیلترهای پارتیشن و تاریخ» در خروجی ادامه دارد (رونوشت خروجی در این‌جا قطع شده است)؛ متن برنامهٔ فیلترشده در فایل <code>physical_plan_pushdown.txt</code> ذخیره می‌شود و طبق کد، در حالت نمونه فایل موردانتظار «1/4» است (سلول ۲۱).</p>
+<p>اسلاید ۲۳ «سه راه برای کمتر خواندن» با زیرعنوان «فایل، گروه ردیف و ستون سه سطح مختلف‌اند» سه سطح را می‌دهد (اسلاید ۲۳):</p>
+<ul>
+<li><strong>فایل:</strong> «شرط year و cap_type فایل‌های دیگر را کنار می‌گذارد.»</li>
+<li><strong>گروه ردیف:</strong> «آمار فایل گاهی نشان می‌دهد یک بخش با شرط تاریخ سازگار نیست.»</li>
+<li><strong>ستون:</strong> «برای AVG فقط ستون‌های لازم وارد مرحله خواندن می‌شوند.»</li>
+</ul>
+<p>جملهٔ پایین: «دیدن Filters در برنامه، تعداد واقعی گروه‌های کنارگذاشته‌شده را ثابت نمی‌کند» (اسلاید ۲۳). سلول ۲۲ (متنی) همین سه سطح را تکرار می‌کند و می‌گوید نتیجه با اسکن مستقیم همان فایل‌ها مقایسه شود و «مقدارهای علامت‌دار با ~ در برنامه، تخمین‌اند» (سلول ۲۲). سلول ۲۳ فیلتر پارتیشن را اجرا و با اسکن مستقیم مقایسه می‌کند (کد در «کدهای جلسه»)؛ در برنامهٔ فیزیکی چاپ‌شده، <code>PARQUET_SCAN</code> با «File Filters: (year = 2024)(cap_type = 'yellow')» و «Projections: fare_amount» دیده می‌شود و خروجی مقایسه چنین است (سلول ۲۳):</p>
+<pre><code>    rows   fare_sum
+0  25000  469324.31
+---
+Total files: 4
+Files selected by the filter: 1
+</code></pre>
+<h3 id="_6">اسلایدهای ۲۴–۲۸: مرتب‌سازی و آمار گروه ردیف؛ انتخاب پارتیشن؛ اندازه‌ها؛ چک‌لیست (سلول‌های ۲۶–۲۹)<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۴ «مرتب‌سازی چه کمکی به آمار می‌کند؟» با زیرعنوان «مثال فرضی: شرط روی تاریخ ۱۵ ژانویه» دو حالت را مقایسه می‌کند (اسلاید ۲۴):</p>
+<ul>
+<li><strong>مرتب‌شده:</strong> گروه A روز ۱ تا ۱۰، گروه B روز ۱۱ تا ۲۰، گروه C روز ۲۱ تا ۳۱.</li>
+<li><strong>پراکنده:</strong> هر سه گروه روز ۱ تا ۳۱.</li>
+</ul>
+<p>جملهٔ پایین: «در حالت اول، بازه آمار A و C با شرط سازگار نیست. مرتب‌سازی هزینه نوشتن دارد و برای همه فیلترها مفید نیست» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۲۴).</p>
+<p>اسلاید ۲۵ «پارتیشن را از روی کوئری انتخاب کنین» با زیرعنوان «قبل از ساخت پوشه، فیلترهای پرتکرار را پیدا کنین» سه معیار می‌دهد (اسلاید ۲۵):</p>
+<ul>
+<li><strong>تاریخ:</strong> «اگر بیشتر کوئری‌ها یک ماه را می‌خواهند، ماه می‌تواند گزینه شروع باشد.»</li>
+<li><strong>تعداد مقدار:</strong> «نوع تاکسی دو مقدار دارد. شناسه سفر میلیون‌ها مقدار دارد.»</li>
+<li><strong>حجم هر بخش:</strong> «داده کم روزانه ممکن است ماهانه بهتر باشد؛ داده زیاد ممکن است روزانه بهتر باشد.»</li>
+</ul>
+<p>جملهٔ پایین: «در همین داده، year + cap_type داریم. این چیدمان برای تمرین مفید است؛ بهترین طرح هر کاربرد نیست» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۲۵).</p>
+<p>اسلاید ۲۶ «یک پوشه برای هر شناسه؟» با زیرعنوان «معمولاً انتخاب خوبی برای پارتیشن نیست» سه مشکل را می‌دهد (اسلاید ۲۶):</p>
+<ul>
+<li><strong>پارتیشن زیاد:</strong> «خواندن فهرست فایل‌ها و برنامه‌ریزی کوئری هزینه دارد.»</li>
+<li><strong>فایل کوچک:</strong> «بازکردن هزاران فایل کوچک می‌تواند از خواندن چند فایل مناسب گران‌تر شود.»</li>
+<li><strong>تعداد بیشتر ستون:</strong> «ترکیب چند کلید پارتیشن ممکن است تعداد بخش‌ها را خیلی زیاد کند.»</li>
+</ul>
+<p>جملهٔ پایین: «پارتیشن فقط به کوئری‌های مرتبط کمک می‌کند؛ یک اسکن کامل همچنان داده همه بخش‌ها را لازم دارد» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۲۶).</p>
+<p>اسلاید ۲۷ «اندازه فایل و گروه ردیف» با زیرعنوان «عدد شروع داشته باشین، اما با اندازه‌گیری تصمیم بگیرین» سه نکته می‌دهد (اسلاید ۲۷):</p>
+<ul>
+<li><strong>فایل:</strong> «برای آزمایش، چندصد MB در هر فایل نقطه شروع است؛ قانون ثابت نیست.»</li>
+<li><strong>Row group:</strong> «راهنمای DuckDB، حدود ۱۰۰ هزار تا ۱ میلیون ردیف را پیشنهاد می‌کند.»</li>
+<li><strong>توازن:</strong> «گروه خیلی کوچک: سربار بیشتر. گروه خیلی بزرگ: دانه‌بندی کمتر برای برخی کارها.»</li>
+</ul>
+<p>جملهٔ پایین: «عرض ردیف، فشرده‌سازی، حافظه، موتور و الگوی کوئری مهم‌اند. مقدارها را برای داده خودتان تست کنین» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۲۷).</p>
+<p>اسلاید ۲۸ «چک‌لیست طراحی فایل‌ها» با زیرعنوان «یک روال کوتاه برای شروع» سه گام می‌دهد (اسلاید ۲۸):</p>
+<ul>
+<li><strong>۱ سؤال:</strong> «چه ستون‌ها و بازه‌هایی بیشتر خوانده می‌شوند؟»</li>
+<li><strong>۲ چیدمان:</strong> «پارتیشن کم‌تعداد، فایل مناسب و ترتیب مفید انتخاب کنین.»</li>
+<li><strong>۳ بررسی:</strong> «نتیجه برابر، زمان، حجم و تعداد فایل‌ها را مقایسه کنین.»</li>
+</ul>
+<p>جملهٔ پایین: «اگر فایل‌های کوچک زیاد شدند، compaction یعنی بازنویسی آن‌ها به فایل‌های بزرگ‌تر و مناسب‌تر» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۲۸).</p>
+<p>در نوت‌بوک، سلول ۲۶ (متنی) موضوع «Row-group date ranges» است: «گروه‌هایی پیدا کن که ممکن است سفرهای ۱۵ ژانویه را داشته باشند؛ آمار نامعلوم همچنان نامزد می‌ماند؛ این جدول I/O واقعی را اندازه نمی‌گیرد» (سلول ۲۶). سلول ۲۷ با <code>parquet_metadata(?)</code> بازهٔ min/max زمان شروع سفر (tpep_pickup_datetime) هر گروه ردیف را از فایل‌های <code>year=2024/cap_type=yellow</code> می‌خواند و ستون <code>may_match</code> را می‌سازد (کد در «کدهای جلسه»)؛ خروجی: هر گروه 2048 ردیف است، <code>Total groups: 13</code> و <code>Groups that may match: 13</code> (چون داده مرتب نیست، همهٔ گروه‌ها بازهٔ ژانویه تا مارس را دارند و نامزد می‌مانند) و کوئری روز ۱۵ ژانویه 169 سفر با میانگین کرایهٔ 18.65568 می‌دهد (سلول ۲۷).</p>
+<p>سلول ۲۸ (متنی) موضوع «Sort and compare row groups» است: همان دادهٔ کوچک با زمان شروع سفر مرتب می‌شود، codec و تنظیم گروه ردیف ثابت می‌ماند، گروه‌های نامزد مقایسه و برابری نتیجهٔ کوئری بررسی می‌شود (سلول ۲۸). سلول ۲۹ همان <code>COPY</code> را با <code>ORDER BY tpep_pickup_datetime</code> اجرا می‌کند؛ در جدول گروه‌های مرتب‌شده، بازه‌های زمانی گروه‌ها دیگر هم‌پوشان نیستند (مثلاً گروه 0 از 2024-01-01 00:00:17 تا 2024-01-01 21:56:31) و جدول مقایسه چنین است (سلول ۲۹):</p>
+<pre><code>                  layout  total_groups  groups_that_may_match
+0         Original order            13                     13
+1  Sorted by pickup time            13                      1
+</code></pre>
+<p>نتیجهٔ کوئری روز ۱۵ ژانویه روی فایل مرتب‌شده همان قبلی است: 169 سفر و میانگین 18.65568 — یعنی مرتب‌سازی نتیجه را عوض نکرده اما گروه‌های نامزد را از ۱۳ به ۱ رسانده است (سلول ۲۹).</p>
+<h3 id="_7">اسلایدهای ۲۹–۳۳: نوشتن با پارتیشن؛ بنویس، دوباره بخوان، بررسی کن؛ اسم پوشه کافی نیست؛ نوبت شما؛ حدس ساعت (سلول‌های ۲۴–۲۵ و ۳۰–۳۸)<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۲۹ «Parquet را با پارتیشن بنویسیم» با زیرعنوان «چهار نمونه کوچک ← چهار پوشه سال و نوع تاکسی» کد <code>COPY</code> را نشان می‌دهد (کد در «کدهای جلسه») و پایین اسلاید می‌گوید: «این کد فقط نمونه کوچک را در پوشه خروجی مثال می‌نویسد؛ فایل‌های همان مثال هنگام تکرار قابل بازنویسی‌اند» و لینک «راهنمای DuckDB ↗» دارد (اسلاید ۲۹). سلول ۲۴ (متنی) می‌گوید: «COPY پارکت را مستقیم از DuckDB می‌نویسد؛ PARTITION_BY پوشه‌ها را می‌سازد و COMPRESSION codec فایل را تعیین می‌کند»؛ «این مثال حتی در حالت دادهٔ کامل ۱۰۰٬۰۰۰ ردیف می‌نویسد؛ OVERWRITE_OR_IGNORE اجازهٔ بازنویسی فایل‌های همین پوشهٔ دمو را می‌دهد؛ این مثال append نیست» (سلول ۲۴). سلول ۲۵ اجرا می‌کند و فایل‌های ساخته‌شده را چاپ می‌کند (کد در «کدهای جلسه»):</p>
+<pre><code>Generated files:
+year=2023/cap_type=green/data_0.parquet
+year=2023/cap_type=yellow/data_0.parquet
+year=2024/cap_type=green/data_0.parquet
+year=2024/cap_type=yellow/data_0.parquet
+</code></pre>
+<p>اسلاید ۳۰ «بنویس، دوباره بخوان، بررسی کن» با زیرعنوان «تعداد کل، گروه‌ها و مجموع کرایه را مقایسه کنیم» سه ستون دارد (اسلاید ۳۰):</p>
+<ul>
+<li><strong>پوشه‌ها:</strong> «year=2023 / cap_type=green — برای هر ترکیب سال و نوع، بخش جدا داریم.»</li>
+<li><strong>خواندن:</strong> «hive_partitioning=True — کلیدهای پوشه دوباره به ستون تبدیل می‌شوند.»</li>
+<li><strong>بررسی:</strong> «۱۰۰ هزار ردیف؛ چهار گروه ۲۵ هزار ردیفی. تعداد و مجموع کرایه قبل و بعد باید برابر باشند.»</li>
+</ul>
+<p>جملهٔ پایین: «این مثال کوچک برای دیدن نوشتن است؛ پارتیشن‌های کوچک، توصیه طراحی داده حجیم نیستند» و لینک «راهنمای DuckDB ↗» دارد (اسلاید ۳۰). سلول ۳۰ (متنی) می‌گوید کلیدهای پوشه با <code>hive_partitioning=True</code> خوانده می‌شوند و شمارش کل، شمارش گروه‌ها و مجموع کرایه مقایسه می‌شوند؛ «این بررسی‌ها همهٔ سلول‌ها را مقایسه نمی‌کنند» (سلول ۳۰). سلول ۳۱ view <code>written_trips</code> را می‌سازد و خروجی‌ها را مقایسه می‌کند (کد در «کدهای جلسه»): شمارش کل بعد از نوشتن 100000 است و مجموع کرایهٔ هر گروه با قبل برابر است:</p>
+<pre><code>   year cap_type  row_count   fare_sum
+0  2023    green      25000  425337.12
+1  2023   yellow      25000  487440.22
+2  2024    green      25000  426144.15
+3  2024   yellow      25000  469324.31
+</code></pre>
+<p>اسلاید ۳۱ «اسم پوشه کافی نیست» با زیرعنوان «پوشه ۲۰۲۴ سال کامل نیست؛ بیشتر ژانویه تا مارس است» دو عدد دادهٔ کامل را می‌دهد (اسلاید ۳۱):</p>
+<ul>
+<li><strong>۲٬۹۶۴٬۶۱۷</strong> — «ژانویه، تاکسی زرد» با شرط تاریخ واقعی.</li>
+<li><strong>۲٬۸۷۰٬۰۶۹</strong> — «پس از شرط‌های درس» یعنی «فاصله مثبت، کرایه نامنفی و زمان پایان پس از شروع».</li>
+</ul>
+<p>جملهٔ پایین: «این شرط‌ها برای تحلیل این درس‌اند؛ پاکسازی کامل داده نیستند» (اسلاید ۳۱). سلول ۳۲ (متنی) می‌گوید سفرهای تاکسی زرد از ۱ ژانویه تا قبل از ۱ فوریه انتخاب می‌شوند و زمان واقعی شروع سفر بررسی می‌شود؛ «سالِ پوشه جایگزین فیلتر تاریخ نمی‌شود؛ برای تاکسی زرد از tpep_pickup_datetime استفاده کن» (سلول ۳۲). سلول ۳۳ در حالت نمونه view <code>yellow_input</code> را روی <code>trips_sample.parquet</code> می‌سازد، ماه‌های شروع سفر را می‌شمارد (همه ۱۰۰٬۰۰۰ ردیف با ماه شروع سفر 2024-01-01) و view <code>january_trips</code> را با شرط <code>tpep_pickup_datetime &gt;= TIMESTAMP '2024-01-01'</code> و <code>&lt; TIMESTAMP '2024-02-01'</code> می‌سازد؛ خروجی: <code>Yellow taxi input rows: 100000 January rows: 100000</code> (سلول ۳۳).</p>
+<p>اسلاید ۳۲ «نوبت شما: شرط را تغییر بدین» با زیرعنوان «یک تغییر کوچک، یک توضیح روشن» سه گام تمرین می‌دهد (اسلاید ۳۲):</p>
+<ul>
+<li><strong>۱ اجرا:</strong> «فاصله مثبت و کرایه نامنفی را اعمال کنین.»</li>
+<li><strong>۲ مقایسه:</strong> «تعداد ردیف قبل و بعد را مقایسه کنین.»</li>
+<li><strong>۳ توضیح:</strong> «بگین کدام سفرها حذف شدند و تحلیل چه محدودیتی دارد.»</li>
+</ul>
+<p>سلول ۳۴ (متنی) موضوع «Data quality filters» است: «فاصلهٔ مثبت، کرایهٔ نامنفی و زمان پایان پس از زمان شروع نگه داشته می‌شوند؛ با IS NULL مقدارهای ناموجود بررسی می‌شوند؛ شمارش مشکل‌ها می‌تواند هم‌پوشان باشد و نباید با هم جمع شوند؛ این فیلترها برای تحلیل این درس‌اند و سیاست کامل پاکسازی نیستند» (سلول ۳۴). سلول ۳۵ شمارش شش مشکل را می‌دهد و view <code>suitable_trips</code> را می‌سازد (کد در «کدهای جلسه»)؛ خروجی (سلول ۳۵):</p>
+<pre><code>                      issue  rows
+0          missing_distance     0
+1      nonpositive_distance  1915
+2              missing_fare     0
+3             negative_fare  1451
+4           missing_dropoff     0
+5  dropoff_not_after_pickup    27
+---
+Before filters: 100000 After filters: 96782
+</code></pre>
+<p>(جمع این شمارش‌ها ۳۳۹۳ است اما طبق هشدار خود سلول ۳۴، مشکل‌ها هم‌پوشانند و نباید جمع شوند؛ تعداد واقعی حذف‌شده از ۱۰۰٬۰۰۰ تا ۹۶٬۷۸۲ برابر ۳۲۱۸ ردیف است.)</p>
+<p>سلول ۳۶ (متنی) تمرین ۱ نوت‌بوک است: «Exercise 1: select trips — شمارش سفرهای ژانویه قبل و بعد از فیلترها؛ یک فیلتر و یک محدودیت تحلیل را توضیح دهید» و قید درستی: «شمارش انتخاب‌شده باید مثبت و حداکثر برابر شمارش ژانویه باشد» (سلول ۳۶). سلول ۳۷ (متنی) «Filter result» است: «شمارش انتخاب‌شده را با شمارش ژانویه مقایسه کنید و توضیح دهید چرا فیلتر فاصلهٔ مثبت نتیجه را عوض می‌کند» (سلول ۳۷). سلول ۳۸ پاسخ اجراشده است: قبل از فیلتر 100000 و بعد از دو شرط (فاصلهٔ مثبت و کرایهٔ نامنفی) 96783 ردیف و <code>Rows removed from January: 3218</code> (سلول ۳۸).</p>
+<p>اسلاید ۳۳ «کدام ساعت پرتعدادتر است؟» فقط یک خط دارد: «قبل از اجرای کوئری، در چت یک ساعت را حدس بزنین» (اسلاید ۳۳).</p>
+<h3 id="_8">اسلایدهای ۳۴–۳۷: اسم ناحیه‌ها؛ تمرین پنج ناحیه؛ راستی‌آزمایی؛ تست سرعت منصفانه (سلول‌های ۳۹–۵۰)<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳۴ «به شناسه ناحیه، اسم اضافه کنیم» با زیرعنوان «یک جدول کوچک کنار جدول سفرها» کد LEFT JOIN را نشان می‌دهد و دو نکته می‌دهد (اسلاید ۳۴):</p>
+<ul>
+<li><strong>کلید یکتا:</strong> «LocationID در جدول ناحیه باید یکتا باشد.»</li>
+<li><strong>بدون تطابق:</strong> «سفر با LEFT JOIN باقی می‌ماند؛ نام ناحیه خالی می‌شود.»</li>
+</ul>
+<p>جملهٔ پایین: «تعداد ردیف نباید بی‌دلیل بیشتر شود. شناسه‌های بدون تطابق را گزارش می‌کنیم» (اسلاید ۳۴). سلول ۴۴ (متنی) می‌گوید: «یکتا بودن LocationID بررسی شود؛ left join سفرهای بدون ناحیهٔ متناظر را نگه می‌دارد؛ شمارش ردیف بررسی و شناسه‌های بدون تطابق گزارش شود» (سلول ۴۴). سلول ۴۵ جدول ناحیه‌ها را با <code>register</code> به DuckDB می‌دهد، یک جدول موقت ده‌ردیفی می‌سازد و JOIN می‌زند (کد در «کدهای جلسه»)؛ خروجی JOIN ده ردیف با Borough و Zone نشان می‌دهد (مثلاً 113 → Manhattan / Greenwich Village North؛ 132 → Queens / JFK Airport) و نتیجهٔ شمارش بدون تطابق: <code>Trips without a matching zone: 0</code> (سلول ۴۵).</p>
+<p>اسلاید ۳۵ «نوبت شما: پنج ناحیه پرتعداد» با زیرعنوان «از کوئری به یک خروجی قابل استفاده» سه گام تمرین می‌دهد (اسلاید ۳۵):</p>
+<ul>
+<li><strong>خلاصه:</strong> «تعداد سفر و میانگین کرایه هر ناحیه را بسازین.»</li>
+<li><strong>نمایش:</strong> «پنج ناحیه اول را بر اساس تعداد سفر نشان بدین.»</li>
+<li><strong>ذخیره:</strong> «خلاصه کامل را به Parquet بنویسین و دوباره بخونین.»</li>
+</ul>
+<p>سلول ۴۶ (متنی) تمرین ۴ نوت‌بوک است: «Exercise 4: busiest pickup zones — تعداد سفر و میانگین کرایهٔ هر ناحیهٔ شروع سفر (PULocationID) را بیابید؛ پنج ناحیهٔ اول را نشان دهید؛ خلاصهٔ کامل ناحیه‌ها را به‌صورت Parquet ذخیره و دوباره بخوانید» و قید: «شمارش گروه‌ها باید به suitable_count برسد» (سلول ۴۶). سلول ۴۷ (متنی) «Zone summary and file check» است: «پنج ناحیهٔ اول را نشان دهید؛ همهٔ گروه‌های ناحیه را ذخیره کنید؛ بررسی کنید جدول بعد از خواندن فایل تغییری نکرده است» و توضیح می‌دهد که <code>register</code> در این‌جا اختیاری است: «DuckDB می‌تواند DataFrame پانداس را به نام متغیر پایتونی‌اش بخواند که replacement scan نامیده می‌شود؛ register به اتصال یک نام صریح می‌دهد و جدولی روی دیسک ذخیره نمی‌کند» و لینک راهنمای DuckDB دارد (سلول ۴۷). سلول ۴۸ کوئری ناحیه‌ها را اجرا، خلاصه را در <code>zone_summary.parquet</code> ذخیره و دوباره می‌خواند، نام ناحیه‌ها را JOIN می‌زند و برنامهٔ فیزیکی را با EXPLAIN چاپ می‌کند (کد در «کدهای جلسه»)؛ خروجی پنج ناحیهٔ نخست (سلول ۴۸):</p>
+<pre><code>   pickup_zone_id                          Zone  trip_count  mean_fare_usd
+0             132                   JFK Airport        6701      63.793629
+1             161                Midtown Center        4394      17.396484
+2             237         Upper East Side South        3997      12.423445
+3             186  Penn Station/Madison Sq West        3855      16.547689
+4             236         Upper East Side North        3717      12.740872
+</code></pre>
+<p>ده ردیف نخست <code>zone_names</code> تا «239 / Upper West Side South» ادامه دارد و برنامهٔ EXPLAIN چاپ‌شده PROJECTION با حدود ~2000 Rows و ORDER_BY با <code>count_star() DESC</code> را نشان می‌دهد (رونوشت خروجی در این‌جا قطع شده است) (سلول ۴۸).</p>
+<p>اسلاید ۳۶ «از کجا بدانیم نتیجه درست است؟» با زیرعنوان «نتیجه را با منطق سؤال و داده ورودی بسنجیم» سه پرسش راستی‌آزمایی می‌دهد (اسلاید ۳۶):</p>
+<ul>
+<li><strong>گروه‌بندی:</strong> «جمع تعداد سفرها در همه ساعت‌ها = تعداد سفرهای انتخاب‌شده.»</li>
+<li><strong>اتصال جدول‌ها:</strong> «آیا JOIN تعداد سفرها را زیاد کرده؟ کدام کد منطقه نام ندارد؟»</li>
+<li><strong>محدوده تحلیل:</strong> «آیا نتیجه فقط ماه و نوع تاکسی موردنظر را پوشش می‌دهد؟»</li>
+</ul>
+<p>جملهٔ پایین: «قبل از تفسیر نمودار، تعداد سفرها و محدوده تاریخ را بررسی کنیم» (اسلاید ۳۶). در نوت‌بوک، سلول ۳۹ (متنی) می‌گوید «از سفرهای انتخاب‌شده، جدول‌های نتیجهٔ کوچک ساخته می‌شود» (سلول ۳۹). سلول ۴۰ (متنی) «Hourly trip summary» می‌گوید: «با EXTRACT سفرها بر اساس ساعت شروع سفر گروه‌بندی می‌شوند؛ فقط نتیجهٔ کوچک به Pandas منتقل می‌شود؛ جمع trip_count باید برابر suitable_count باشد» (سلول ۴۰). سلول ۴۱ کوئری ساعتی را اجرا و نتیجه را در <code>hourly_summary.parquet</code> ذخیره می‌کند؛ جدول ساعتی از ساعت 0 با 4351 سفر (میانگین 19.802082) و ساعت 5 با 1086 سفر (میانگین 27.304650) تا ساعت 17 با 7051 سفر (میانگین 20.587078) ادامه دارد و پنج ساعت پرتعداد چنین‌اند (سلول ۴۱):</p>
+<pre><code>    pickup_hour  trip_count  mean_fare_usd
+17           17        7051      20.587078
+16           16        6943      21.518270
+15           15        6925      21.682531
+14           14        6653      21.062424
+13           13        6191      20.894718
+</code></pre>
+<p>سلول ۴۲ (متنی) «Plot the hourly result» می‌گوید: «شمارش‌های نمونه، شمارش تمام ماه نیست؛ کرایه سود راننده نیست» (سلول ۴۲). سلول ۴۳ نمودار ستونی ساعتی را رسم و در <code>hourly_trips_sample.png</code> (با dpi=150) ذخیره می‌کند و پرتعدادترین ساعت را نمایش می‌دهد: ساعت 17 با 7051 سفر و میانگین کرایهٔ 20.587078 (خروجی تصویری: Figure با 1 Axes) (سلول ۴۳).</p>
+<p>اسلاید ۳۷ «یک تست سرعت منصفانه» با زیرعنوان «اول برابری نتیجه؛ بعد مقایسه زمان» سه شرط می‌دهد (اسلاید ۳۷):</p>
+<ul>
+<li><strong>ورودی و خروجی برابر:</strong> «همان بازه، ستون‌ها و شرط‌ها. خروجی را هم مقایسه کنین.»</li>
+<li><strong>شرایط اجرا:</strong> «نسخه، دستگاه، حافظه، محل فایل و اجرای اول یا تکراری را ثبت کنین.»</li>
+<li><strong>چند بار اندازه‌گیری:</strong> «یک اجرا ممکن است گمراه‌کننده باشد. میانه چند اجرا را گزارش کنین.»</li>
+</ul>
+<p>جملهٔ پایین: «EXPLAIN برنامه را نشان می‌دهد. EXPLAIN ANALYZE کوئری را اجرا می‌کند و اطلاعات اجرای آن را می‌دهد» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۳۷). سلول ۴۹ (متنی) «Compare CSV and Parquet» می‌گوید: «همان ستون‌ها، نوع‌ها، فیلترها و نتیجه؛ برابری نتیجه بررسی شود؛ هر کوئری چند بار اجرا و میانهٔ زمان‌ها مقایسه شود؛ این اجراها با کش گرم روی همین کامپیوتر بوده‌اند» (سلول ۴۹). سلول ۵۰ دو view هم‌ارز روی Parquet و CSV می‌سازد (CSV با تعیین صریح نوع ستون‌ها)، برابری نتیجه را با <code>assert_frame_equal</code> بررسی می‌کند و شش اجرای متناوب زمان می‌گیرد (کد در «کدهای جلسه»)؛ خروجی (سلول ۵۰):</p>
+<pre><code>Median time in seconds: {'sample_parquet': 0.0030893419752828777, 'sample_csv': 0.020692645979579538}
+</code></pre>
+<h3 id="warehouse-lake-lakehouse-metadata">اسلایدهای ۳۸–۴۰: Warehouse، Lake و Lakehouse؛ فرمت جدول؛ Metadata<a class="headerlink" href="#warehouse-lake-lakehouse-metadata" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۳۸ «Warehouse، Lake و Lakehouse» با زیرعنوان «وقتی داده و مصرف‌کننده بیشتر می‌شوند، چه ساختاری لازم داریم؟» سه معماری را معرفی می‌کند (اسلاید ۳۸):</p>
+<ul>
+<li><strong>Data warehouse:</strong> «داده در جدول‌های مدیریت‌شده برای SQL، گزارش و تحلیل سازمانی.»</li>
+<li><strong>Data lake:</strong> «نگهداری فایل‌ها و داده‌های متنوع در یک لایه ذخیره مشترک.»</li>
+<li><strong>Lakehouse:</strong> «افزودن مدیریت جدول و قابلیت‌های تحلیلی روی ذخیره‌سازی lake.»</li>
+</ul>
+<p>جملهٔ پایین: «این روند یک مدل آموزشی است. سیستم‌های واقعی می‌توانند ترکیبی از این طرح‌ها باشند» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۳۸).</p>
+<p>اسلاید ۳۹ «فرمت جدول: مدیریت فایل‌ها و تغییرها» با زیرعنوان «فایل‌ها، نسخه‌ها و تغییرهای امن؛ با پشتیبانی موتور سازگار» سه لایهٔ «نام جدول / catalog»، «metadata / log» و «فایل‌های داده» را کنار هم می‌گذارد و سه فرمت جدول را معرفی می‌کند (اسلاید ۳۹):</p>
+<ul>
+<li><strong>Apache Iceberg:</strong> «Snapshot و manifest؛ مدیریت schema و تغییر طرح پارتیشن.»</li>
+<li><strong>Delta Lake:</strong> «Transaction log روی Parquet؛ ثبت تغییرهای اتمی و نسخه‌ها.»</li>
+<li><strong>Apache Hudi:</strong> «تغییر رکوردها و خواندن افزایشی؛ فایل پایه و log در برخی طرح‌ها.»</li>
+</ul>
+<p>جملهٔ پایین: «Snapshot نسخه سازگار جدول است. خواندن نسخه قبل به باقی‌ماندن تاریخچه و فایل‌ها وابسته است؛ تغییر طرح پارتیشن، فایل قدیمی را خودکار بازنویسی نمی‌کند» (اسلاید ۳۹).</p>
+<p>اسلاید ۴۰ «Metadata: از جدول تا گروه ردیف» با زیرعنوان «مثال: فقط سفرهای ۱۵ ژانویه را می‌خواهیم» سه مرحله حذف دادهٔ نامرتبط را نشان می‌دهد (اسلاید ۴۰):</p>
+<ul>
+<li><strong>جدول → فایل:</strong> «در Iceberg، manifestها اطلاعات پارتیشن و آمار فایل دارند؛ فایل روز ۱ تا ۱۰ می‌تواند کنار برود.»</li>
+<li><strong>فایل → گروه ردیف:</strong> «در Parquet، بازه تاریخ گروه روز ۱۱ تا ۱۴ با شرط سازگار نیست؛ آن بخش می‌تواند خوانده نشود.»</li>
+<li><strong>داده باقی‌مانده:</strong> «ستون‌های لازم خوانده می‌شوند و شرط واقعی روی مقدارها اجرا می‌شود.»</li>
+</ul>
+<p>جملهٔ پایین: «آمار فقط بخشی از داده را نامرتبط تشخیص می‌دهد؛ وجود و دقت آن به تنظیم نوشتن بستگی دارد. آمار بازه، جواب دقیق AVG نیست» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۴۰).</p>
+<h3 id="spark">اسلایدهای ۴۱–۴۴: Spark؛ کدام ابزار؛ منابع؛ جمع‌بندی (سلول‌های ۵۱–۵۳)<a class="headerlink" href="#spark" title="Permanent link">&para;</a></h3>
+<p>اسلاید ۴۱ «Spark و اجرای توزیع‌شده» با زیرعنوان «وقتی نیاز کار از منابع یا توان اجرای محلی فراتر می‌رود» سه مفهوم می‌دهد (اسلاید ۴۱):</p>
+<ul>
+<li><strong>Driver:</strong> «کار را هماهنگ می‌کند و taskها برای executorها زمان‌بندی می‌شوند.»</li>
+<li><strong>Executorها:</strong> «بخش‌های داده را پردازش می‌کنند؛ می‌توانند روی چند دستگاه باشند.»</li>
+<li><strong>Shuffle:</strong> «برای بعضی اتصال‌ها و گروه‌بندی‌ها، داده بین بخش‌ها جابه‌جا می‌شود؛ شبکه و هماهنگی هزینه دارند.»</li>
+</ul>
+<p>جملهٔ پایین: «پارتیشن اجرای Spark با پوشه پارتیشن فایل یکی نیست. Spark حالت local هم دارد؛ چند دستگاه همیشه سریع‌تر نیست» و لینک «راهنمای رسمی ↗» دارد (اسلاید ۴۱).</p>
+<p>اسلاید ۴۲ «کدام ابزار برای کدام نیاز؟» با زیرعنوان «با نیاز شروع کنین، نه با اسم ابزار» سه مسیر می‌دهد (اسلاید ۴۲):</p>
+<ul>
+<li><strong>جدول کوچک:</strong> «Pandas برای بررسی و نمودار؛ حافظه و اندازه جدول را بسنجین.»</li>
+<li><strong>تحلیل محلی بزرگ‌تر:</strong> «DuckDB + Parquet؛ خروجی خلاصه را به Pandas ببرین.»</li>
+<li><strong>سیستم مشترک یا توزیع‌شده:</strong> «موتور، فرمت جدول و نگهداری را با هم انتخاب کنین؛ ممکن است Spark مناسب باشد.»</li>
+</ul>
+<p>جملهٔ پایین: «تمرین چت: برای داده محلی ۴ GB و یک AVG، کدام مسیر را اول امتحان می‌کنین؟» (اسلاید ۴۲).</p>
+<p>اسلاید ۴۳ «منابع برای مطالعه بیشتر» با زیرعنوان «راهنماهای رسمی ابزارها و مقاله معماری lakehouse» یازده لینک دارد: «ETL / ELT · IBM ↗»، «Parquet encodings ↗»، «DuckDB · Vectorized execution ↗»، «DuckDB · File layout and row groups ↗»، «Spark · Cluster overview ↗»، «Spark · Shuffle ↗»، «Apache Iceberg · Scan planning ↗»، «Apache Iceberg · Evolution ↗»، «Delta Lake · Data skipping ↗»، «Apache Hudi · Metadata table ↗» و «Lakehouse · CIDR paper ↗» (اسلاید ۴۳).</p>
+<p>اسلاید ۴۴ اسلاید پایانی است: «فایل بزرگ را بخوان؛ نتیجه کوچک را نگه دار» با توضیح «Parquet فرمت است. DuckDB موتور کوئری است» و زنجیرهٔ «Parquet → DuckDB → Pandas»؛ پرسش پایانی: «در یک جمله بگین: چرا همه داده را اول وارد Pandas نکردیم؟» (اسلاید ۴۴).</p>
+<p>در نوت‌بوک، پس از مقایسهٔ سرعت، سلول ۵۱ (متنی) «Daily analysis» می‌گوید: «سفرهای انتخاب‌شده را روزشمار کنید؛ میانگین کرایه و میانگین فاصله محاسبه شود؛ نتیجه ذخیره و بعد از خواندن بررسی شود» (سلول ۵۱). سلول ۵۲ (متنی) «Daily trip summary and file check» می‌گوید: «شمارش روزانه، میانگین کرایه و میانگین فاصله محاسبه، جدول کامل ذخیره و خوانده و شمارش ردیف‌ها و مقدارها بررسی شود» (سلول ۵۲). سلول ۵۳ (آخرین سلول) خلاصهٔ روزانه را می‌سازد و در <code>daily_summary.parquet</code> ذخیره و بازمی‌خواند (کد در «کدهای جلسه»)؛ خروجی دوازده ردیف نخست (سلول ۵۳):</p>
+<pre><code>   pickup_date  trip_count  mean_fare_usd  mean_distance_miles
+0   2024-01-01       38755      21.978605             4.303213
+1   2024-01-02       28962      21.257255             4.157841
+2   2024-01-03         849      20.502544             3.861437
+3   2024-01-04        1037      19.170733             3.465641
+4   2024-01-05        1030      17.587136             3.143398
+5   2024-01-06         990      17.567111             3.173212
+6   2024-01-07         676      19.669098             3.998195
+7   2024-01-08         851      20.678989             3.955676
+8   2024-01-09         971      17.324985             2.967734
+9   2024-01-10         958      18.512547             3.234071
+10  2024-01-11        1083      19.237378             3.409640
+11  2024-01-12        1096      18.821761   
+</code></pre>
+<p>(رونوشت خروجی در همین‌جا قطع شده است.)</p>
+<h2 id="_9">کدهای جلسه<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>کدهای مهم نوت‌بوک <code>parquet_duckdb.ipynb</code> عیناً، با شمارهٔ سلول:</p>
+<p><strong>۱) سلول ۲ — آماده‌سازی محیط، اتصال DuckDB و محدودیت منابع:</strong></p>
+<pre><code class="language-python">from pathlib import Path
+import json
+import platform
+import statistics
+import time
+import duckdb
+import pandas as pd
+import pyarrow
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+ROOT = Path.cwd()
+DATA = ROOT / 'data'
+USE_FULL_DATA = False
+OUTPUT = ROOT / 'output' / ('full' if USE_FULL_DATA else 'sample')
+OUTPUT.mkdir(parents=True, exist_ok=True)
+FULL_DATA_ROOT = ROOT / 'full_data' / 'trips'
+SOURCE_ROOT = FULL_DATA_ROOT
+PARTITION_ROOT = SOURCE_ROOT if USE_FULL_DATA else DATA / 'student_trips'
+assert (DATA / 'trips_sample.parquet').exists(), 'Sample file not found. Extract the data folder next to this notebook.'
+assert list(PARTITION_ROOT.glob('year=*/cap_type=*/*.parquet')), 'Partition folder not found. Check the data path.'
+versions = {'python': platform.python_version(), 'duckdb': duckdb.__version__,
+            'pandas': pd.__version__, 'pyarrow': pyarrow.__version__}
+print(versions)
+print('Data mode:', 'Full data' if USE_FULL_DATA else 'Sample data')
+con = duckdb.connect()
+con.execute('SET threads=2')
+con.execute(&quot;SET memory_limit='1GB'&quot;)
+# This limit applies to DuckDB, not to all Python memory.
+temp_path = str(OUTPUT / 'duckdb_temp').replace(&quot;'&quot;, &quot;''&quot;)
+con.execute(f&quot;SET temp_directory='{temp_path}'&quot;)
+</code></pre>
+<p>خروجی: <code>{'python': '3.12.0', 'duckdb': '1.2.1', 'pandas': '2.2.3', 'pyarrow': '19.0.0'}</code> و <code>Data mode: Sample data</code>. توضیح: اتصال درون‌حافظه‌ای با دو نخ و سقف حافظهٔ ۱ گیگابایت برای DuckDB ساخته می‌شود و پوشهٔ موقت برای سرریز تعیین می‌شود؛ <code>USE_FULL_DATA=False</code> یعنی اجرای جلسه روی نمونه.</p>
+<p><strong>۲) سلول ۱۷ — ساخت view روی پارتیشن‌ها، DESCRIBE و شمارش گروه‌ها:</strong></p>
+<pre><code class="language-python">pattern = str(PARTITION_ROOT / 'year=*' / 'cap_type=*' / '*.parquet')
+con.read_parquet(pattern, hive_partitioning=True, union_by_name=True).create_view('all_trips', replace=True)
+display(con.sql('DESCRIBE all_trips').df())
+partition_counts = con.sql('''
+SELECT year, cap_type, COUNT(*) AS row_count
+FROM all_trips
+GROUP BY year, cap_type
+ORDER BY year, cap_type
+''').df()
+display(partition_counts)
+total_count = con.sql('SELECT COUNT(*) AS row_count FROM all_trips').df()
+raw_all_count = int(total_count.loc[0, 'row_count'])
+print('Total rows:', raw_all_count)
+</code></pre>
+<p>توضیح: کلیدهای پوشه (<code>year</code>، <code>cap_type</code>) با <code>hive_partitioning=True</code> به ستون تبدیل می‌شوند و <code>union_by_name=True</code> ستون‌ها را با نام تطبیق می‌دهد. خروجی: چهار گروه 25000 ردیفی (2023/2024 × green/yellow) و <code>Total rows: 100000</code>؛ <code>DESCRIBE</code> نیز نوع ستون‌ها را نشان می‌دهد (<code>cap_type</code> از نوع VARCHAR و <code>year</code> از نوع BIGINT).</p>
+<p><strong>۳) سلول ۱۶ — کوئری مستقیم SQL روی فایل‌ها (اسلاید ۲۰):</strong></p>
+<pre><code class="language-python">pattern = str(PARTITION_ROOT / 'year=*/cap_type=*/*.parquet')
+direct_fares = con.sql(&quot;&quot;&quot;
+    SELECT year, cap_type, AVG(fare_amount) AS avg_fare
+    FROM read_parquet(?, hive_partitioning=true, union_by_name=true)
+    GROUP BY year, cap_type
+    ORDER BY year, cap_type
+&quot;&quot;&quot;, params=[pattern]).df()
+display(direct_fares)
+</code></pre>
+<p>خروجی:</p>
+<pre><code>   year cap_type   avg_fare
+0  2023    green  17.013485
+1  2023   yellow  19.497609
+2  2024    green  17.045766
+3  2024   yellow  18.772972
+</code></pre>
+<p>توضیح: علامت <code>?</code> جای مسیر فایل است و <code>params=[pattern]</code> مقدار مسیر Python را به SQL می‌دهد؛ نتیجهٔ کوچک با <code>.df()</code> به Pandas می‌رود (اسلاید ۲۰).</p>
+<p><strong>۴) سلول ۱۹ — خلاصه‌سازی گروهی و زمان‌سنجی (اسلاید ۲۱):</strong></p>
+<pre><code class="language-python">start = time.perf_counter()
+large_summary = con.sql(&quot;&quot;&quot;
+SELECT year, cap_type, COUNT(*) AS record_count,
+       AVG(fare_amount) AS raw_mean_fare_usd
+FROM all_trips
+GROUP BY year, cap_type
+ORDER BY year, cap_type
+&quot;&quot;&quot;).df()
+large_query_seconds = time.perf_counter() - start
+input_bytes = 0
+for file_path in PARTITION_ROOT.glob('year=*/cap_type=*/*.parquet'):
+    input_bytes = input_bytes + file_path.stat().st_size
+display(large_summary)
+print('Input bytes:', input_bytes, 'Input rows:', raw_all_count)
+print('Result rows:', len(large_summary), 'Seconds:', round(large_query_seconds, 3))
+large_summary.to_parquet(OUTPUT / 'large_data_summary.parquet', index=False)
+</code></pre>
+<p>خروجی نمونه: <code>Input bytes: 2645531 Input rows: 100000</code> و <code>Result rows: 4 Seconds: 0.006</code>؛ خلاصه در <code>large_data_summary.parquet</code> ذخیره می‌شود. (روی اسلاید، دادهٔ کامل: ورودی ۱۴۷٫۷ میلیون ردیف و خروجی ۱۰ ردیف.)</p>
+<p><strong>۵) سلول ۲۱ — برنامهٔ فیزیکی با EXPLAIN (اسلاید ۲۲):</strong></p>
+<pre><code class="language-python">BASE_PLAN_QUERY = 'SELECT AVG(fare_amount) FROM all_trips'
+FILTERED_PLAN_QUERY = &quot;&quot;&quot;
+SELECT AVG(fare_amount) FROM all_trips
+WHERE year=2024 AND cap_type='yellow'
+  AND tpep_pickup_datetime &gt;= TIMESTAMP '2024-01-01'
+  AND tpep_pickup_datetime &lt; TIMESTAMP '2024-02-01'
+&quot;&quot;&quot;
+base_plan = con.sql('EXPLAIN ' + BASE_PLAN_QUERY).df()
+base_physical_plan = base_plan.loc[0, 'explain_value']
+filtered_plan = con.sql('EXPLAIN ' + FILTERED_PLAN_QUERY).df()
+filtered_physical_plan = filtered_plan.loc[0, 'explain_value']
+print('Without filters:')
+print(base_physical_plan)
+print('With partition and date filters:')
+print(filtered_physical_plan)
+expected_files = '1/10' if USE_FULL_DATA else '1/4'
+(OUTPUT / 'physical_plan_pushdown.txt').write_text(filtered_physical_plan)
+</code></pre>
+<p>توضیح: در <code>PARQUET_SCAN</code> برنامهٔ فیلترشده باید «File Filters» (شرط پوشه)، «Filters» (شرط تاریخ) و «Projections» (ستون کرایه) را پیدا کنین (اسلاید ۲۲)؛ روی اسلاید <code>Scanning Files: 1/10</code> است و در حالت نمونه «1/4».</p>
+<p><strong>۶) سلول ۲۳ — فیلتر پارتیشن و مقایسه با اسکن مستقیم (اسلایدهای ۲۲–۲۳):</strong></p>
+<pre><code class="language-python">PARTITION_QUERY = '''
+SELECT COUNT(*) AS rows, SUM(fare_amount) AS fare_sum
+FROM all_trips
+WHERE year=2024 AND cap_type='yellow'
+'''
+partition_plan = con.sql('EXPLAIN ' + PARTITION_QUERY).df()
+plan_text = partition_plan.loc[0, 'explain_value']
+print(plan_text)
+selected_files = sorted((PARTITION_ROOT / 'year=2024' / 'cap_type=yellow').glob('*.parquet'))
+selected_paths = []
+for file_path in selected_files:
+    selected_paths.append(str(file_path))
+con.read_parquet(selected_paths, hive_partitioning=False,
+                 union_by_name=True).create_view('direct_yellow', replace=True)
+partition_result = con.sql(PARTITION_QUERY).df()
+direct_result = con.sql('SELECT COUNT(*) AS rows, SUM(fare_amount) AS fare_sum FROM direct_yellow').df()
+display(partition_result)
+(OUTPUT / 'partition_plan.txt').write_text(plan_text)
+print('Total files:', len(list(PARTITION_ROOT.glob('year=*/cap_type=*/*.parquet'))))
+print('Files selected by the filter:', len(selected_files))
+</code></pre>
+<p>خروجی: <code>rows = 25000</code> و <code>fare_sum = 469324.31</code>؛ <code>Total files: 4</code> و <code>Files selected by the filter: 1</code>؛ برنامهٔ چاپ‌شده <code>File Filters: (year = 2024)(cap_type = 'yellow')</code> را در <code>PARQUET_SCAN</code> نشان می‌دهد و در <code>partition_plan.txt</code> ذخیره می‌شود.</p>
+<p><strong>۷) سلول ۲۵ — نوشتن Parquet پارتیشن‌بندی‌شده با COPY (اسلاید ۲۹):</strong></p>
+<pre><code class="language-python">write_pattern = str(DATA / 'student_trips' / 'year=*' / 'cap_type=*' / '*.parquet')
+con.read_parquet(write_pattern, hive_partitioning=True, union_by_name=True).create_view('write_input', replace=True)
+
+partition_output = OUTPUT / 'partitioned_demo'
+con.execute(f&quot;&quot;&quot;
+COPY write_input
+TO '{partition_output}'
+(FORMAT PARQUET, PARTITION_BY (year, cap_type),
+ COMPRESSION ZSTD, OVERWRITE_OR_IGNORE, ROW_GROUP_SIZE 2048)
+&quot;&quot;&quot;)
+
+print('Generated files:')
+for file_path in sorted(partition_output.glob('year=*/cap_type=*/*.parquet')):
+    print(file_path.relative_to(partition_output))
+</code></pre>
+<p>خروجی: چهار فایل <code>data_0.parquet</code> در چهار پوشهٔ <code>year=2023|2024/cap_type=green|yellow</code>. توضیح: <code>PARTITION_BY</code> پوشه‌ها را می‌سازد، <code>COMPRESSION</code> codec را تعیین و <code>OVERWRITE_OR_IGNORE</code> بازنویسی پوشهٔ دمو را مجاز می‌کند؛ این مثال append نیست (سلول ۲۴). (نسخهٔ کد روی اسلاید ۲۹ کوتاه‌تر است و بدون <code>union_by_name</code> و <code>ROW_GROUP_SIZE</code> آمده است.)</p>
+<p><strong>۸) سلول‌های ۲۷ و ۲۹ — آمار گروه ردیف و اثر مرتب‌سازی (اسلایدهای ۲۳–۲۴ و ۴۰):</strong></p>
+<p>سلول ۲۷:</p>
+<pre><code class="language-python">yellow_files = str(partition_output / 'year=2024/cap_type=yellow/*.parquet')
+GROUP_SQL = &quot;&quot;&quot;
+SELECT row_group_id, row_group_num_rows,
+       CAST(stats_min_value AS TIMESTAMP) AS min_time,
+       CAST(stats_max_value AS TIMESTAMP) AS max_time
+FROM parquet_metadata(?)
+WHERE path_in_schema = 'tpep_pickup_datetime'
+ORDER BY file_name, row_group_id
+&quot;&quot;&quot;
+groups = con.sql(GROUP_SQL, params=[yellow_files]).df()
+groups['may_match'] = (
+    groups.min_time.isna() | groups.max_time.isna() |
+    ((groups.max_time &gt;= pd.Timestamp('2024-01-15')) &amp;
+     (groups.min_time &lt; pd.Timestamp('2024-01-16')))
+)
+display(groups)
+print('Total groups:', len(groups))
+print('Groups that may match:', groups.may_match.sum())
+DAY_QUERY = &quot;&quot;&quot;
+SELECT COUNT(*) AS trip_count, AVG(fare_amount) AS mean_fare
+FROM read_parquet(?)
+WHERE tpep_pickup_datetime &gt;= TIMESTAMP '2024-01-15'
+  AND tpep_pickup_datetime &lt; TIMESTAMP '2024-01-16'
+&quot;&quot;&quot;
+unsorted_day = con.sql(DAY_QUERY, params=[yellow_files]).df()
+display(unsorted_day)
+</code></pre>
+<p>سلول ۲۹ (نوشتن نسخهٔ مرتب‌شده و مقایسه):</p>
+<pre><code class="language-python">sorted_output = OUTPUT / 'sorted_partition_demo'
+con.execute(f&quot;&quot;&quot;
+COPY (SELECT * FROM write_input ORDER BY tpep_pickup_datetime)
+TO '{sorted_output}'
+(FORMAT PARQUET, PARTITION_BY (year, cap_type),
+ COMPRESSION ZSTD, ROW_GROUP_SIZE 2048, OVERWRITE_OR_IGNORE)
+&quot;&quot;&quot;)
+sorted_yellow_files = str(sorted_output / 'year=2024/cap_type=yellow/*.parquet')
+sorted_groups = con.sql(GROUP_SQL, params=[sorted_yellow_files]).df()
+sorted_groups['may_match'] = (
+    sorted_groups.min_time.isna() | sorted_groups.max_time.isna() |
+    ((sorted_groups.max_time &gt;= pd.Timestamp('2024-01-15')) &amp;
+     (sorted_groups.min_time &lt; pd.Timestamp('2024-01-16')))
+)
+display(sorted_groups)
+comparison = pd.DataFrame({
+    'layout': ['Original order', 'Sorted by pickup time'],
+    'total_groups': [len(groups), len(sorted_groups)],
+    'groups_that_may_match': [int(groups.may_match.sum()), int(sorted_groups.may_match.sum())]
+})
+display(comparison)
+sorted_day = con.sql(DAY_QUERY, params=[sorted_yellow_files]).df()
+display(sorted_day)
+</code></pre>
+<p>خروجی کلیدی: قبل از مرتب‌سازی ۱۳ گروه و همهٔ ۱۳ گروه نامزد روز ۱۵ ژانویه؛ بعد از مرتب‌سازی همچنان ۱۳ گروه اما فقط ۱ گروه نامزد؛ نتیجهٔ کوئری روز در هر دو حالت یکسان است (<code>trip_count = 169</code>، <code>mean_fare = 18.65568</code>).</p>
+<p><strong>۹) سلول‌های ۳۳ و ۳۵ — انتخاب ژانویه و فیلترهای کیفیت داده (اسلایدهای ۳۱–۳۲):</strong></p>
+<p>سلول ۳۳:</p>
+<pre><code class="language-python">if USE_FULL_DATA:
+    con.execute(&quot;CREATE OR REPLACE VIEW yellow_input AS SELECT * FROM all_trips WHERE year=2024 AND cap_type='yellow'&quot;)
+else:
+    con.read_parquet(str(DATA / 'trips_sample.parquet')).create_view('yellow_input', replace=True)
+yellow_count = con.sql('SELECT COUNT(*) AS row_count FROM yellow_input').df()
+raw_yellow_count = int(yellow_count.loc[0, 'row_count'])
+display(con.sql('''
+SELECT DATE_TRUNC('month', tpep_pickup_datetime) AS pickup_month, COUNT(*) AS row_count
+FROM yellow_input GROUP BY pickup_month ORDER BY pickup_month
+''').df())
+con.execute('''
+CREATE OR REPLACE VIEW january_trips AS
+SELECT * FROM yellow_input
+WHERE tpep_pickup_datetime &gt;= TIMESTAMP '2024-01-01'
+  AND tpep_pickup_datetime &lt; TIMESTAMP '2024-02-01'
+''')
+january_total = con.sql('SELECT COUNT(*) AS row_count FROM january_trips').df()
+january_count = int(january_total.loc[0, 'row_count'])
+print('Yellow taxi input rows:', raw_yellow_count, 'January rows:', january_count)
+</code></pre>
+<p>خروجی: <code>Yellow taxi input rows: 100000 January rows: 100000</code>.</p>
+<p>سلول ۳۵:</p>
+<pre><code class="language-python">conditions = {
+    'missing_distance': 'trip_distance IS NULL',
+    'nonpositive_distance': 'trip_distance &lt;= 0',
+    'missing_fare': 'fare_amount IS NULL',
+    'negative_fare': 'fare_amount &lt; 0',
+    'missing_dropoff': 'tpep_dropoff_datetime IS NULL',
+    'dropoff_not_after_pickup': 'tpep_dropoff_datetime &lt;= tpep_pickup_datetime',
+}
+issues = {}
+for issue, condition in conditions.items():
+    query = 'SELECT COUNT(*) AS row_count FROM january_trips WHERE ' + condition
+    result = con.sql(query).df()
+    issues[issue] = int(result.loc[0, 'row_count'])
+display(pd.DataFrame(list(issues.items()), columns=['issue', 'rows']))
+con.execute('''
+CREATE OR REPLACE VIEW suitable_trips AS
+SELECT * FROM january_trips
+WHERE trip_distance &gt; 0
+  AND fare_amount &gt;= 0
+  AND tpep_dropoff_datetime &gt; tpep_pickup_datetime
+''')
+suitable_total = con.sql('SELECT COUNT(*) AS row_count FROM suitable_trips').df()
+suitable_count = int(suitable_total.loc[0, 'row_count'])
+print('Before filters:', january_count, 'After filters:', suitable_count)
+</code></pre>
+<p>خروجی: <code>nonpositive_distance = 1915</code>، <code>negative_fare = 1451</code>، <code>dropoff_not_after_pickup = 27</code> و سه مورد صفر؛ <code>Before filters: 100000 After filters: 96782</code>.</p>
+<p><strong>۱۰) سلول ۴۱ — خلاصهٔ ساعتی (اسلایدهای ۳۳ و ۳۶):</strong></p>
+<pre><code class="language-python">HOURLY_QUERY = '''
+SELECT CAST(EXTRACT(hour FROM tpep_pickup_datetime) AS INTEGER) AS pickup_hour,
+       COUNT(*) AS trip_count, AVG(fare_amount) AS mean_fare_usd
+FROM suitable_trips
+GROUP BY 1
+ORDER BY 1
+'''
+hourly = con.sql(HOURLY_QUERY).df()
+display(hourly)
+hourly.to_parquet(OUTPUT / 'hourly_summary.parquet', index=False)
+
+
+display(hourly.sort_values('trip_count', ascending=False).head(5))
+</code></pre>
+<p>توضیح: گروه‌بندی با <code>EXTRACT(hour ...)</code>؛ فقط نتیجهٔ کوچک به Pandas می‌رود و در <code>hourly_summary.parquet</code> ذخیره می‌شود؛ جمع <code>trip_count</code> باید برابر <code>suitable_count</code> باشد (سلول ۴۰). پنج ساعت پرتعداد: 17 (7051)، 16 (6943)، 15 (6925)، 14 (6653)، 13 (6191).</p>
+<p><strong>۱۱) سلول ۴۵ — اضافه‌کردن نام ناحیه‌ها با LEFT JOIN (اسلاید ۳۴):</strong></p>
+<pre><code class="language-python">zones = pd.read_csv(DATA / 'taxi_zone_lookup.csv')
+con.register('zones', zones)
+con.execute(&quot;&quot;&quot;CREATE OR REPLACE TEMP TABLE preview_trips AS
+SELECT PULocationID, fare_amount FROM suitable_trips LIMIT 10&quot;&quot;&quot;)
+joined_preview = con.sql(&quot;&quot;&quot;
+SELECT t.PULocationID, t.fare_amount, z.Borough, z.Zone
+FROM preview_trips t
+LEFT JOIN zones z ON t.PULocationID = z.LocationID
+&quot;&quot;&quot;).df()
+display(joined_preview)
+unmatched = con.sql(&quot;&quot;&quot;
+SELECT COUNT(*) AS trip_count
+FROM suitable_trips t LEFT JOIN zones z ON t.PULocationID = z.LocationID
+WHERE z.LocationID IS NULL
+&quot;&quot;&quot;).df()
+unmatched_count = int(unmatched.loc[0, 'trip_count'])
+print('Trips without a matching zone:', unmatched_count)
+</code></pre>
+<p>خروجی: ده ردیف پیش‌نمایش با Borough و Zone و <code>Trips without a matching zone: 0</code>.</p>
+<p><strong>۱۲) سلول ۴۸ — خلاصهٔ ناحیه‌ها، ذخیره/بازخوانی و EXPLAIN (تمرین ۴ نوت‌بوک):</strong></p>
+<pre><code class="language-python">ZONE_QUERY = '''
+SELECT PULocationID AS pickup_zone_id, COUNT(*) AS trip_count,
+       AVG(fare_amount) AS mean_fare_usd
+FROM suitable_trips
+GROUP BY PULocationID
+ORDER BY trip_count DESC, pickup_zone_id
+'''
+zone_summary = con.sql(ZONE_QUERY).df()
+display(zone_summary.head(5))
+zone_path = OUTPUT / 'zone_summary.parquet'
+zone_summary.to_parquet(zone_path, index=False)
+restored = pd.read_parquet(zone_path)
+
+
+con.register('zone_summary', zone_summary)
+zone_names = con.sql(&quot;&quot;&quot;
+SELECT s.pickup_zone_id, z.Zone, s.trip_count, s.mean_fare_usd
+FROM zone_summary s LEFT JOIN zones z ON s.pickup_zone_id = z.LocationID
+ORDER BY s.trip_count DESC, s.pickup_zone_id
+&quot;&quot;&quot;).df()
+display(zone_names.head(10))
+zone_plan = con.sql('EXPLAIN ' + ZONE_QUERY).df()
+print(zone_plan.loc[0, 'explain_value'])
+</code></pre>
+<p>خروجی پنج ناحیهٔ نخست: 132 JFK Airport (6701 سفر، میانگین 63.793629)، 161 Midtown Center (4394)، 237 Upper East Side South (3997)، 186 Penn Station/Madison Sq West (3855)، 236 Upper East Side North (3717).</p>
+<p><strong>۱۳) سلول ۵۰ — مقایسهٔ زمانی CSV و Parquet (اسلاید ۳۷):</strong></p>
+<pre><code class="language-python">con.read_parquet(str(DATA / 'trips_sample.parquet')).create_view('sample_parquet', replace=True)
+csv_types = {
+ 'tpep_pickup_datetime':'TIMESTAMP', 'tpep_dropoff_datetime':'TIMESTAMP',
+ 'lpep_pickup_datetime':'TIMESTAMP', 'lpep_dropoff_datetime':'TIMESTAMP',
+ 'PULocationID':'BIGINT', 'DOLocationID':'BIGINT', 'trip_distance':'DOUBLE',
+ 'fare_amount':'DOUBLE', 'total_amount':'DOUBLE', 'payment_type':'DOUBLE'}
+con.read_csv(str(DATA / 'trips_sample.csv'), header=True, columns=csv_types).create_view('sample_csv', replace=True)
+COMPARE_QUERY = '''SELECT PULocationID, COUNT(*) AS n, SUM(fare_amount) AS fare
+FROM {source} WHERE trip_distance &gt; 0 AND fare_amount &gt;= 0
+GROUP BY PULocationID ORDER BY PULocationID'''
+pq_result = con.sql(COMPARE_QUERY.format(source='sample_parquet')).df()
+csv_result = con.sql(COMPARE_QUERY.format(source='sample_csv')).df()
+pd.testing.assert_frame_equal(pq_result,csv_result,check_dtype=False,rtol=1e-10,atol=1e-8)
+timings = {'sample_parquet': [], 'sample_csv': []}
+for name in timings: con.sql(COMPARE_QUERY.format(source=name)).fetchall()
+for repeat in range(6):
+    order = ['sample_parquet', 'sample_csv']
+    if repeat % 2 == 1:
+        order = ['sample_csv', 'sample_parquet']
+    for name in order:
+        start=time.perf_counter()
+        con.sql(COMPARE_QUERY.format(source=name)).fetchall()
+        timings[name].append(time.perf_counter()-start)
+median_seconds = {}
+for name, values in timings.items():
+    median_seconds[name] = statistics.median(values)
+print('Median time in seconds:', median_seconds)
+</code></pre>
+<p>خروجی: <code>Median time in seconds: {'sample_parquet': 0.0030893419752828777, 'sample_csv': 0.020692645979579538}</code> — یعنی میانهٔ زمان Parquet حدود یک‌ششم CSV در این اجرا (کش گرم، شش اجرای متناوب، برابری نتیجه با assert بررسی شده است).</p>
+<p><strong>۱۴) سلول ۵۳ — خلاصهٔ روزانه و ذخیره/بازخوانی:</strong></p>
+<pre><code class="language-python">daily = con.sql(&quot;&quot;&quot;
+SELECT CAST(tpep_pickup_datetime AS DATE) AS pickup_date,
+       COUNT(*) AS trip_count,
+       AVG(fare_amount) AS mean_fare_usd,
+       AVG(trip_distance) AS mean_distance_miles
+FROM suitable_trips
+GROUP BY pickup_date
+ORDER BY pickup_date
+&quot;&quot;&quot;).df()
+
+daily_path = OUTPUT / 'daily_summary.parquet'
+daily.to_parquet(daily_path, index=False)
+restored_daily = pd.read_parquet(daily_path)
+display(daily)
+</code></pre>
+<p>توضیح: شمارش روزانه، میانگین کرایه و میانگین فاصله (مایل) برای سفرهای انتخاب‌شده؛ جدول در <code>daily_summary.parquet</code> ذخیره و بازخوانی می‌شود (سلول ۵۲). روز نخست نمونه (۲۰۲۴-۰۱-۰۱) 38755 سفر با میانگین کرایهٔ 21.978605 دارد (سلول ۵۳).</p>
+<h2 id="_10">ریز مطالب تدریس‌شده<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ اسلاید/سلول</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>اسلایدهای ۱–۲ (سلول‌های ۱–۴)</td>
+<td>عنوان و نقشهٔ کارگاه؛ محیط و دادهٔ نمونه</td>
+<td>۳٫۹۳ GB، ۱۰ فایل Parquet، ۱۴۷٫۷ میلیون ردیف؛ <code>duckdb.connect()</code> درون‌حافظه‌ای با threads=2 و memory_limit='1GB'؛ Data mode: Sample data؛ راهنمای ستون‌ها و پنج ردیف نمونه</td>
+</tr>
+<tr>
+<td>اسلاید ۳</td>
+<td>داده حجیم: سه V اصلی</td>
+<td>Volume (۱۴۷ میلیون ردیف)، Velocity (رویدادهای زنده)، Variety (جدول سفر، GPS، متن)؛ حد عددی ثابت ندارند</td>
+</tr>
+<tr>
+<td>اسلاید ۴</td>
+<td>جداسازی سه نقش</td>
+<td>فرمت فایل (Parquet)، موتور کوئری (DuckDB)، فرمت جدول (Iceberg و Delta)؛ «امروز با فایل و موتور کار می‌کنیم»</td>
+</tr>
+<tr>
+<td>اسلاید ۵</td>
+<td>ETL یا ELT</td>
+<td>فرق اصلی: ترتیب و محل تبدیل داده (تبدیل بیرون مقصد در برابر داخل مقصد)</td>
+</tr>
+<tr>
+<td>اسلایدهای ۶–۸ (سلول‌های ۵–۱۰)</td>
+<td>ETL کوچک سرشماری؛ مثال 001؛ نوع داده در CSV/XLSX/Parquet</td>
+<td>مقدار نامشخص صفر نمی‌شود؛ با dtype صریح صفر اولِ 001 حفظ می‌شود؛ Parquet نوع ستون را ذخیره و بازمی‌گرداند؛ در خواندن پیش‌فرض CSV، 001 به عدد 1 تبدیل شد</td>
+</tr>
+<tr>
+<td>اسلایدهای ۹–۱۰ (سلول ۱۲)</td>
+<td>همان داده، چهار حجم؛ ساختار ستونی Parquet</td>
+<td>CSV 1,671,227 B ← Parquet بدون codec 332,331 B ← Snappy 255,292 B ← Zstd 204,255 B؛ گروه ردیف با آمار؛ Parquet بدون codec هم کدگذاری داخلی دارد</td>
+</tr>
+<tr>
+<td>اسلایدهای ۱۱–۱۲</td>
+<td>کدگذاری قبل از فشرده‌سازی؛ سه مثال</td>
+<td>Dictionary (yellow/green ← 0,1,0) و Run-length (A×4، B×2) کدگذاری‌اند؛ Repeated byte pattern بخشی از ایدهٔ فشرده‌سازهاست</td>
+</tr>
+<tr>
+<td>اسلایدهای ۱۳–۱۴ (سلول‌های ۱۳–۱۴)</td>
+<td>عوامل سرعت؛ Projection</td>
+<td>برای AVG فقط <code>fare_amount</code> لازم است؛ خواندن سه ستون؛ trips_sample.csv برابر 6,863,563 بایت در برابر parquet برابر 2,184,430 بایت؛ 100000 ردیف</td>
+</tr>
+<tr>
+<td>اسلایدهای ۱۵–۱۹ (سلول‌های ۱۵–۱۷)</td>
+<td>دادهٔ تاکسی و پارتیشن پوشه‌ای؛ محاسبهٔ برداری؛ اتصال موقت یا فایل؛ چند فایل، ستون‌های متفاوت</td>
+<td><code>year</code> و <code>cap_type</code> از نام پوشه‌ها؛ vectorized یعنی پردازش بستهٔ مقدار؛ view فایل را کپی نمی‌کند؛ <code>union_by_name=True</code>؛ DESCRIBE و چهار گروه 25000 ردیفی با جمع 100000</td>
+</tr>
+<tr>
+<td>اسلایدهای ۲۰–۲۳ (سلول‌های ۱۸–۲۳)</td>
+<td>SQL روی فایل؛ ۱۴۷ میلیون ردیف ← ۱۰ ردیف؛ شرط کجا اجرا می‌شود؛ سه راه کمترخوانی</td>
+<td><code>?</code> و <code>params=[pattern]</code>؛ نتیجهٔ کوچک با .df() به Pandas؛ EXPLAIN و File Filters؛ Scanning Files: 1/10 (اسلاید) و ۱ از ۴ فایل در نمونه؛ فایل/گروه ردیف/ستون سه سطح‌اند</td>
+</tr>
+<tr>
+<td>اسلایدهای ۲۴–۲۸ (سلول‌های ۲۶–۲۹)</td>
+<td>مرتب‌سازی و آمار گروه ردیف؛ انتخاب پارتیشن از کوئری؛ یک پوشه برای هر شناسه؛ اندازهٔ فایل و گروه ردیف؛ چک‌لیست</td>
+<td>مرتب‌سازی نامزدها را از ۱۳ به ۱ می‌رساند و نتیجهٔ کوئری ثابت می‌ماند (169 سفر)؛ راهنمای DuckDB برای row group: حدود ۱۰۰هزار تا ۱ میلیون ردیف؛ compaction فقط نام برده شده (اسلاید ۲۸)</td>
+</tr>
+<tr>
+<td>اسلایدهای ۲۹–۳۱ (سلول‌های ۲۴–۲۵ و ۳۰–۳۱ و ۳۲–۳۳)</td>
+<td>نوشتن با پارتیشن؛ بنویس، دوباره بخوان، بررسی کن؛ اسم پوشه کافی نیست</td>
+<td><code>COPY ... (FORMAT PARQUET, PARTITION_BY (year, cap_type), COMPRESSION ZSTD, OVERWRITE_OR_IGNORE)</code>؛ چهار فایل data_0.parquet؛ تعداد و مجموع کرایهٔ قبل/بعد برابر؛ در دادهٔ کامل: ۲٬۹۶۴٬۶۱۷ ژانویهٔ زرد در برابر ۲٬۸۷۰٬۰۶۹ پس از شرط‌های درس</td>
+</tr>
+<tr>
+<td>اسلایدهای ۳۲–۳۳ (سلول‌های ۳۴–۳۸)</td>
+<td>تمرین «شرط را تغییر بدین»؛ فیلترهای کیفیت داده؛ حدس ساعت</td>
+<td>شمارش مشکل‌ها: 1915 فاصلهٔ نامثبت، 1451 کرایهٔ منفی، 27 زمان نامعتبر (هم‌پوشانند و جمع نمی‌شوند)؛ ۱۰۰٬۰۰۰ ← ۹۶٬۷۸۲ (suitable) و در تمرین با دو شرط ۹۶٬۷۸۳؛ حدس ساعت در چت</td>
+</tr>
+<tr>
+<td>اسلایدهای ۳۴–۳۷ (سلول‌های ۳۹–۵۳)</td>
+<td>LEFT JOIN ناحیه‌ها؛ تمرین پنج ناحیهٔ پرتعداد؛ راستی‌آزمایی نتیجه؛ تست سرعت منصفانه؛ خلاصهٔ روزانه</td>
+<td>بدون تطابق: 0؛ جمع شمارش ساعت‌ها = suitable_count؛ پرتعدادترین ساعت ۱۷ (۷۰۵۱ سفر)؛ پنج ناحیهٔ اول به‌شرح JFK Airport (6701)؛ میانهٔ زمان Parquet 0.0031 در برابر CSV 0.0207 ثانیه؛ خلاصهٔ روزانه ذخیره و بازخوانی شد</td>
+</tr>
+<tr>
+<td>اسلایدهای ۳۸–۴۰</td>
+<td>Warehouse، Lake و Lakehouse؛ فرمت جدول؛ Metadata از جدول تا گروه ردیف</td>
+<td>سه معماری «مدل آموزشی»‌اند؛ Iceberg (Snapshot و manifest)، Delta (transaction log روی Parquet)، Hudi (خواندن افزایشی) فقط معرفی شده‌اند؛ آمار بازه، جواب دقیق AVG نیست</td>
+</tr>
+<tr>
+<td>اسلایدهای ۴۱–۴۴ (سلول‌های ۵۱–۵۳ در ادامهٔ تحلیل)</td>
+<td>Spark؛ کدام ابزار برای کدام نیاز؛ منابع؛ جمع‌بندی</td>
+<td>Driver/Executor/Shuffle؛ پارتیشن اجرای Spark با پوشهٔ پارتیشن فایل یکی نیست؛ «با نیاز شروع کنین»؛ زنجیرهٔ نهایی Parquet → DuckDB → Pandas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_11">در این جلسه نیامده<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<ul>
+<li>فایل‌های دادهٔ کامل کارگاه (۱۰ فایل، حدود ۳٫۹۳ گیگابایت، ۱۴۷٫۷ میلیون ردیف سال‌های ۲۰۲۰ تا ۲۰۲۴) در ZIP جلسه نیستند؛ نوت‌بوک با <code>USE_FULL_DATA=False</code> روی نمونهٔ ۱۰۰٬۰۰۰ ردیفی اجرا شده است (سلول ۲) و <code>FULL_DATA_ROOT</code> فقط یک مسیر تعریف‌شده است؛ اعداد اسلایدها به دادهٔ کامل اشاره دارند.</li>
+<li>سناریوی append یا به‌روزرسانی پارتیشن‌ها در عمل تدریس نشده است؛ سلول ۲۴ صریح می‌گوید «This is not an append example» و واژهٔ compaction فقط در اسلاید ۲۸ تعریف کوتاه شده است (فقط نام برده شده).</li>
+<li>هیچ عملیات عملی با فرمت‌های جدول (Apache Iceberg، Delta Lake، Apache Hudi) یا کاتالوگ انجام نشده است؛ فقط مفاهیم Snapshot، manifest و transaction log در اسلایدهای ۴ و ۳۸–۳۹ معرفی شده‌اند.</li>
+<li>Spark نصب یا اجرا نشده است؛ فقط مفاهیم Driver، Executor، Shuffle و حالت local در اسلاید ۴۱ آمده است.</li>
+<li>پاکسازی کامل دادهٔ تاکسی تدریس نشده است؛ اسلاید ۳۱ و سلول ۳۴ تأکید می‌کنند شرط‌های جلسه فقط برای تحلیل این درس‌اند و سیاست کامل پاکسازی نیستند.</li>
+</ul>
+<h2 id="_12">تمرین‌های جلسه<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>تمرین‌های روی اسلایدها:</p>
+<ul>
+<li><strong>اسلاید ۳۲ — «نوبت شما: شرط را تغییر بدین»:</strong> «۱ اجرا: فاصله مثبت و کرایه نامنفی را اعمال کنین. ۲ مقایسه: تعداد ردیف قبل و بعد را مقایسه کنین. ۳ توضیح: بگین کدام سفرها حذف شدند و تحلیل چه محدودیتی دارد.» (پاسخ اجراشده در سلول‌های ۳۵ و ۳۸: 100000 ← 96782 با سه شرط و 96783 با دو شرطِ تمرین.)</li>
+<li><strong>اسلاید ۳۳ — «کدام ساعت پرتعدادتر است؟»:</strong> «قبل از اجرای کوئری، در چت یک ساعت را حدس بزنین.» (پاسخ در سلول‌های ۴۱ و ۴۳: ساعت ۱۷ با 7051 سفر.)</li>
+<li><strong>اسلاید ۳۵ — «نوبت شما: پنج ناحیه پرتعداد»:</strong> «خلاصه: تعداد سفر و میانگین کرایه هر ناحیه را بسازین. نمایش: پنج ناحیه اول را بر اساس تعداد سفر نشان بدین. ذخیره: خلاصه کامل را به Parquet بنویسین و دوباره بخونین.» (پاسخ اجراشده در سلول ۴۸.)</li>
+<li><strong>اسلاید ۴۲ — «تمرین چت»:</strong> «برای داده محلی ۴ GB و یک AVG، کدام مسیر را اول امتحان می‌کنین؟»</li>
+<li><strong>اسلاید ۴۴ — پرسش پایانی:</strong> «در یک جمله بگین: چرا همه داده را اول وارد Pandas نکردیم؟»</li>
+</ul>
+<p>تمرین‌های شماره‌دار نوت‌بوک (در رونوشت فقط همین دو تمرین شماره‌دار وجود دارد):</p>
+<ul>
+<li><strong>سلول ۳۶ — «Exercise 1: select trips»:</strong> «شمارش سفرهای ژانویه قبل و بعد از فیلترها؛ یک فیلتر و یک محدودیت تحلیل را توضیح دهید» با قید «شمارش انتخاب‌شده باید مثبت و حداکثر برابر شمارش ژانویه باشد.» سلول ۳۷ («Filter result») ادامهٔ همین تمرین است: «شمارش انتخاب‌شده را با شمارش ژانویه مقایسه کنید و توضیح دهید چرا فیلتر فاصلهٔ مثبت نتیجه را عوض می‌کند.» پاسخ اجراشده در سلول ۳۸: <code>Rows removed from January: 3218</code>.</li>
+<li><strong>سلول ۴۶ — «Exercise 4: busiest pickup zones»:</strong> «تعداد سفر و میانگین کرایهٔ هر ناحیهٔ شروع سفر (PULocationID) را بیابید؛ پنج ناحیهٔ اول را نشان دهید؛ خلاصهٔ کامل ناحیه‌ها را به‌صورت Parquet ذخیره و دوباره بخوانید» با قید «شمارش گروه‌ها باید به suitable_count برسد.» سلول ۴۷ («Zone summary and file check») ادامهٔ آن است: «پنج ناحیهٔ اول را نشان دهید؛ همهٔ گروه‌های ناحیه را ذخیره کنید؛ بررسی کنید جدول بعد از خواندن فایل تغییری نکرده است.»</li>
+</ul>
+<p>قیدهای راستی‌آزمایی مرتبط با تمرین‌ها (بخشی از متن نوت‌بوک):</p>
+<ul>
+<li>سلول ۴۰: «جمع trip_count باید برابر suitable_count باشد.»</li>
+<li>سلول ۳۰: «شمارش کل، شمارش گروه‌ها و مجموع کرایهٔ قبل و بعد از نوشتن مقایسه می‌شوند؛ این بررسی‌ها همهٔ سلول‌ها را مقایسه نمی‌کنند.»</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../07/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../09/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

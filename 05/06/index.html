@@ -1,0 +1,4790 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="درسنامهٔ جلسه به جلسهٔ دورهٔ «تحلیل داده با پایتون» سایت d-learn.ir">
+      
+      
+      
+        <link rel="canonical" href="https://arashalidadi.github.io/d-learn-courses/05/06/">
+      
+      
+        <link rel="prev" href="../05/">
+      
+      
+        <link rel="next" href="../07/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم) - درسنامهٔ تحلیل داده با پایتون</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rtl.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#06-seaborn" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-header__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            درسنامهٔ تحلیل داده با پایتون
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="درسنامهٔ تحلیل داده با پایتون" class="md-nav__button md-logo" aria-label="درسنامهٔ تحلیل داده با پایتون" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    درسنامهٔ تحلیل داده با پایتون
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/arashalidadi/d-learn-courses" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    arashalidadi/d-learn-courses
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱ — چشم انداز دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تحلیل داده چه هست؟ چه نیست؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — تحلیل، محاسبه و استنتاج آماری (بررسی یک نمونه واقعی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — منابعی برای مطالعه بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۲ — مقدمه ای بر کامپیوتر و برنامه نویسی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — حافظه و پردازش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ساختار سلسله مراتبی و انتزاع عملکردی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — عملگرها و مقدارهای پایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۳ — تفکر الگوریتمی و پیچیدگی محاسباتی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — متغیر، شرط و حلقه در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — توضیحاتی درباره پاسخ به تمرین ها و فرایند تصحیح خودکار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آزمون وخطا و تقریب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — حل تمرین و رفع اشکال
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مرور مباحث گذشته
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۴ — توابع و مقدارهای پیمایش پذیر
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — تابع بازگشتی، رشته و متد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — رشته و تابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — چندتایی و لیست
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مجموعه، دیکشنری و روش های پرکاربرد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۵ — رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — فراخوانی ماژول و کار با اعداد شبه تصادفی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — محاسبات برداری با کتابخانه numpy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — مصورسازی داده، انتقال پیام، استدلال و تبیین
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — مصورسازی داده با کتابخانه matplotlib
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — مصورسازی داده با کتابخانه seaborn (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱ و ۲: معرفی نوت‌بوک، محدودیت import و نقشهٔ راه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۳ تا ۵: تنظیمات اولیه و دادهٔ مصنوعی با NumPy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relational" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۶ تا ۱۷: نمودارهای رابطه‌ای (Relational)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۸ تا ۳۱: نمودارهای توزیع (Distribution)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#categorical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۳۲ تا ۵۱: نمودارهای دسته‌ای (Categorical)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۵۲ تا ۵۷: نمودارهای رگرسیون
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۵۸ تا ۶۲: نمودارهای ماتریسی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۶۳ تا ۶۹: رابط‌های چندنموداری و Figure-level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۷۰ تا ۸۲: تم، Context و Style
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۸۳ تا ۱۰۵: پالت‌های رنگی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utility-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۰۶ تا ۱۱۰: توابع کمکی (Utility Functions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-seaborn-numpy-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۱۱ تا ۱۱۳: APIهای مهم Seaborn که با محدودیت NumPy-only اجرا نشده‌اند
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۱۴ و ۱۱۵: جدول مرجع سریع و جمع‌بندی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — شبیه سازی مونت کارلو
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — تغییر متغیر و استفاده از لگاریتم
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — توضیحاتی درباره ماهیت داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مشاهده، متغیر و جدول
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کدنویسی ماژولار با استفاده از هوش مصنوعی (جستجو در خبرگزاری ایرنا)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۶ — پردازش و تبدیل داده با کتابخانه pandas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی محیط JupyterNoteBook و JupyterLab برای تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — ورود داده با فرمت های csv و xlsx در پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — آشنایی با امکانات کتابخانه pandas برای پردازش داده های جدولی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — توضیحات و کار با series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — توضیحات و کار با dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — معرفی و مرور cheatsheet و شروع تحلیل داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — پردازش برداری، چرا و چگونه؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — توضیحات و کار با groupby, reshaping , pivot tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — ادامه با pivot tables، انواع ترکیب داده ها با pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — کارگاه حل تمرین – شناخت و بررسی اولیه داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — کارگاه حل تمرین – مرور مفاهیم pivot_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — کارگاه حل تمرین – ترکیب داده ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — کار با داده های بانک رفاه ایرانیان (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — کار با داده های بانک رفاه ایرانیان (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۷ — نظرسنجی میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۸ — کارگاه مدیریت نسخه های کد (git)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — گیت چیست و چطور کار می کند؟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — شاخه و ادغام با گیت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۹ — آشنایی با SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی ساختار پایگاه های داده، کوئری نویسی با زبان SQL در محیط پایتون
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — استخراج و خواندن داده ها از دیتابیس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — شرط ها و گروهبندی در SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — محدود کردن خروجی و pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معرفی انواع join table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — نحوه کار با داده های حجیم و آشنایی با parquet و DockDB (copy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — پارتیشن بندی داده parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — حل چند تمرین برای آشنایی بیشتر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — مطالب تکمیلی parquet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقایسه عملکردی pandas و SQL، پردازش موازی با polars (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۰ — پروژه میان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی و رفع اشکال پروژه تحلیل داده های فروشگاه اینترنتی Olist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۱ — آمار و تحلیل کسب و کار
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — اهمیت مفاهیم پایه در آمار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲ — مطالعه مشاهده ای و تجربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۳ — متغیر تصادفی و توزیع آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۴ — ضرورت شناخت کسب وکار و تعریف سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۵ — معیارهای ارزیابی سیستم اندازه گیری (متریک)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۶ — توزیع نرمال و قضیه حد مرکزی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۷ — آزمون فرض و p-value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۸ — مقدمه ای بر یادگیری آماری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۹ — مدلسازی آماری و تحلیل رگرسیون (۱)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۰ — نمونه های واقعی از کاربرد Difference-in-Difference در کسب و کار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۱ — مدلسازی آماری و تحلیل رگرسیون (۲)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۲ — مقدمه ای بر A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۳ — حل مسئله و رگرسیون در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۴ — بررسی نمونه های واقعی در A B Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۵ — آشنایی با تحلیل Difference-in-Difference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۶ — رفع اشکال رگرسیون در A B test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۷ — مدل های دسته بندی رگرسیون لجستیک، درخت تصمیم و نزدیکترین k-همسایه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۸ — یادگیری بدون نظارت تحلیل مؤلفه های اصلی و کاهش ابعاد داده
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱۹ — یادگیری بدون نظارت خوشه بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۰ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۱ — کارگاه حل تمرین برای دسته بندی، تحلیل مولفه های اصلی و خوشه بندی (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۲ — داستان گویی با داده (بخش اول)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11/23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۲۳ — داستان گویی با داده (بخش دوم)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۲ — پروژه پایانی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — معرفی پروژه پایانی تحلیل داده آگهی های استخدامی جاب ویژن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش ۱۳ — نظرسنجی پایان دوره
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    جلسهٔ ۱ — نظرسنجی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خلاصهٔ جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درسنامهٔ کامل
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درسنامهٔ کامل">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱ و ۲: معرفی نوت‌بوک، محدودیت import و نقشهٔ راه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۳ تا ۵: تنظیمات اولیه و دادهٔ مصنوعی با NumPy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relational" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۶ تا ۱۷: نمودارهای رابطه‌ای (Relational)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۸ تا ۳۱: نمودارهای توزیع (Distribution)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#categorical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۳۲ تا ۵۱: نمودارهای دسته‌ای (Categorical)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۵۲ تا ۵۷: نمودارهای رگرسیون
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۵۸ تا ۶۲: نمودارهای ماتریسی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۶۳ تا ۶۹: رابط‌های چندنموداری و Figure-level
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۷۰ تا ۸۲: تم، Context و Style
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۸۳ تا ۱۰۵: پالت‌های رنگی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utility-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۰۶ تا ۱۱۰: توابع کمکی (Utility Functions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-seaborn-numpy-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۱۱ تا ۱۱۳: APIهای مهم Seaborn که با محدودیت NumPy-only اجرا نشده‌اند
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سلول‌های ۱۱۴ و ۱۱۵: جدول مرجع سریع و جمع‌بندی
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کدهای جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ریز مطالب تدریس‌شده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        در این جلسه نیامده
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تمرین‌های جلسه
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="06-seaborn">جلسهٔ 06 — مصورسازی داده با کتابخانه seaborn (بخش دوم)<a class="headerlink" href="#06-seaborn" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>بخش:</strong> رویکرد ماژولار در تفکر محاسباتی و مصورسازی داده (بخش ۵ دورهٔ تحلیل داده با پایتون)</li>
+<li><strong>مدت ویدیو:</strong> —</li>
+<li><strong>ویدیو:</strong> https://drive.google.com/file/d/112il_gHnctf6YEENx_bGcdXJdINriEDz/view?usp=sharing</li>
+<li><strong>فایل‌های جلسه:</strong> seaborn_numpy_showcase.zip (شامل نوت‌بوک <code>seaborn_numpy_showcase.ipynb</code> با ۱۱۵ سلول)</li>
+</ul>
+<p>این درسنامه فقط بر پایهٔ نوت‌بوک پیوست نوشته شده و هر ادعا با «سلول N» (شمارهٔ سلول در نوت‌بوک) ارجاع دارد. کدهای مهم عیناً در بخش «کدهای جلسه» آمده‌اند؛ خروجی‌های متنی مهم عیناً نقل شده و خروجی‌های تصویری فقط معرفی می‌شوند.</p>
+<h2 id="_1">خلاصهٔ جلسه<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>نوت‌بوک «نمایش جامع Seaborn با NumPy — همراه با معادل‌های Matplotlib» یک مرور گسترده بر API سیمبورن است و هرجا معادل تقریبی در Matplotlib باشد، همان مثال با Matplotlib هم پیاده‌سازی و مقایسه شده است؛ محدودیت اصلی: فقط numpy، seaborn و matplotlib.pyplot import می‌شوند و pandas/scipy/statsmodels/sklearn به‌کار نمی‌روند (سلول ۱).</li>
+<li>تنظیمات اولیه شامل <code>sns.set_theme(style="whitegrid")</code> و مولد شبه‌تصادفی <code>np.random.default_rng(42)</code> است؛ خروجی نسخه‌ها عیناً: <code>NumPy: 2.2.1</code> و <code>Seaborn: 0.12.2</code> (سلول ۳؛ هرچند سلول ۱ از «0.13 و بالاتر» می‌گوید).</li>
+<li>همهٔ داده‌ها مصنوعی و با NumPy ساخته می‌شوند: n = 320، متغیرهای x/y/z، دو گروه positive-x/negative-x، دادهٔ گاما با چولگی مثبت، چهار دستهٔ A تا D با احتمال‌های 0.20/0.30/0.32/0.18، خط زمان ۲۴ نقطه × ۹ تکرار × دو گروه control/treatment و ماتریس ۸×۱۰ (سلول‌های ۴ و ۵).</li>
+<li>بخش رابطه‌ای: نگاشت معنایی hue/style/size در <code>scatterplot</code> در برابر گروه‌بندی دستی با mask در <code>plt.scatter</code>، تجمیع و <code>errorbar="sd"</code> در <code>lineplot</code> در برابر میانگین±انحراف دستی، faceting خودکار <code>relplot</code> در برابر subplot دستی، و تنها دادهٔ واقعی جلسه یعنی tips با <code>plt.text</code> (سلول‌های ۸، ۱۱، ۱۵، ۱۶ و ۱۷).</li>
+<li>بخش توزیع: <code>histplot</code> با <code>stat="density"</code>، <code>kdeplot</code> با <code>bw_adjust</code> و پیاده‌سازی KDE گاوسی دستی با NumPy (پهنای باند مشابه قاعدهٔ Silverman)، KDE دوبعدی در برابر <code>np.histogram2d</code> + <code>imshow</code>، <code>ecdfplot</code> در برابر <code>step</code> دستی، <code>rugplot</code> در برابر <code>vlines</code> و <code>displot</code> با faceting (سلول‌های ۲۰ تا ۳۱).</li>
+<li>بخش دسته‌ای نه تابع را پوشش می‌دهد: strip، swarm، box، violin، boxen (با تقریب quantile-band)، point، bar، count و catplot؛ هر یک با نزدیک‌ترین معادل Matplotlib/NumPy (سلول‌های ۳۴ تا ۵۱).</li>
+<li>بخش رگرسیون با <code>regplot</code> و <code>residplot</code> و برازش دستی <code>np.polyfit</code> (بدون بازتولید فاصلهٔ اطمینان بوت‌استرپ) و بخش ماتریسی با <code>heatmap</code> (annot و center=0) و <code>clustermap</code> (نیازمند نصب scipy در محیط) پیش می‌رود (سلول‌های ۵۴ تا ۶۲).</li>
+<li>توابع ظاهری (set_theme/axes_style/set_style/plotting_context/set_context/despine/reset)، ۱۶ تابع پالت رنگی، <code>move_legend</code> و <code>color_palette</code> به‌عنوان context manager، سپس جدول مرجع سریع و جمع‌بندی «چه زمانی Seaborn و چه زمانی Matplotlib» (سلول‌های ۷۰ تا ۱۱۵).</li>
+</ul>
+<h2 id="_2">درسنامهٔ کامل<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="import">سلول‌های ۱ و ۲: معرفی نوت‌بوک، محدودیت import و نقشهٔ راه<a class="headerlink" href="#import" title="Permanent link">&para;</a></h3>
+<p>سلول ۱ نوت‌بوک را «مرور گسترده و کاربردی بر API کتابخانه Seaborn نسخه 0.13 و بالاتر» معرفی می‌کند؛ هرجا در Matplotlib تابع یا روش تقریباً معادلی وجود داشته باشد، همان مثال با Matplotlib نیز پیاده‌سازی و مقایسه شده است. محدودیت اصلی نوت‌بوک این است که فقط سه کتابخانه import می‌شوند: <code>numpy</code>، <code>seaborn</code> و <code>matplotlib.pyplot</code>؛ بنابراین هیچ‌کدام از pandas، scipy، statsmodels و sklearn به‌عنوان پکیج داده‌ای/محاسباتی استفاده نمی‌شود و تعدادی از APIهای سیمبورن که رابط عمومی‌شان مشخصاً به DataFrame پانداس وابسته است، عمداً اجرا نشده‌اند (سلول ۱). ایدهٔ اصلی سلول ۱: Matplotlib در درجهٔ اول کتابخانهٔ رسم سطح پایین (low-level) است و Seaborn یک لایهٔ مصورسازی آماری روی Matplotlib که گروه‌بندی، تجمیع داده‌ها، تخمین عدم‌قطعیت، تخمین چگالی، نگاشت معنایی متغیرها، faceting و استایل‌دهی را به‌صورت خودکار انجام می‌دهد؛ در بیشتر مقایسه‌ها نمودار سمت چپ با Seaborn و سمت راست با نزدیک‌ترین روش Matplotlib ساخته شده است. سلول ۲ فهرست ۱۲گانهٔ مطالب را می‌آورد: تنظیمات و دادهٔ مصنوعی، نمودارهای رابطه‌ای، توزیع، دسته‌ای، رگرسیون، ماتریسی، رابط‌های چندنموداری و figure-level، تم/context/style، پالت‌های رنگی، توابع کمکی، APIهای سازگارنشده با NumPy-only و جدول مرجع سریع.</p>
+<h3 id="numpy">سلول‌های ۳ تا ۵: تنظیمات اولیه و دادهٔ مصنوعی با NumPy<a class="headerlink" href="#numpy" title="Permanent link">&para;</a></h3>
+<p>سلول ۳ کتابخانه‌ها را وارد می‌کند، نسخه‌ها را چاپ می‌کند، با <code>sns.set_theme(style="whitegrid")</code> ظاهر پایهٔ نوت‌بوک را تنظیم و با <code>rng = np.random.default_rng(42)</code> مولد شبه‌تصادفی قابل بازتولید می‌سازد. خروجی متنی این سلول عیناً:</p>
+<pre><code>NumPy: 2.2.1
+Seaborn: 0.12.2
+</code></pre>
+<p>سلول ۴ تأکید می‌کند که تولید داده با NumPy مرز میان «پردازش داده» و «مصورسازی داده» را شفاف‌تر می‌کند. سلول ۵ همهٔ داده‌های جلسه را می‌سازد: <code>n = 320</code>؛ <code>x</code> با توزیع نرمال استاندارد، <code>y = 1.8 * x</code> به‌علاوهٔ نویز با انحراف 1.1 و <code>z = -0.7 * x + 0.5 * y</code> به‌علاوهٔ نویز با انحراف 0.8؛ <code>group</code> دو مقدار <code>"positive-x"</code> و <code>"negative-x"</code> بر مبنای <code>x &gt;= 0</code> و <code>size_var = np.abs(z) + 0.2</code>؛ <code>skewed</code> با توزیع گاما (<code>shape=2.2, scale=1.1</code>) برای مثال‌های توزیع؛ چهار دستهٔ <code>"A"</code> تا <code>"D"</code> با احتمال‌های <code>[0.20, 0.30, 0.32, 0.18]</code> و مقادیر <code>cat_value</code> حول آفست‌های 0.0، 1.0، ‎−0.5 و 1.8 که با <code>np.select</code> ساخته می‌شوند؛ دادهٔ خط زمان با <code>time_points = np.arange(24)</code> و <code>reps = 9</code> برای دو گروه <code>"control"</code> و <code>"treatment"</code> که در آن اثر درمان <code>0.8 + 0.03 * time</code> به موج <code>np.sin(time / 3.0)</code> افزوده می‌شود؛ ماتریس <code>8×10</code> با یک ramp خطی <code>np.linspace(-1.5, 1.5, 10)</code>؛ و در پایان <code>corr</code> با <code>np.corrcoef</code> روی ماتریس چهارستونی <code>features</code>. خروجی متنی سلول ۵ عیناً:</p>
+<pre><code>x shape: (320,)
+categorical values: ['A' 'B' 'C' 'D']
+matrix shape: (8, 10)
+</code></pre>
+<h3 id="relational">سلول‌های ۶ تا ۱۷: نمودارهای رابطه‌ای (Relational)<a class="headerlink" href="#relational" title="Permanent link">&para;</a></h3>
+<p>سلول ۶ توابع این بخش را معرفی می‌کند: <code>sns.scatterplot</code>، <code>sns.lineplot</code> و <code>sns.relplot</code>. دو تابع نخست axes-level هستند (داخل یک شیء Axes از Matplotlib رسم می‌شوند) و <code>relplot</code> یک wrapper از نوع figure-level است که کل Figure را می‌سازد و می‌تواند داده‌ها را بر اساس سطر یا ستون به چند پنل تقسیم کند.</p>
+<p>سلول‌های ۷ و ۸ تابع <code>sns.scatterplot</code> را با <code>plt.scatter</code> مقایسه می‌کنند: در سیمبورن نگاشت معنایی متغیرها به <code>hue</code>، <code>size</code> و <code>style</code> مستقیماً پشتیبانی می‌شود؛ در Matplotlib برای رنگ یا marker متفاوت باید آرایه‌ها را خودمان با mask یا slicing جدا کنیم. در کد سلول ۸ سمت سیمبورن <code>hue=group</code>، <code>style=group</code>، <code>size=size_var</code> و <code>sizes=(25, 180)</code> دارد و سمت Matplotlib در یک حلقه روی دو گروه با ماسک <code>group == label</code> و اندازهٔ <code>s=25 + 70 * size_var[mask]</code> رسم می‌کند. سلول ۹ نتیجه را چنین جمع می‌کند که شکل هندسی نقاط تقریباً یکسان است و مزیت سیمبورن تعریف گروه‌بندی به‌صورت declarative است؛ یعنی می‌گوییم «این متغیر را به رنگ/اندازه/استایل نگاشت کن»، به‌جای تقسیم دستی داده به زیرمجموعه‌ها.</p>
+<p>سلول‌های ۱۰ و ۱۱ <code>sns.lineplot</code> را آماری‌تر از یک خط سادهٔ Matplotlib معرفی می‌کنند: وقتی برای یک مقدار x چند مشاهده هست، سیمبورن می‌تواند تجمیع کند (معمولاً با میانگین)، عدم‌قطعیت را تخمین بزند، با <code>hue</code> گروه‌بندی کند و برای هر گروه روند خلاصه رسم کند. در کد سلول ۱۱ با <code>estimator=np.mean</code> و <code>errorbar="sd"</code> میانگین و ±۱ انحراف معیار نمایش داده می‌شود و سمت Matplotlib همین محاسبات با حلقهٔ mask و <code>fill_between</code> به‌صورت دستی انجام شده است. خروجی این سلول چند هشدار FutureWarning دارد (دربارهٔ <code>use_inf_as_na</code> و grouping پانداس) به‌همراه <code>&lt;Figure size 1400x500 with 2 Axes&gt;</code>. سلول ۱۲ یک مثال مستقل Matplotlib از <code>plt.annotate('local max', xy=(2, 1), xytext=(3, 1.5), arrowprops=dict(facecolor='black', shrink=0.05))</code> روی منحنی کسینوس با <code>plt.ylim(-2, 2)</code> است. سلول ۱۳ تفاوت را چنین می‌گوید: <code>plt.plot</code> فقط خطی را رسم می‌کند که مستقیماً به آن داده شده، اما <code>sns.lineplot</code> می‌تواند گروه‌ها را تشخیص دهد و از مشاهدات تکراری خط خلاصه و عدم‌قطعیت بسازد.</p>
+<p>سلول ۱۴ تابع <code>sns.relplot</code> را معرفی می‌کند که scatterplot یا lineplot را در یک رابط figure-level قرار می‌دهد؛ پارامترهای مهم آن: <code>kind="scatter"</code> یا <code>"line"</code>، <code>col</code> و <code>row</code> برای faceting، <code>hue</code>/<code>style</code>/<code>size</code> و <code>col_wrap</code> برای تعداد زیاد facetها. معادل Matplotlib تک‌تابعی ندارد و نزدیک‌ترین روش، ساخت دستی subplotها و loop روی زیرمجموعه‌های داده است. سلول ۱۵ همین را اجرا می‌کند: <code>relplot</code> با <code>col=line_group</code>، <code>kind="line"</code>، <code>estimator=np.mean</code> و <code>errorbar="sd"</code> و در پایان <code>g.set_axis_labels</code> و <code>g.set_titles("{col_name}")</code>. سلول ۱۶ معادل دستی Matplotlib را با <code>plt.subplots(1, 2, sharey=True)</code> و حلقهٔ <code>zip(axes, np.unique(line_group))</code> و محاسبهٔ دستی میانگین/انحراف می‌سازد.</p>
+<p>سلول ۱۷ تنها جای نوت‌بوک است که دادهٔ واقعی بارگذاری می‌شود: <code>tips = sns.load_dataset("tips")</code>؛ سپس <code>sns.scatterplot(data=tips, x="total_bill", y="tip")</code> و افزودن یک برچسب متنی با <code>plt.text(x=20, y=5, s="Highest tip", fontsize=12, color='red')</code>.</p>
+<h3 id="distribution">سلول‌های ۱۸ تا ۳۱: نمودارهای توزیع (Distribution)<a class="headerlink" href="#distribution" title="Permanent link">&para;</a></h3>
+<p>سلول ۱۸ API توزیع‌ها را «یکی از قدرتمندترین بخش‌های Seaborn» می‌نامد و توابع <code>histplot</code>، <code>kdeplot</code>، <code>ecdfplot</code>، <code>rugplot</code> و <code>displot</code> را فهرست می‌کند.</p>
+<p>سلول‌های ۱۹ و ۲۰ <code>sns.histplot</code> را با <code>plt.hist</code> مقایسه می‌کنند؛ مزیت‌های ذکرشده: نرمال‌سازی با <code>stat</code>، گروه‌بندی با <code>hue</code>، نحوهٔ نمایش چند توزیع با <code>element</code> و <code>multiple</code>، افزودن اختیاری KDE و تنظیمات ظاهری پیش‌فرض مناسب‌تر. کد سلول ۲۰ هیستوگرام نرمال‌شده بر حسب چگالی را مقایسه می‌کند: سمت سیمبورن <code>stat="density"</code> و سمت Matplotlib <code>density=True</code>، هر دو با <code>bins=25</code> روی دادهٔ <code>skewed</code>.</p>
+<p>سلول‌های ۲۱ و ۲۲ به KDE می‌پردازند: KDE یا Kernel Density Estimation یک تخمین نرم و پیوسته از چگالی احتمال است؛ در pyplot تخمین‌گر مستقیم KDE وجود ندارد و برای حفظ محدودیت NumPy-only، سمت راست یک KDE گاوسی ساده مستقیماً با NumPy پیاده‌سازی شده است. پارامترهای مهم <code>kdeplot</code>: <code>bw_adjust</code>، <code>fill</code>، <code>cut</code>، <code>cumulative</code> و <code>common_norm</code>. در کد سلول ۲۲ سمت سیمبورن <code>fill=True, bw_adjust=0.8</code> دارد و سمت دستی با شبکهٔ ۴۰۰ نقطه‌ای، پهنای باند <code>1.06 * np.std(skewed) * len(skewed) ** (-1/5)</code> (با نظرنویس «مشابه قاعدهٔ Silverman»)، هستهٔ گاوسی <code>np.exp(-0.5 * u**2) / np.sqrt(2 * np.pi)</code> و میان‌گیری روی نقاط، چگالی ساخته و با <code>fill_between</code> رسم می‌شود.</p>
+<p>سلول‌های ۲۳ تا ۲۵ KDE دوبعدی را مقایسه می‌کنند: <code>sns.kdeplot(x=x, y=y, fill=True, levels=8, thresh=0.05)</code> در برابر نزدیک‌ترین نمایش سادهٔ Matplotlib یعنی <code>np.histogram2d(x, y, bins=35, density=True)</code> و نمایش آن با <code>imshow</code> (origin="lower"، aspect="auto" و extent ساخته‌شده از لبه‌های سطل‌ها). خروجی این سلول علاوه بر هشدارها، عبارت <code>[خطا: AttributeError]</code> و <code>&lt;Figure size 1300x500 with 2 Axes&gt;</code> را ثبت کرده است. سلول ۲۵ یادآوری می‌کند که نمایش سمت راست از نظر ریاضی معادل KDE نیست و فقط نزدیک‌ترین نمایش چگالی بدون dependency اضافی است.</p>
+<p>سلول‌های ۲۶ و ۲۷ ECDF را مقایسه می‌کنند: ECDF یا Empirical Cumulative Distribution Function برای هر x نشان می‌دهد چه نسبتی از مشاهدات کوچک‌تر یا مساوی آن هستند؛ سمت سیمبورن <code>sns.ecdfplot</code> و سمت دستی با <code>np.sort</code> و <code>np.arange(1, n+1) / n</code> و رسم <code>step(..., where="post")</code>. سلول‌های ۲۸ و ۲۹ rugplot را مقایسه می‌کنند: rug plot برای هر مشاهده یک خط یا tick کوچک روی محور می‌گذارد و تقریباً یک wrapper ساده است؛ سمت سیمبورن <code>height=0.25</code> روی <code>sample = skewed[:80]</code> و سمت Matplotlib <code>axes[1].vlines(sample, 0, 0.25)</code>.</p>
+<p>سلول‌های ۳۰ و ۳۱ <code>sns.displot</code> را معرفی می‌کنند: رابط figure-level برای نمودارهای توزیع که می‌تواند histogram با <code>kind="hist"</code>، KDE با <code>kind="kde"</code> و ECDF با <code>kind="ecdf"</code> بسازد و faceting سطری/ستونی و گروه‌بندی معنایی را پشتیبانی می‌کند؛ در Matplotlib معادل تک‌دستوری مستقیم ندارد. کد سلول ۳۱ <code>displot</code> با <code>x=y</code>، <code>col=group</code> و <code>kind="hist"</code>، <code>bins=18</code> و <code>stat="density"</code> را اجرا می‌کند.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+<code>bw_adjust</code> ضریب پهنای باند KDE است؛ مقدار کوچک‌تر منحنی را ناهموارتر و مقدار بزرگ‌تر هموارتر نشان می‌دهد. <code>stat="density"</code> و <code>density=True</code> هر دو ارتفاع میله‌ها را به‌گونه‌ای مقیاس می‌کنند که مساحت کل هیستوگرام برابر ۱ شود.</p>
+</blockquote>
+<h3 id="categorical">سلول‌های ۳۲ تا ۵۱: نمودارهای دسته‌ای (Categorical)<a class="headerlink" href="#categorical" title="Permanent link">&para;</a></h3>
+<p>سلول ۳۲ رسم داده‌های دسته‌ای را یکی دیگر از نقاط قوت اصلی سیمبورن می‌داند و نه تابع را فهرست می‌کند: <code>stripplot</code>، <code>swarmplot</code>، <code>boxplot</code>، <code>violinplot</code>، <code>boxenplot</code>، <code>pointplot</code>، <code>barplot</code>، <code>countplot</code> و <code>catplot</code>.</p>
+<ul>
+<li><strong>سلول‌های ۳۳ و ۳۴ — stripplot در برابر scatter دارای jitter:</strong> strip plot تک‌تک مشاهدات را در هر دسته نشان می‌دهد؛ سیمبورن موقعیت دسته‌ها و jitter را خودکار مدیریت می‌کند (<code>jitter=0.25</code>) و در Matplotlib نگاشت دسته به عدد و jitter با <code>rng.uniform(-0.18, 0.18)</code> و <code>np.full(len(vals), i) + jitter</code> دستی ساخته می‌شود.</li>
+<li><strong>سلول‌های ۳۵ و ۳۶ — swarmplot:</strong> شبیه strip plot است اما سیمبورن موقعیت نقاط را طوری تنظیم می‌کند که هم‌پوشانی کاهش یابد و ساختار دسته‌ای حفظ شود؛ Matplotlib تابع مستقیم برای beeswarm layout ندارد و scatter دارای jitter فقط تقریب است، زیرا jitter تصادفی برخورد نقاط را فعالانه برطرف نمی‌کند. کد سلول ۳۶ روی <code>subset = np.arange(180)</code> با <code>size=4</code> اجرا شده و سمت دستی از <code>rng.uniform(-0.20, 0.20)</code> و <code>s=18</code> استفاده می‌کند.</li>
+<li><strong>سلول‌های ۳۷ و ۳۸ — boxplot:</strong> دو تابع از نظر مفهومی بسیار نزدیک‌اند؛ سیمبورن برچسب‌های دسته‌ای را خودکار مدیریت می‌کند و با <code>hue</code> خوب ترکیب می‌شود، در Matplotlib معمولاً برای هر box یک آرایهٔ عددی مجزا لازم است (<code>arrays_by_cat</code> و <code>tick_labels=categories</code>).</li>
+<li><strong>سلول‌های ۳۹ و ۴۰ — violinplot:</strong> هر دو violin plot می‌کشند؛ سیمبورن به آماده‌سازی کمتری نیاز دارد و گزینه‌های <code>inner</code>، <code>split</code>، <code>density_norm</code> و گروه‌بندی معنایی را می‌دهد؛ کد سیمبورن <code>inner="quart"</code> دارد و کد Matplotlib با <code>showmeans=False, showmedians=True</code> و <code>positions=np.arange(len(categories)) + 1</code> اجرا می‌شود.</li>
+<li><strong>سلول‌های ۴۱ و ۴۲ — boxenplot:</strong> boxen plot مفهوم box plot را با نمایش سطوح quantile بیشتری گسترش می‌دهد و برای دیتاست‌های بزرگ‌تر و بررسی رفتار tailها مفید است؛ Matplotlib تابع داخلی ندارد و پنل سمت راست با بازه‌های quantile تو‌در‌تو و <code>fill_between</code> این ایده را تقریب می‌زند: جفت‌چارک‌های <code>(0.25, 0.75)</code>، <code>(0.125, 0.875)</code> و <code>(0.0625, 0.9375)</code> با عرض‌های <code>[0.55, 0.38, 0.22]</code> و خط میانه با <code>np.median</code>.</li>
+<li><strong>سلول‌های ۴۳ و ۴۴ — pointplot در برابر errorbar:</strong> pointplot برای هر دسته یک مقدار خلاصه تخمین می‌زند و خلاصه‌ها را به هم وصل می‌کند؛ در هر دو پنل میانگین به‌عنوان estimator و انحراف معیار به‌عنوان error bar استفاده شده است. سمت سیمبورن <code>estimator=np.mean, errorbar="sd"</code> و سمت دستی <code>plt.errorbar</code> با <code>yerr=stds</code> و <code>capsize=4</code>.</li>
+<li><strong>سلول‌های ۴۵ و ۴۶ — barplot در برابر plt.bar:</strong> bar plot در سیمبورن «صرفاً تابعی برای رسم میله نیست»؛ ابتدا روی مشاهدات هر دسته یک estimator محاسبه و سپس رسم می‌کند. هر دو سمت میانگین ± انحراف معیار را نشان می‌دهند؛ سمت Matplotlib از <code>means</code> و <code>stds</code> محاسبه‌شده در سلول ۴۴ با <code>axes[1].bar(..., yerr=stds, capsize=4)</code> استفاده می‌کند.</li>
+<li><strong>سلول‌های ۴۷ و ۴۸ — countplot:</strong> تعداد وقوع هر دسته را خودکار محاسبه می‌کند؛ در Matplotlib ابتدا countها با <code>np.unique(category, return_counts=True)</code> محاسبه و سپس با دیکشنری <code>count_map</code> و <code>ordered_counts</code> به <code>bar</code> داده می‌شوند.</li>
+<li><strong>سلول‌های ۴۹ تا ۵۱ — catplot:</strong> wrapper بسیاری از توابع categorical از نوع axes-level است؛ مقادیر مهم <code>kind</code>: <code>"strip"</code>، <code>"swarm"</code>، <code>"box"</code>، <code>"violin"</code>، <code>"boxen"</code>، <code>"point"</code>، <code>"bar"</code> و <code>"count"</code> و با <code>row</code> و <code>col</code> faceting اضافه می‌کند. کد سلول ۵۰ با <code>facet_group = np.where(y &gt;= np.median(y), "high-y", "low-y")</code> و <code>kind="box"</code> دو پنل می‌سازد و سلول ۵۱ همان را با boxplot دستی Matplotlib بازتولید می‌کند.</li>
+</ul>
+<h3 id="_3">سلول‌های ۵۲ تا ۵۷: نمودارهای رگرسیون<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>سلول ۵۲ توابع این بخش را <code>regplot</code> و <code>residplot</code> معرفی می‌کند و می‌گوید <code>lmplot</code> جداگانه توضیح داده خواهد شد، زیرا API عمومی آن حول داده‌های جدولی (<code>data</code>) طراحی شده است.</p>
+<p>سلول‌های ۵۳ و ۵۴ regplot را مقایسه می‌کنند: regplot یک scatter plot می‌کشد و هم‌زمان یک مدل رگرسیون برازش می‌دهد؛ در تنظیمات پیش‌فرض کاربرد رایج آن شبیه برازش خط مستقیم همراه با نمایش عدم‌قطعیت فاصلهٔ اطمینان است. سمت Matplotlib با <code>np.polyfit(x, y, deg=1)</code> و <code>np.polyval</code> خط برازش می‌شود، اما طبق متن سلول ۵۳ «فاصلهٔ اطمینان bootstrap در Seaborn را بازتولید نمی‌کنیم». سلول ۵۵ گزینه‌های کاربردی regplot را نام می‌برد: <code>order</code>، <code>robust</code>، <code>logistic</code>، <code>lowess</code>، <code>x_bins</code>، <code>x_estimator</code> و <code>truncate</code>؛ برخی گزینه‌های پیشرفته به dependencyهای اختیاری متکی‌اند و مثال اجرایی نوت‌بوک به رگرسیون خطی معمولی محدود شده است.</p>
+<p>سلول‌های ۵۶ و ۵۷ residplot را مقایسه می‌کنند: residual plot کمک می‌کند تشخیص دهیم آیا مدل رگرسیون ساختار مهمی را از دست داده است؛ residual به‌صورت <code>e_i = y_i - ŷ_i</code> تعریف شده است. سمت سیمبورن <code>sns.residplot(x=x, y=y, lowess=False)</code> و سمت دستی <code>fitted = np.polyval(coef, x)</code>، <code>residuals = y - fitted</code> و خط افقی صفر با <code>axhline(0)</code>.</p>
+<h3 id="_4">سلول‌های ۵۸ تا ۶۲: نمودارهای ماتریسی<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>سلول ۵۸ توابع <code>heatmap</code> و <code>clustermap</code> را معرفی می‌کند.</p>
+<p>سلول‌های ۵۹ و ۶۰ heatmap را با imshow مقایسه می‌کنند: heatmap یک رابط سطح‌بالاتر برای نمایش ماتریس است و نسبت به imshow به‌سادگی annotation روی سلول‌ها، masking، جداکنندهٔ میان سلول‌ها، مدیریت بهتر پالت diverging حول یک مرکز مشخص و کنترل راحت‌تر labelها و colorbar را اضافه می‌کند. کد سلول ۶۰ روی ماتریس همبستگی <code>corr</code> با <code>annot=True, fmt=".2f", vmin=-1, vmax=1, center=0, square=True</code> اجرا می‌شود و سمت Matplotlib همان اعداد با حلقهٔ دوتایی و <code>axes[1].text</code> روی تصویر <code>imshow</code> درج و <code>fig.colorbar</code> اضافه می‌شود.</p>
+<p>سلول‌های ۶۱ و ۶۲ clustermap را معرفی می‌کنند: clustermap با hierarchical clustering ترتیب سطرها و ستون‌ها را تغییر می‌دهد و dendrogramها را هم نمایش می‌دهد؛ در Matplotlib معادل تک‌دستوری نزدیکی وجود ندارد، زیرا Matplotlib خودش الگوریتم hierarchical clustering ارائه نمی‌کند. طبق نکتهٔ داخل سلول ۶۱، clustermap برای hierarchical clustering در داخل سیمبورن از SciPy استفاده می‌کند؛ در این نوت‌بوک SciPy مستقیماً import نشده اما برای اجرای این تابع باید در محیط نصب باشد. کد سلول ۶۲ با <code>z_score=0</code>، <code>figsize=(8, 7)</code> و <code>cmap="vlag"</code> اجرا شده است.</p>
+<h3 id="figure-level">سلول‌های ۶۳ تا ۶۹: رابط‌های چندنموداری و Figure-level<a class="headerlink" href="#figure-level" title="Permanent link">&para;</a></h3>
+<p>سلول‌های ۶۴ تا ۶۶ jointplot را مقایسه می‌کنند: jointplot یک نمودار دوبعدی اصلی در مرکز و توزیع حاشیه‌ای برای x و y را در یک Figure ترکیب می‌کند؛ مقادیر رایج <code>kind</code> شامل <code>"scatter"</code>، <code>"kde"</code>، <code>"hist"</code>، <code>"hex"</code>، <code>"reg"</code> و <code>"resid"</code> هستند. Matplotlib می‌تواند این layout را با GridSpec بسازد اما سیمبورن آن را در یک فراخوانی سطح‌بالا خلاصه می‌کند. کد سلول ۶۵ <code>sns.jointplot(x=x, y=y, kind="scatter", height=6)</code> است و کد سلول ۶۶ معادل دستی با <code>fig.add_gridspec(2, 2, width_ratios=(4, 1), height_ratios=(1, 4), hspace=0.05, wspace=0.05)</code>، سه subplot و دو هیستوگرام حاشیه‌ای با <code>tick_params(labelbottom=False)</code> و <code>tick_params(labelleft=False)</code> ساخته می‌شود.</p>
+<p>سلول‌های ۶۷ و ۶۸ JointGrid را معرفی می‌کنند: JointGrid سازوکار layout پشت jointplot را در اختیار می‌گذارد و زمانی مناسب است که بخواهیم تابع رسم بخش joint و توابع marginal را مستقل انتخاب کنیم؛ از jointplot انعطاف‌پذیرتر اما کدبرتر است. کد سلول ۶۸: <code>g.plot_joint(sns.scatterplot, alpha=0.5)</code> و <code>g.plot_marginals(sns.histplot, bins=20, ...)</code>.</p>
+<p>سلول ۶۹ سه wrapper figure-level را جمع می‌کند: <code>relplot</code> برای نمودارهای رابطه‌ای، <code>displot</code> برای توزیع‌ها و <code>catplot</code> برای نمودارهای دسته‌ای؛ بزرگ‌ترین مزیت آن‌ها نسبت به توابع axes-level «faceting خودکار» است. معادل پایه در Matplotlib تقریباً همیشه شامل پنج مرحله است: ساخت شبکهٔ subplot، تقسیم آرایه‌ها به زیرمجموعه‌ها، loop روی پنل‌ها، رسم دستی نمودار مناسب و هماهنگ‌سازی labelها، legendها، محدودهٔ محورها و titleها. مثال اجرایی هر سه wrapper در بخش‌های قبلی آمده است.</p>
+<h3 id="context-style">سلول‌های ۷۰ تا ۸۲: تم، Context و Style<a class="headerlink" href="#context-style" title="Permanent link">&para;</a></h3>
+<p>سلول ۷۰ توابع این بخش را فهرست می‌کند: <code>set_theme</code>، <code>axes_style</code>، <code>set_style</code>، <code>plotting_context</code>، <code>set_context</code>، <code>despine</code>، <code>reset_defaults</code> و <code>reset_orig</code>؛ این توابع ظاهر پیش‌فرض نمودارها را تغییر می‌دهند.</p>
+<ul>
+<li><strong>سلول‌های ۷۱ و ۷۲ — set_theme:</strong> ورودی اصلی و راحت سیمبورن برای استایل سراسری؛ می‌تواند style (<code>"darkgrid"</code>، <code>"whitegrid"</code>، <code>"dark"</code>، <code>"white"</code>، <code>"ticks"</code>)، context (<code>"paper"</code>، <code>"notebook"</code>، <code>"talk"</code>، <code>"poster"</code>)، palette، font و پارامترهای سفارشی rc را تنظیم کند. معادل Matplotlib تغییر مستقیم <code>plt.rcParams</code> یا انتخاب یک style است. کد سلول ۷۲ با <code>style="darkgrid"</code> رسم و در پایان به <code>whitegrid</code> بازمی‌گردد.</li>
+<li><strong>سلول‌های ۷۳ و ۷۴ — axes_style به‌عنوان context manager:</strong> می‌تواند پارامترهای style را برگرداند یا داخل بلوک <code>with</code> موقتاً فعال کند. کد سلول ۷۴ هشت کلید اول style سفیدgrid را چاپ می‌کند و سپس در بلوک <code>with sns.axes_style("ticks")</code> یک شکل موقت می‌کشد. خروجی متنی این سلول عیناً:
+  <code>Some whitegrid style keys:
+  figure.facecolor: white
+  axes.labelcolor: .15
+  xtick.direction: out
+  ytick.direction: out
+  xtick.color: .15
+  ytick.color: .15
+  axes.axisbelow: True
+  grid.linestyle: -</code></li>
+<li><strong>سلول‌های ۷۵ و ۷۶ — set_style:</strong> ظاهر کلی axesها را تغییر می‌دهد بدون دست‌کاری بیشتر تنظیمات context؛ نسخه‌ای محدودتر و متمرکز بر style نسبت به set_theme. کد سلول ۷۶ با <code>"white"</code> رسم و به <code>"whitegrid"</code> بازمی‌گردد.</li>
+<li><strong>سلول‌های ۷۷ و ۷۸ — plotting_context و set_context:</strong> context عمدتاً تنظیمات مقیاس را تغییر می‌دهد: اندازهٔ فونت‌ها، ضخامت خطوط و اندازهٔ markerها؛ <code>plotting_context</code> می‌تواند موقت باشد (داخل <code>with</code>) و <code>set_context</code> سراسری است. کد سلول ۷۸ با <code>with sns.plotting_context("talk")</code> رسم و با <code>sns.set_context("notebook")</code> بازمی‌گردد.</li>
+<li><strong>سلول‌های ۷۹ و ۸۰ — despine:</strong> borderهای انتخاب‌شدهٔ axes را حذف می‌کند؛ در Matplotlib باید visibility هر spine را جداگانه تنظیم کرد (<code>spines["top"].set_visible(False)</code> و <code>spines["right"].set_visible(False)</code>).</li>
+<li><strong>سلول‌های ۸۱ و ۸۲ — reset_defaults و reset_orig:</strong> <code>reset_defaults()</code> پارامترها را به پیش‌فرض‌های سیمبورن برمی‌گرداند و <code>reset_orig()</code> تنظیمات rc اصلی Matplotlib را که هنگام import شدن سیمبورن ثبت شده‌اند بازیابی می‌کند؛ هر دو مربوط به global state هستند و مقایسهٔ تصویری side-by-side برایشان معنادار نیست. نزدیک‌ترین عملیات Matplotlib برای reset کردن rc parameters تابع <code>plt.rcdefaults()</code> است. کد سلول ۸۲ <code>sns.reset_defaults()</code> را اجرا و پیام <code>Called sns.reset_defaults()</code> را چاپ می‌کند و <code>reset_orig()</code> را به‌صورت نظرنویس (به‌همراه <code>plt.rcdefaults()</code>) نگه می‌دارد تا ظاهر مثال‌های بعدی تغییر نکند.</li>
+</ul>
+<h3 id="_5">سلول‌های ۸۳ تا ۱۰۵: پالت‌های رنگی<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>سلول ۸۳ می‌گوید سیمبورن ابزارهای متنوعی برای ساخت و مدیریت palette دارد و ۱۶ تابع را فهرست می‌کند: <code>color_palette</code>، <code>set_palette</code>، <code>palplot</code>، <code>hls_palette</code>، <code>husl_palette</code>، <code>light_palette</code>، <code>dark_palette</code>، <code>blend_palette</code>، <code>cubehelix_palette</code>، <code>diverging_palette</code>، <code>mpl_palette</code>، <code>xkcd_palette</code>، <code>crayon_palette</code>، <code>saturate</code>، <code>desaturate</code> و <code>set_color_codes</code>.</p>
+<ul>
+<li><strong>سلول‌های ۸۴ و ۸۵ — color_palette و palplot:</strong> <code>color_palette</code> یک شیء palette شبیه list برمی‌گرداند؛ کاربردهای مهم: دسترسی به paletteهای نام‌گذاری‌شدهٔ سیمبورن، استفاده از نام colormapهای Matplotlib، تکرار/cycle کردن رنگ‌ها و استفاده به‌عنوان context manager. <code>palplot</code> تابع کمکی کوچکی است که palette را به شکل بلوک‌های رنگی نمایش می‌دهد. خروجی متنی سلول ۸۵ عیناً: <code>First color: (0.2980392156862745, 0.4470588235294118, 0.6901960784313725)</code>.</li>
+<li><strong>سلول‌های ۸۶ و ۸۷ — set_palette:</strong> چرخهٔ رنگ پیش‌فرض متغیرهای categorical را تغییر می‌دهد؛ نزدیک‌ترین مفهوم Matplotlib تغییر color cycle مربوط به axes در rcParams است. کد سلول ۸۷ با <code>"muted"</code> پنج خط می‌کشد و به <code>"deep"</code> بازمی‌گردد.</li>
+<li><strong>سلول‌های ۸۸ و ۸۹ — hls_palette و husl_palette:</strong> هر دو hueهایی با فاصلهٔ تقریباً یکنواخت تولید می‌کنند؛ hls از فضای رنگ HLS استفاده می‌کند و husl تلاش می‌کند شدت ادراکی رنگ‌ها میان hueها یکنواخت‌تر باشد؛ برای متغیرهای categorical با تعداد کلاس‌های زیاد مفیدند. کد سلول ۸۹ هر دو را با ۱۰ رنگ با <code>palplot</code> نمایش می‌دهد.</li>
+<li><strong>سلول‌های ۹۰ و ۹۱ — light_palette و dark_palette:</strong> بر اساس یک رنگ پایه palette ترتیبی (sequential) می‌سازند؛ light از روشن به رنگ پایه/اشباع‌تر و dark از تیره به رنگ پایه/اشباع‌تر. کد سلول ۹۱ با <code>"seagreen"</code> و <code>"purple"</code> و <code>n_colors=8</code> اجرا می‌شود.</li>
+<li><strong>سلول‌های ۹۲ و ۹۳ — blend_palette:</strong> بین دو یا چند رنگ interpolation انجام می‌دهد و برای ساخت gradient پیوسته یا discrete سفارشی بدون interpolation دستی RGB مفید است؛ کد سلول ۹۳ با <code>["navy", "white", "firebrick"]</code> و <code>n_colors=11</code> است.</li>
+<li><strong>سلول‌های ۹۴ و ۹۵ — cubehelix_palette:</strong> روشنایی را تقریباً یکنواخت و monotonic تغییر می‌دهد؛ برای داده‌های کمی مرتب‌شده و حتی نمایش grayscale مناسب است. کد سلول ۹۵ با <code>n_colors=10, start=0.5, rot=-0.8, dark=0.15, light=0.85</code>.</li>
+<li><strong>سلول‌های ۹۶ و ۹۷ — diverging_palette:</strong> اختلاف در دو سمت یک مرکز معنادار را برجسته می‌کند؛ مثال‌های متن سلول: correlation حول صفر، تغییرات حول صفر و residualها حول صفر؛ مخصوصاً برای heatmapهایی که مرکز معنادار دارند. کد سلول ۹۷: <code>sns.diverging_palette(240, 10, n=11)</code>.</li>
+<li><strong>سلول‌های ۹۸ و ۹۹ — mpl_palette:</strong> تعدادی رنگ را از palette یا colormap موجود در Matplotlib sample می‌کند و به‌صورت شیء palette سیمبورن برمی‌گرداند؛ کد سلول ۹۹ با <code>("viridis", 10)</code>.</li>
+<li><strong>سلول‌های ۱۰۰ و ۱۰۱ — xkcd_palette و crayon_palette:</strong> نام‌های قابل‌فهم برای انسان را از دیکشنری‌های رنگ داخلی به مقادیر RGB تبدیل می‌کنند؛ کاربرد بیشتر utility است نه مصورسازی آماری. کد سلول ۱۰۱ با چهار رنگ <code>"denim blue"</code>، <code>"pale red"</code>، <code>"medium green"</code>، <code>"golden yellow"</code> و چهار رنگ <code>"Brick Red"</code>، <code>"Forest Green"</code>، <code>"Cerulean"</code>، <code>"Goldenrod"</code>.</li>
+<li><strong>سلول‌های ۱۰۲ و ۱۰۳ — saturate و desaturate:</strong> میزان saturation یک رنگ را تغییر می‌دهند؛ Matplotlib می‌تواند رنگ نتیجه را نمایش دهد اما سیمبورن خود تبدیل را در اختیار می‌گذارد. کد سلول ۱۰۳ با پایهٔ <code>"royalblue"</code> و <code>desaturate(base, 0.35)</code> سه بلوک رنگ را کنار هم می‌گذارد.</li>
+<li><strong>سلول‌های ۱۰۴ و ۱۰۵ — set_color_codes:</strong> کدهای کوتاه رنگ Matplotlib مانند <code>"b"</code>، <code>"g"</code> و <code>"r"</code> را به رنگ‌هایی از خانوادهٔ paletteهای سیمبورن نگاشت می‌کند؛ بیشتر در کدهایی با مشخص‌کننده‌های قدیمی تک‌حرفی مفید است. کد سلول ۱۰۵ با <code>set_color_codes("muted")</code> دو خط <code>"b-"</code> و <code>"r-"</code> می‌کشد و به <code>"deep"</code> بازمی‌گردد.</li>
+</ul>
+<h3 id="utility-functions">سلول‌های ۱۰۶ تا ۱۱۰: توابع کمکی (Utility Functions)<a class="headerlink" href="#utility-functions" title="Permanent link">&para;</a></h3>
+<p>سلول‌های ۱۰۷ و ۱۰۸ move_legend را مقایسه می‌کنند: این تابع یک helper راحت برای جابه‌جایی legend موجود پس از ساخته‌شدن توسط سیمبورن است؛ تابع legend در Matplotlib هم همان موقعیت را تنظیم می‌کند اما ممکن است لازم باشد آرگومان‌های legend دوباره مشخص شوند. کد سیمبورن <code>sns.move_legend(axes[0], "upper left", bbox_to_anchor=(1, 1))</code> و کد Matplotlib <code>axes[1].legend(loc="upper left", bbox_to_anchor=(1, 1))</code> است.</p>
+<p>سلول‌های ۱۰۹ و ۱۱۰ قابلیت کمتر شناخته‌شدهٔ استفاده از <code>sns.color_palette(...)</code> داخل بلوک <code>with</code> را نشان می‌دهند تا color cycle پیش‌فرض فقط موقتاً تغییر کند؛ کد سلول ۱۱۰ با <code>with sns.color_palette("Set2")</code> پنج خط کسینوس می‌کشد.</p>
+<h3 id="api-seaborn-numpy-only">سلول‌های ۱۱۱ تا ۱۱۳: APIهای مهم Seaborn که با محدودیت NumPy-only اجرا نشده‌اند<a class="headerlink" href="#api-seaborn-numpy-only" title="Permanent link">&para;</a></h3>
+<p>سلول ۱۱۱ توضیح می‌دهد که برخی رابط‌های سیمبورن عمداً حول DataFrame پانداس طراحی شده‌اند و استفاده از آن‌ها قانون این تمرین (عدم import/استفاده از pandas به‌عنوان container ورودی) را نقض می‌کند:</p>
+<ul>
+<li><strong><code>sns.pairplot</code>:</strong> ماتریسی از scatter plot می‌سازد که معمولاً روی قطر اصلی نمودارهای تک‌متغیره قرار دارند؛ در Seaborn 0.13.x یک ndarray سادهٔ NumPy به‌طور مستقیم توسط pairplot پذیرفته نمی‌شود. به‌جای آن، سلول ۱۱۲ یک scatter-matrix کوچک را فقط با importهای مجاز و به‌صورت دستی می‌سازد: شبکهٔ ۴×۴ که قطرش هیستوگرام (<code>bins=18</code>) و خانه‌های دیگر scatter با <code>s=8, alpha=0.45</code> هستند.</li>
+<li><strong><code>sns.PairGrid</code>:</strong> کلاس سطح پایین‌تری که پشت layoutهای pairwise قرار دارد؛ رابط عمومی معمول آن در 0.13.x منبع دادهٔ indexed و شبیه DataFrame انتظار دارد و چون pandas ممنوع است، اجرا نمی‌شود.</li>
+<li><strong><code>sns.FacetGrid</code>:</strong> کلاس عمومی faceting که بسیاری از توابع figure-level بر پایهٔ آن ساخته شده‌اند؛ مطمئن‌ترین روش استفاده، داده‌های جدولی با نام ستون‌هاست و برای کار سخت‌گیرانهٔ NumPy-only، توابع <code>relplot</code>، <code>displot</code> و <code>catplot</code> در بسیاری از سناریوها مناسب‌ترند، زیرا آرایه‌های برداری را مستقیماً می‌پذیرند.</li>
+<li><strong><code>sns.lmplot</code>:</strong> رسم رگرسیون را با faceting ترکیب می‌کند و طراحی عمومی آن انتظار دارد <code>data</code> و نام متغیرها را دریافت کند؛ اگر فقط آرایهٔ NumPy داریم، می‌توان از <code>sns.regplot</code> برای یک axes رگرسیون و subplotهای دستی Matplotlib برای چند گروه استفاده کرد.</li>
+<li><strong><code>sns.load_dataset</code> و <code>sns.get_dataset_names</code>:</strong> طبق متن سلول ۱۱۳ این توابع «حذف شده‌اند»، زیرا برای دانلود/فهرست‌کردن datasetهای نمونهٔ سیمبورن‌اند و با هدف نوت‌بوک مستقل و NumPy-only هم‌خوانی ندارند و ممکن است به اینترنت نیاز داشته باشند. (با این حال، همان‌طور که در سلول ۱۷ گذشت، یک فراخوانی <code>load_dataset("tips")</code> در نوت‌بوک باقی مانده و اجرا شده است.)</li>
+<li><strong><code>seaborn.objects</code>:</strong> سیمبورن جدید یک grammar شیءگرا هم دارد؛ این API عملاً یک API دوم با markها، transformها، statisticها، scaleها و مفاهیم layout مخصوص خودش است و این نوت‌بوک روی API کلاسیک و تابعی تمرکز کرده تا مقایسهٔ مستقیم هر تابع با Matplotlib ساده‌تر باشد.</li>
+</ul>
+<p>در فایل نوت‌بوک، واژهٔ «این» به ابتدای سطرهای کدِ این بخش‌ها (سلول‌های ۱، ۱۱۱ و ۱۱۳) چسبیده است؛ این واژه هنگام نقل کدهای استفادهٔ معمول در بخش «کدهای جلسه» حذف شده است.</p>
+<h3 id="_6">سلول‌های ۱۱۴ و ۱۱۵: جدول مرجع سریع و جمع‌بندی<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>سلول ۱۱۴ جدولی با چهار ستون «تابع Seaborn / کاربرد اصلی / نزدیک‌ترین ایده در Matplotlib / چیزی که Seaborn عمدتاً اضافه می‌کند» برای بیش از ۳۰ تابع می‌آورد؛ چند ردیف نمونه: <code>scatterplot</code> با نگاشت hue/style/size، <code>lineplot</code> با گروه‌بندی و aggregation و عدم‌قطعیت، <code>kdeplot</code> با «تخمین‌گر مستقیم ندارد» در Matplotlib، <code>swarmplot</code> و <code>boxenplot</code> و <code>clustermap</code> با «معادل مستقیم ندارد»، <code>relplot</code>/<code>displot</code>/<code>catplot</code> با «loop روی subplotها» و faceting، <code>heatmap</code> با annotation و masking و مدیریت center، و توابع تم با معادل <code>rcParams</code>.</p>
+<p>سلول ۱۱۵ جمع‌بندی نهایی است. چه زمانی Seaborn را ترجیح دهیم؟ وقتی به خلاصه‌های آماری نیاز داریم نه فقط اشکال خام هندسی؛ وقتی گروه‌بندی با hue/style یا size لازم است؛ وقتی تخمین توزیع یا چگالی می‌خواهیم؛ وقتی نمودارهای categorical آماده و راحت می‌خواهیم؛ وقتی faceting با کد کم اهمیت دارد؛ و وقتی یک ظاهر آماری منسجم می‌خواهیم. چه زمانی Matplotlib را ترجیح دهیم؟ وقتی کنترل دقیق روی تک‌تک artistها لازم است؛ وقتی نمودار بسیار سفارشی است؛ وقتی تمام statisticها را قبلاً خودمان محاسبه کرده‌ایم؛ وقتی layout یا annotation غیرمعمول می‌سازیم؛ و وقتی پایین‌ترین سطح primitiveهای رسم را می‌خواهیم. بهترین workflow عملی: در پروژه‌های واقعی معمولاً این دو کتابخانه را با هم استفاده می‌کنیم — سیمبورن نمودار آماری اصلی را ایجاد می‌کند و Matplotlib برای شخصی‌سازی axes، annotationها، layout، limits، tickها و export به‌کار می‌رود؛ این ترکیب معمولاً کاربردی‌تر از آن است که سیمبورن و Matplotlib را رقیب یکدیگر بدانیم.</p>
+<blockquote>
+<p>[!note] توضیح تکمیلی (خارج از فایل جلسه)
+<code>errorbar="sd"</code> یعنی نوار خطا بر پایهٔ انحراف معیار؛ با توجه به متن سلول‌های ۱۰، ۴۳ و ۴۵، در همین نوت‌بوک معادل دستی آن «میانگین ± انحراف معیار» با <code>fill_between</code> یا <code>yerr</code> رسم شده است.</p>
+</blockquote>
+<h2 id="_7">کدهای جلسه<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>نوت‌بوک ۵۱ سلول کد دارد (۱۱۵ سلول در مجموع)؛ بلوک‌های مهم عیناً با توضیح فارسی:</p>
+<p><strong>۱) سلول ۳ — تنظیمات اولیه:</strong></p>
+<pre><code class="language-python">import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+print(&quot;NumPy:&quot;, np.__version__)
+print(&quot;Seaborn:&quot;, sns.__version__)
+
+sns.set_theme(style=&quot;whitegrid&quot;)
+rng = np.random.default_rng(42)
+</code></pre>
+<p>توضیح: وارد کردن سه کتابخانهٔ مجاز، چاپ نسخه‌ها (خروجی: <code>NumPy: 2.2.1</code> و <code>Seaborn: 0.12.2</code>)، تنظیم تم سراسری <code>whitegrid</code> و ساخت مولد شبه‌تصادفی قابل بازتولید با seed=42 که در همهٔ سلول‌های بعدی با نام <code>rng</code> به‌کار می‌رود.</p>
+<p><strong>۲) سلول ۵ — ساخت همهٔ داده‌های جلسه با NumPy:</strong></p>
+<pre><code class="language-python"># متغیرهای پیوسته عمومی
+n = 320
+x = rng.normal(0, 1, n)
+y = 1.8 * x + rng.normal(0, 1.1, n)
+z = -0.7 * x + 0.5 * y + rng.normal(0, 0.8, n)
+
+group = np.where(x &gt;= 0, &quot;positive-x&quot;, &quot;negative-x&quot;)
+size_var = np.abs(z) + 0.2
+
+# داده با چولگی مثبت برای مثال‌های توزیع
+skewed = rng.gamma(shape=2.2, scale=1.1, size=n)
+
+# داده‌های دسته‌ای
+categories = np.array([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;])
+category = rng.choice(categories, size=n, p=[0.20, 0.30, 0.32, 0.18])
+
+offset = np.select(
+    [category == &quot;A&quot;, category == &quot;B&quot;, category == &quot;C&quot;, category == &quot;D&quot;],
+    [0.0, 1.0, -0.5, 1.8]
+)
+cat_value = rng.normal(offset, 0.8)
+
+# اندازه‌گیری‌های تکراری برای aggregation در lineplot
+time_points = np.arange(24)
+reps = 9
+
+time = np.tile(np.repeat(time_points, reps), 2)
+line_group = np.repeat(np.array([&quot;control&quot;, &quot;treatment&quot;]), len(time_points) * reps)
+
+base = np.sin(time / 3.0)
+treatment_effect = np.where(line_group == &quot;treatment&quot;, 0.8 + 0.03 * time, 0.0)
+line_value = base + treatment_effect + rng.normal(0, 0.35, len(time))
+
+# داده ماتریسی
+matrix = rng.normal(size=(8, 10))
+matrix += np.linspace(-1.5, 1.5, 10)
+
+# ماتریس correlation ساخته‌شده از آرایه‌های NumPy
+features = np.column_stack([
+    x,
+    y,
+    z,
+    0.5 * x - 0.2 * y + rng.normal(0, 0.5, n)
+])
+corr = np.corrcoef(features, rowvar=False)
+
+print(&quot;x shape:&quot;, x.shape)
+print(&quot;categorical values:&quot;, np.unique(category))
+print(&quot;matrix shape:&quot;, matrix.shape)
+</code></pre>
+<p>توضیح: هفت بستهٔ دادهٔ جلسه — سه متغیر پیوستهٔ همبسته (x، y، z)، گروه دویی بر پایهٔ علامت x، دادهٔ گامای چولگی‌دار برای بخش توزیع، دادهٔ دسته‌ای چهارکلاسه با آفست‌های متفاوت، دادهٔ اندازه‌گیری تکراری با اثر درمان، ماتریس ۸×۱۰ برای heatmap/clustermap و ماتریس همبستگی از چهار ستون. خروجی عیناً: <code>x shape: (320,)</code>، <code>categorical values: ['A' 'B' 'C' 'D']</code>، <code>matrix shape: (8, 10)</code>.</p>
+<p><strong>۳) سلول ۸ — scatterplot در برابر scatter با گروه‌بندی دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+# Seaborn: نگاشت معنایی به‌صورت داخلی پشتیبانی می‌شود
+sns.scatterplot(
+    x=x,
+    y=y,
+    hue=group,
+    style=group,
+    size=size_var,
+    sizes=(25, 180),
+    alpha=0.7,
+    ax=axes[0]
+)
+axes[0].set_title(&quot;Seaborn: scatterplot&quot;)
+
+# Matplotlib: گروه‌بندی به‌صورت دستی
+for label, marker in [(&quot;negative-x&quot;, &quot;o&quot;), (&quot;positive-x&quot;, &quot;s&quot;)]:
+    mask = group == label
+    axes[1].scatter(
+        x[mask],
+        y[mask],
+        s=25 + 70 * size_var[mask],
+        marker=marker,
+        alpha=0.7,
+        label=label
+    )
+
+axes[1].set_title(&quot;Matplotlib: scatter&quot;)
+axes[1].set_xlabel(&quot;x&quot;)
+axes[1].set_ylabel(&quot;y&quot;)
+axes[1].legend()
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: سمت سیمبورن سه نگاشت معنایی را یک‌جا تعریف می‌کند؛ سمت Matplotlib همان نتیجه را با ماسک دو گروه، markerهای <code>o</code> و <code>s</code> و اندازهٔ خطی <code>25 + 70 * size_var</code> بازتولید می‌کند. خروجی تصویری دونموداری است.</p>
+<p><strong>۴) سلول ۱۱ — lineplot با تجمیع و عدم‌قطعیت در برابر محاسبهٔ دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+sns.lineplot(
+    x=time,
+    y=line_value,
+    hue=line_group,
+    estimator=np.mean,
+    errorbar=&quot;sd&quot;,
+    ax=axes[0]
+)
+axes[0].set_title(&quot;Seaborn: lineplot with aggregation&quot;)
+
+for label in np.unique(line_group):
+    means = []
+    stds = []
+    for t in time_points:
+        mask = (line_group == label) &amp; (time == t)
+        means.append(np.mean(line_value[mask]))
+        stds.append(np.std(line_value[mask]))
+
+    means = np.array(means)
+    stds = np.array(stds)
+
+    axes[1].plot(time_points, means, label=label)
+    axes[1].fill_between(time_points, means - stds, means + stds, alpha=0.2)
+
+axes[1].set_title(&quot;Matplotlib: manual mean ± SD&quot;)
+axes[1].set_xlabel(&quot;time&quot;)
+axes[1].set_ylabel(&quot;value&quot;)
+axes[1].legend()
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: سیمبورن با <code>estimator=np.mean</code> و <code>errorbar="sd"</code> برای هر زمانِ تکرارشده میانگین و ±۱ انحراف معیار هر گروه را خودش حساب و رسم می‌کند؛ نسخهٔ Matplotlib همین دو آماره را با ماسک دوبعدی <code>(line_group == label) &amp; (time == t)</code> می‌سازد و باند را با <code>fill_between</code> می‌کشد. خروجی شامل چند هشدار FutureWarning و شکل دونموداری است.</p>
+<p><strong>۵) سلول ۱۵ — relplot با faceting ستونی:</strong></p>
+<pre><code class="language-python">g = sns.relplot(
+    x=time,
+    y=line_value,
+    col=line_group,
+    kind=&quot;line&quot;,
+    estimator=np.mean,
+    errorbar=&quot;sd&quot;,
+    height=4,
+    aspect=1.15
+)
+g.set_axis_labels(&quot;time&quot;, &quot;value&quot;)
+g.set_titles(&quot;{col_name}&quot;)
+plt.show()
+</code></pre>
+<p>توضیح: همان دادهٔ خط زمان، این‌بار در دو پنل جدا برای control و treatment با <code>col=line_group</code>؛ <code>kind="line"</code> تجمیع و نوار خطا را از lineplot به ارث می‌برد و عنوان پنل‌ها با الگوی <code>"{col_name}"</code> ست می‌شود. سلول ۱۶ همین شکل را با <code>plt.subplots</code> و حلقهٔ دستی بازتولید می‌کند.</p>
+<p><strong>۶) سلول ۱۷ — تنها دادهٔ واقعی جلسه (tips):</strong></p>
+<pre><code class="language-python">tips = sns.load_dataset(&quot;tips&quot;)
+# Create a scatter plot
+sns.scatterplot(data=tips, x=&quot;total_bill&quot;, y=&quot;tip&quot;)
+
+# Add a text annotation
+plt.text(x=20, y=5, s=&quot;Highest tip&quot;, fontsize=12, color='red')
+
+# Show the plot
+plt.show()
+</code></pre>
+<p>توضیح: بارگذاری دیتاست نمونهٔ tips و رسم پراکنش total_bill در برابر tip با رابط <code>data=...</code> مبتنی بر نام ستون؛ <code>plt.text</code> برچسب متنی قرمز «Highest tip» را در مختصات (20, 5) می‌گذارد.</p>
+<p><strong>۷) سلول ۲۰ — histplot در برابر hist نرمال‌شده:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.histplot(x=skewed, bins=25, stat=&quot;density&quot;, color=sns.color_palette()[0], ax=axes[0])
+axes[0].set_title(&quot;Seaborn: histplot&quot;)
+
+axes[1].hist(skewed, bins=25, density=True)
+axes[1].set_title(&quot;Matplotlib: hist&quot;)
+axes[1].set_xlabel(&quot;value&quot;)
+axes[1].set_ylabel(&quot;density&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: هر دو هیستوگرامِ نرمال‌شده بر حسب چگالی روی دادهٔ گاما هستند؛ تفاوت در پارامتر نرمال‌سازی (<code>stat="density"</code> در برابر <code>density=True</code>) و رنگ پیش‌فرض پالت سیمبورن است.</p>
+<p><strong>۸) سلول ۲۲ — kdeplot در برابر KDE گاوسی دستی با NumPy:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.kdeplot(x=skewed, fill=True, bw_adjust=0.8, color=sns.color_palette()[0], ax=axes[0])
+axes[0].set_title(&quot;Seaborn: kdeplot&quot;)
+
+grid = np.linspace(skewed.min() - 1, skewed.max() + 1, 400)
+
+# bandwidth مشابه قاعده Silverman
+bandwidth = 1.06 * np.std(skewed) * len(skewed) ** (-1/5)
+
+u = (grid[:, None] - skewed[None, :]) / bandwidth
+kernel_values = np.exp(-0.5 * u**2) / np.sqrt(2 * np.pi)
+density = kernel_values.mean(axis=1) / bandwidth
+
+axes[1].plot(grid, density)
+axes[1].fill_between(grid, 0, density, alpha=0.25)
+axes[1].set_title(&quot;Matplotlib + NumPy: manual Gaussian KDE&quot;)
+axes[1].set_xlabel(&quot;value&quot;)
+axes[1].set_ylabel(&quot;density&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: هستهٔ آموزشی این بخش است: پهنای باند با فرمول مشابه قاعدهٔ Silverman (<code>1.06 * std * n^(-1/5)</code>)، اختلاف هر نقطهٔ شبکه از هر مشاهده در ماتریس <code>u</code>، اعمال هستهٔ گاوسی و میان‌گیری روی مشاهدات، و تقسیم بر bandwidth. سمت سیمبورن همان کار را با یک فراخوانی و <code>fill=True, bw_adjust=0.8</code> انجام می‌دهد.</p>
+<p><strong>۹) سلول ۲۴ — KDE دوبعدی در برابر هیستوگرام دوبعدی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.kdeplot(x=x, y=y, fill=True, levels=8, thresh=0.05, ax=axes[0])
+axes[0].set_title(&quot;Seaborn: 2D kdeplot&quot;)
+
+# نزدیک‌ترین نمایش ساده Matplotlib بدون density estimator خارجی:
+h, xedges, yedges = np.histogram2d(x, y, bins=35, density=True)
+extent = [xedges[0], xedges[-1], yedges[0], yedges[-1]]
+
+axes[1].imshow(
+    h.T,
+    origin=&quot;lower&quot;,
+    aspect=&quot;auto&quot;,
+    extent=extent
+)
+axes[1].set_title(&quot;Matplotlib + NumPy: 2D histogram density&quot;)
+axes[1].set_xlabel(&quot;x&quot;)
+axes[1].set_ylabel(&quot;y&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: سمت سیمبورن سطح چگالی دوبعدی با ۸ سطح تراز می‌کشد؛ سمت دستی چگالی را با <code>np.histogram2d(density=True)</code> تقریب می‌زند و با <code>imshow</code> (ترانهادهٔ <code>h.T</code> و <code>origin="lower"</code>) نمایش می‌دهد. خروجی ثبت‌شده علاوه بر هشدارها <code>[خطا: AttributeError]</code> و شکل دونموداری است و سلول ۲۵ تصریح می‌کند که این نمایش معادل ریاضی KDE نیست.</p>
+<p><strong>۱۰) سلول ۲۷ — ecdfplot در برابر ECDF دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.ecdfplot(x=skewed, color=sns.color_palette()[0], ax=axes[0])
+axes[0].set_title(&quot;Seaborn: ecdfplot&quot;)
+
+sorted_values = np.sort(skewed)
+ecdf = np.arange(1, len(sorted_values) + 1) / len(sorted_values)
+
+axes[1].step(sorted_values, ecdf, where=&quot;post&quot;)
+axes[1].set_title(&quot;Matplotlib + NumPy: manual ECDF&quot;)
+axes[1].set_xlabel(&quot;value&quot;)
+axes[1].set_ylabel(&quot;proportion&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: ECDF دستی از مرتب‌سازی داده و نسبت تجمعی <code>1/n تا n/n</code> ساخته و با گام <code>where="post"</code> رسم می‌شود؛ سیمبورن همین را در <code>ecdfplot</code> خودکار انجام می‌دهد.</p>
+<p><strong>۱۱) سلول ۳۱ — displot با faceting:</strong></p>
+<pre><code class="language-python">g = sns.displot(
+    x=y,
+    col=group,
+    kind=&quot;hist&quot;,
+    bins=18,
+    stat=&quot;density&quot;,
+    height=4,
+    aspect=1.0
+)
+g.set_axis_labels(&quot;y&quot;, &quot;density&quot;)
+g.set_titles(&quot;{col_name}&quot;)
+plt.show()
+</code></pre>
+<p>توضیح: wrapper figure-level توزیع‌ها؛ هیستوگرام چگالی y در دو پنل بر اساس گروه، با همان الگوی <code>set_axis_labels</code> و <code>set_titles</code> که در relplot و catplot هم دیده شد.</p>
+<p><strong>۱۲) سلول ۳۴ — stripplot در برابر scatter دارای jitter دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.stripplot(x=category, y=cat_value, jitter=0.25, alpha=0.6, ax=axes[0])
+axes[0].set_title(&quot;Seaborn: stripplot&quot;)
+
+for i, cat in enumerate(categories):
+    vals = cat_value[category == cat]
+    jitter = rng.uniform(-0.18, 0.18, size=len(vals))
+    axes[1].scatter(np.full(len(vals), i) + jitter, vals, alpha=0.6)
+
+axes[1].set_xticks(np.arange(len(categories)), categories)
+axes[1].set_title(&quot;Matplotlib: manually jittered scatter&quot;)
+axes[1].set_xlabel(&quot;category&quot;)
+axes[1].set_ylabel(&quot;value&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: در Matplotlib هر دسته باید به یک مختصهٔ عددی (<code>np.full(..., i)</code>) نگاشت و نویز افقی ±0.18 دستی اضافه شود؛ سیمبورن با <code>jitter=0.25</code> همان را خودکار می‌کند. سلول ۳۶ همین الگو را برای swarmplot روی ۱۸۰ مشاهدهٔ اول با <code>size=4</code> و jitter دستی ±0.20 تکرار می‌کند.</p>
+<p><strong>۱۳) سلول ۳۸ — boxplot در برابر boxplot دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.boxplot(x=category, y=cat_value, order=categories, ax=axes[0])
+axes[0].set_title(&quot;Seaborn: boxplot&quot;)
+
+arrays_by_cat = [cat_value[category == cat] for cat in categories]
+axes[1].boxplot(arrays_by_cat, tick_labels=categories)
+axes[1].set_title(&quot;Matplotlib: boxplot&quot;)
+axes[1].set_xlabel(&quot;category&quot;)
+axes[1].set_ylabel(&quot;value&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: آرایهٔ <code>arrays_by_cat</code> (فهرست مقادیر هر دسته) ورودی لازم Matplotlib است؛ <code>order=categories</code> در سیمبورن ترتیب دسته‌ها را تثبیت می‌کند. <code>arrays_by_cat</code> در سلول ۴۰ (violinplot) هم دوباره استفاده می‌شود.</p>
+<p><strong>۱۴) سلول ۴۲ — boxenplot در برابر تقریب quantile-band:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.boxenplot(x=category, y=cat_value, order=categories, ax=axes[0])
+axes[0].set_title(&quot;Seaborn: boxenplot&quot;)
+
+quantile_pairs = [(0.25, 0.75), (0.125, 0.875), (0.0625, 0.9375)]
+
+for i, cat in enumerate(categories):
+    vals = cat_value[category == cat]
+    for width, (qlo, qhi) in zip([0.55, 0.38, 0.22], quantile_pairs):
+        lo, hi = np.quantile(vals, [qlo, qhi])
+        axes[1].fill_between(
+            [i - width/2, i + width/2],
+            [lo, lo],
+            [hi, hi],
+            alpha=0.25
+        )
+    med = np.median(vals)
+    axes[1].plot([i - 0.28, i + 0.28], [med, med])
+
+axes[1].set_xticks(np.arange(len(categories)), categories)
+axes[1].set_title(&quot;Matplotlib: quantile-band approximation&quot;)
+axes[1].set_xlabel(&quot;category&quot;)
+axes[1].set_ylabel(&quot;value&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: ایدهٔ boxen (نمایش چارک‌های عمیق‌تر) با سه نوار تو‌در‌تو از <code>np.quantile</code> و عرض‌های کاهشی و خط میانه تقریب زده شده است؛ Matplotlib تابع داخلی برای این نمودار ندارد.</p>
+<p><strong>۱۵) سلول ۴۴ — pointplot در برابر errorbar:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.pointplot(
+    x=category,
+    y=cat_value,
+    order=categories,
+    estimator=np.mean,
+    errorbar=&quot;sd&quot;,
+    ax=axes[0]
+)
+axes[0].set_title(&quot;Seaborn: pointplot&quot;)
+
+means = np.array([np.mean(cat_value[category == cat]) for cat in categories])
+stds = np.array([np.std(cat_value[category == cat]) for cat in categories])
+
+axes[1].errorbar(
+    np.arange(len(categories)),
+    means,
+    yerr=stds,
+    marker=&quot;o&quot;,
+    capsize=4
+)
+axes[1].set_xticks(np.arange(len(categories)), categories)
+axes[1].set_title(&quot;Matplotlib + NumPy: errorbar&quot;)
+axes[1].set_xlabel(&quot;category&quot;)
+axes[1].set_ylabel(&quot;mean ± SD&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: <code>means</code> و <code>stds</code> این سلول در سلول ۴۶ (barplot) هم دوباره استفاده می‌شوند؛ سیمبورن گروه‌بندی و تجمیع را درون تابع انجام می‌دهد و Matplotlib با <code>yerr=stds</code> و <code>capsize=4</code> همان نوار خطا را می‌کشد.</p>
+<p><strong>۱۶) سلول ۴۸ — countplot در برابر شمارش دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.countplot(x=category, order=categories, color=sns.color_palette()[0], ax=axes[0])
+axes[0].set_title(&quot;Seaborn: countplot&quot;)
+
+unique, counts = np.unique(category, return_counts=True)
+count_map = {name: count for name, count in zip(unique, counts)}
+ordered_counts = np.array([count_map.get(cat, 0) for cat in categories])
+
+axes[1].bar(categories, ordered_counts)
+axes[1].set_title(&quot;Matplotlib + NumPy: bar of counts&quot;)
+axes[1].set_xlabel(&quot;category&quot;)
+axes[1].set_ylabel(&quot;count&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: سیمبورن شمارش دسته‌ها را درون تابع انجام می‌دهد؛ سمت Matplotlib با <code>np.unique(..., return_counts=True)</code>، دیکشنری <code>count_map</code> و بازترتیب <code>ordered_counts</code> طبق <code>order=categories</code> عمل می‌کند.</p>
+<p><strong>۱۷) سلول ۵۰ — catplot با faceting شرطی:</strong></p>
+<pre><code class="language-python">facet_group = np.where(y &gt;= np.median(y), &quot;high-y&quot;, &quot;low-y&quot;)
+
+g = sns.catplot(
+    x=category,
+    y=cat_value,
+    col=facet_group,
+    kind=&quot;box&quot;,
+    order=categories,
+    height=4,
+    aspect=1.0
+)
+g.set_axis_labels(&quot;category&quot;, &quot;value&quot;)
+g.set_titles(&quot;{col_name}&quot;)
+plt.show()
+</code></pre>
+<p>توضیح: ابتدا با <code>np.where</code> روی میانهٔ y یک گروه‌بندی دوتایی ساخته و سپس boxplot دسته‌ای در دو پنل high-y/low-y با <code>kind="box"</code> رسم می‌شود؛ سلول ۵۱ همین را با boxplot دستی و <code>fig.suptitle</code> بازتولید می‌کند.</p>
+<p><strong>۱۸) سلول ۵۴ — regplot در برابر برازش polyfit:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.regplot(x=x, y=y, scatter_kws={&quot;alpha&quot;: 0.5}, ax=axes[0])
+axes[0].set_title(&quot;Seaborn: regplot&quot;)
+
+coef = np.polyfit(x, y, deg=1)
+grid = np.linspace(x.min(), x.max(), 200)
+prediction = np.polyval(coef, grid)
+
+axes[1].scatter(x, y, alpha=0.5)
+axes[1].plot(grid, prediction)
+axes[1].set_title(&quot;Matplotlib + NumPy: polyfit line&quot;)
+axes[1].set_xlabel(&quot;x&quot;)
+axes[1].set_ylabel(&quot;y&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: ضریب‌های خط درجهٔ ۱ با <code>np.polyfit</code> محاسبه و روی شبکهٔ ۲۰۰ نقطه‌ای ارزیابی می‌شوند؛ مطابق متن سلول ۵۳ فاصلهٔ اطمینان بوت‌استرپ سیمبورن بازتولید نمی‌شود. <code>coef</code> در سلول ۵۷ (residual دستی) دوباره به‌کار می‌رود.</p>
+<p><strong>۱۹) سلول ۵۷ — residplot در برابر residual دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+sns.residplot(x=x, y=y, lowess=False, ax=axes[0])
+axes[0].set_title(&quot;Seaborn: residplot&quot;)
+
+fitted = np.polyval(coef, x)
+residuals = y - fitted
+
+axes[1].scatter(x, residuals, alpha=0.6)
+axes[1].axhline(0)
+axes[1].set_title(&quot;Matplotlib + NumPy: residuals&quot;)
+axes[1].set_xlabel(&quot;x&quot;)
+axes[1].set_ylabel(&quot;residual&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: residual مطابق تعریف سلول ۵۶ برابر <code>e_i = y_i - ŷ_i</code> است؛ <code>axhline(0)</code> مرجع صفر را برای قضاوت دربارهٔ ساختار باقی‌مانده می‌گذارد.</p>
+<p><strong>۲۰) سلول ۶۰ — heatmap در برابر imshow با برچسب دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+sns.heatmap(
+    corr,
+    annot=True,
+    fmt=&quot;.2f&quot;,
+    vmin=-1,
+    vmax=1,
+    center=0,
+    square=True,
+    ax=axes[0]
+)
+axes[0].set_title(&quot;Seaborn: heatmap&quot;)
+
+img = axes[1].imshow(corr, vmin=-1, vmax=1, aspect=&quot;equal&quot;)
+for i in range(corr.shape[0]):
+    for j in range(corr.shape[1]):
+        axes[1].text(j, i, f&quot;{corr[i, j]:.2f}&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)
+
+axes[1].set_title(&quot;Matplotlib: imshow + manual labels&quot;)
+fig.colorbar(img, ax=axes[1])
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: ماتریس همبستگی چهارویژگی با دورنگرِ دوطرفه حول <code>center=0</code> و مقادیر عددی دورقمی روی سلول‌ها؛ سمت Matplotlib همان اعداد با حلقهٔ دوتایی و <code>axes[1].text</code> درج و colorbar دستی اضافه می‌شود.</p>
+<p><strong>۲۱) سلول ۶۲ — clustermap:</strong></p>
+<pre><code class="language-python">g = sns.clustermap(
+    matrix,
+    z_score=0,
+    figsize=(8, 7),
+    cmap=&quot;vlag&quot;
+)
+g.fig.suptitle(&quot;Seaborn: clustermap&quot;, y=1.02)
+plt.show()
+</code></pre>
+<p>توضیح: heatmap خوشه‌بندی‌شدهٔ ماتریس ۸×۱۰ با استانداردسازی روی سطرها (<code>z_score=0</code>) و پالت <code>vlag</code>؛ dendrogram سطر و ستون خودکار اضافه می‌شود. طبق نکتهٔ سلول ۶۱ اجرای این تابع نیاز به نصب SciPy در محیط دارد، هرچند در نوت‌بوک import نشده است.</p>
+<p><strong>۲۲) سلول ۶۵ و ۶۶ — jointplot در برابر GridSpec دستی:</strong></p>
+<pre><code class="language-python">g = sns.jointplot(x=x, y=y, kind=&quot;scatter&quot;, height=6)
+g.fig.suptitle(&quot;Seaborn: jointplot&quot;, y=1.02)
+plt.show()
+</code></pre>
+<pre><code class="language-python">fig = plt.figure(figsize=(7, 7))
+gs = fig.add_gridspec(
+    2, 2,
+    width_ratios=(4, 1),
+    height_ratios=(1, 4),
+    hspace=0.05,
+    wspace=0.05
+)
+
+ax_histx = fig.add_subplot(gs[0, 0])
+ax_scatter = fig.add_subplot(gs[1, 0])
+ax_histy = fig.add_subplot(gs[1, 1])
+
+ax_scatter.scatter(x, y, alpha=0.6)
+ax_histx.hist(x, bins=20)
+ax_histy.hist(y, bins=20, orientation=&quot;horizontal&quot;)
+
+ax_histx.tick_params(labelbottom=False)
+ax_histy.tick_params(labelleft=False)
+
+fig.suptitle(&quot;Matplotlib: manually assembled joint layout&quot;)
+plt.show()
+</code></pre>
+<p>توضیح: سیمبورن سه پنل joint+marginal را در یک فراخوانی می‌سازد؛ نسخهٔ دستی شبکهٔ ۲×۲ با نسبت‌های عرض/ارتفاع نامتقارن و دو هیستوگرام حاشیه‌ای (یکی افقی، یکی عمودی) و پنهان‌کردن برچسب‌های اضافی می‌سازد. سلول ۶۸ همین layout را با <code>sns.JointGrid</code> و <code>plot_joint</code>/<code>plot_marginals</code> انعطاف‌پذیرتر می‌کند.</p>
+<p><strong>۲۳) سلول ۷۲ و ۷۴ — set_theme و axes_style:</strong></p>
+<pre><code class="language-python">sns.set_theme(style=&quot;darkgrid&quot;, context=&quot;notebook&quot;)
+
+plt.figure(figsize=(7, 3))
+plt.plot(np.arange(20), np.sin(np.arange(20) / 3))
+plt.title(&quot;After sns.set_theme(style='darkgrid')&quot;)
+plt.show()
+
+# بازگرداندن تنظیمات پایه notebook
+sns.set_theme(style=&quot;whitegrid&quot;)
+</code></pre>
+<pre><code class="language-python">print(&quot;Some whitegrid style keys:&quot;)
+style_dict = sns.axes_style(&quot;whitegrid&quot;)
+for key in list(style_dict)[:8]:
+    print(f&quot;{key}: {style_dict[key]}&quot;)
+
+with sns.axes_style(&quot;ticks&quot;):
+    plt.figure(figsize=(7, 3))
+    plt.plot(np.arange(15), np.cos(np.arange(15) / 2))
+    plt.title(&quot;Temporary sns.axes_style('ticks')&quot;)
+    plt.show()
+</code></pre>
+<p>توضیح: <code>set_theme</code> استایل سراسری را عوض می‌کند و در پایان هر مثال به <code>whitegrid</code> بازگردانده می‌شود؛ <code>axes_style</code> هم به‌عنوان تابعِ برگردانندهٔ پارامترها استفاده شده (خروجی متنی هشت کلید عیناً در بخش درسنامه آمده) و هم به‌عنوان context manager موقت با <code>with</code>.</p>
+<p><strong>۲۴) سلول ۸۰ — despine در برابر spines دستی:</strong></p>
+<pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].scatter(x[:80], y[:80])
+sns.despine(ax=axes[0], top=True, right=True)
+axes[0].set_title(&quot;Seaborn: despine&quot;)
+
+axes[1].scatter(x[:80], y[:80])
+axes[1].spines[&quot;top&quot;].set_visible(False)
+axes[1].spines[&quot;right&quot;].set_visible(False)
+axes[1].set_title(&quot;Matplotlib: manual spine visibility&quot;)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: حذف حاشیهٔ بالا و راست محور در سیمبورن یک فراخوانی است و در Matplotlib با تنظیم visibility دو spine انجام می‌شود.</p>
+<p><strong>۲۵) سلول ۸۵ — color_palette و palplot:</strong></p>
+<pre><code class="language-python">palette = sns.color_palette(&quot;deep&quot;, 8)
+print(&quot;First color:&quot;, palette[0])
+
+sns.palplot(palette)
+plt.title(&quot;sns.color_palette('deep', 8) shown with sns.palplot&quot;)
+plt.show()
+</code></pre>
+<p>توضیح: ساخت palette هشت‌رنگی <code>"deep"</code>، چاپ رنگ نخست (خروجی عیناً: <code>First color: (0.2980392156862745, 0.4470588235294118, 0.6901960784313725)</code>) و نمایش palette به‌شکل بلوک‌های رنگی با <code>palplot</code>. سایر توابع پالت (سلول‌های ۸۷ تا ۱۰۵) به همین الگو اجرا شده‌اند و جزئیاتشان در بخش درسنامه آمده است.</p>
+<p><strong>۲۶) سلول ۱۱۲ — scatter-matrix دستی (جایگزین NumPy-only برای pairplot):</strong></p>
+<pre><code class="language-python">pair_data = features
+names = np.array([&quot;x&quot;, &quot;y&quot;, &quot;z&quot;, &quot;derived&quot;])
+p = pair_data.shape[1]
+
+fig, axes = plt.subplots(p, p, figsize=(10, 10))
+
+for i in range(p):
+    for j in range(p):
+        ax = axes[i, j]
+
+        if i == j:
+            ax.hist(pair_data[:, j], bins=18)
+        else:
+            ax.scatter(pair_data[:, j], pair_data[:, i], s=8, alpha=0.45)
+
+        if i == p - 1:
+            ax.set_xlabel(names[j])
+        else:
+            ax.set_xticklabels([])
+
+        if j == 0:
+            ax.set_ylabel(names[i])
+        else:
+            ax.set_yticklabels([])
+
+fig.suptitle(&quot;Matplotlib + NumPy: manual scatter-matrix&quot;, y=0.92)
+plt.tight_layout()
+plt.show()
+</code></pre>
+<p>توضیح: شبکهٔ ۴×۴ روی ماتریس <code>features</code>؛ قطر هیستوگرام تک‌متغیره و خانه‌های دیگر scatter دوطرفه؛ برچسب‌ها فقط در لبه‌های شبکه و بقیه خالی می‌شوند. این معادل دستی، جای خالی <code>sns.pairplot</code> را پر می‌کند که ndarray را مستقیم نمی‌پذیرد (سلول ۱۱۱).</p>
+<h2 id="_8">ریز مطالب تدریس‌شده<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>بازهٔ سلول</th>
+<th>موضوع</th>
+<th>نکتهٔ کلیدی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱–۲</td>
+<td>معرفی و فهرست مطالب</td>
+<td>NumPy-only؛ Matplotlib سطح پایین در برابر لایهٔ آماری Seaborn؛ ۱۲ بخش</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>تنظیمات اولیه</td>
+<td><code>set_theme(whitegrid)</code>؛ <code>default_rng(42)</code>؛ خروجی NumPy 2.2.1 و Seaborn 0.12.2</td>
+</tr>
+<tr>
+<td>۴–۵</td>
+<td>دادهٔ مصنوعی</td>
+<td>n=320؛ گاما(2.2, 1.1)؛ دسته‌های A–D با p=[0.20, 0.30, 0.32, 0.18]؛ ۲۴×۹×۲ برای خط زمان؛ ماتریس ۸×۱۰</td>
+</tr>
+<tr>
+<td>۶–۹</td>
+<td>scatterplot در برابر plt.scatter</td>
+<td>نگاشت معنایی hue/style/size در برابر mask دستی؛ تعریف declarative</td>
+</tr>
+<tr>
+<td>۱۰–۱۳</td>
+<td>lineplot در برابر plt.plot</td>
+<td><code>estimator=np.mean</code> و <code>errorbar="sd"</code>؛ تجمیع دستی؛ مثال <code>plt.annotate</code></td>
+</tr>
+<tr>
+<td>۱۴–۱۷</td>
+<td>relplot و faceting</td>
+<td><code>col=line_group</code>؛ معادل دستی subplot؛ tips و <code>plt.text</code></td>
+</tr>
+<tr>
+<td>۱۸–۲۰</td>
+<td>histplot در برابر plt.hist</td>
+<td><code>stat="density"</code> در برابر <code>density=True</code></td>
+</tr>
+<tr>
+<td>۲۱–۲۵</td>
+<td>kdeplot</td>
+<td><code>bw_adjust=0.8</code>؛ KDE گاوسی دستی با قاعدهٔ Silverman؛ ۲بعدی با <code>histogram2d</code> و <code>imshow</code></td>
+</tr>
+<tr>
+<td>۲۶–۲۹</td>
+<td>ecdfplot و rugplot</td>
+<td>ECDF دستی با sort و <code>step</code>؛ <code>vlines</code></td>
+</tr>
+<tr>
+<td>۳۰–۳۱</td>
+<td>displot</td>
+<td><code>kind="hist"</code> و faceting ستونی</td>
+</tr>
+<tr>
+<td>۳۲–۳۶</td>
+<td>strip و swarm</td>
+<td>jitter دستی ±0.18 و ±0.20؛ beeswarm بدون معادل در Matplotlib</td>
+</tr>
+<tr>
+<td>۳۷–۴۰</td>
+<td>box و violin</td>
+<td><code>arrays_by_cat</code>؛ <code>inner="quart"</code>؛ <code>showmedians=True</code></td>
+</tr>
+<tr>
+<td>۴۱–۴۲</td>
+<td>boxen</td>
+<td>تقریب quantile-band با ۳ جفت‌چارک و عرض‌های [0.55, 0.38, 0.22]</td>
+</tr>
+<tr>
+<td>۴۳–۴۸</td>
+<td>point، bar، count</td>
+<td>میانگین و انحراف معیار مشترک؛ <code>np.unique(return_counts=True)</code></td>
+</tr>
+<tr>
+<td>۴۹–۵۱</td>
+<td>catplot</td>
+<td><code>col=facet_group</code> (high-y/low-y) و faceting دستی</td>
+</tr>
+<tr>
+<td>۵۲–۵۷</td>
+<td>رگرسیون</td>
+<td><code>regplot</code>؛ <code>polyfit(deg=1)</code>؛ <code>residplot</code> و residual دستی با <code>axhline(0)</code></td>
+</tr>
+<tr>
+<td>۵۸–۶۲</td>
+<td>ماتریسی</td>
+<td><code>heatmap(annot=True, center=0)</code>؛ <code>clustermap(z_score=0)</code> با نیاز به نصب scipy</td>
+</tr>
+<tr>
+<td>۶۳–۶۹</td>
+<td>figure-level</td>
+<td><code>jointplot</code> در برابر GridSpec؛ <code>JointGrid</code>؛ سه wrapper و پنج مرحلهٔ معادل Matplotlib</td>
+</tr>
+<tr>
+<td>۷۰–۸۲</td>
+<td>تم، context و style</td>
+<td><code>set_theme</code>؛ <code>axes_style</code> (context manager)؛ <code>set_style</code>؛ <code>plotting_context</code>؛ <code>despine</code>؛ <code>reset_defaults</code></td>
+</tr>
+<tr>
+<td>۸۳–۱۰۵</td>
+<td>پالت‌های رنگی</td>
+<td>۱۶ تابع: color/set/palplot، hls/husl، light/dark، blend، cubehelix، diverging، mpl، xkcd/crayon، saturate/desaturate، set_color_codes</td>
+</tr>
+<tr>
+<td>۱۰۶–۱۱۰</td>
+<td>توابع کمکی</td>
+<td><code>move_legend</code>؛ <code>color_palette</code> به‌عنوان context manager</td>
+</tr>
+<tr>
+<td>۱۱۱–۱۱۳</td>
+<td>APIهای اجرا نشده</td>
+<td>pairplot، PairGrid، FacetGrid، lmplot، load_dataset/get_dataset_names، seaborn.objects؛ scatter-matrix دستی</td>
+</tr>
+<tr>
+<td>۱۱۴</td>
+<td>جدول مرجع سریع</td>
+<td>بیش از ۳۰ تابع در چهار ستون</td>
+</tr>
+<tr>
+<td>۱۱۵</td>
+<td>جمع‌بندی نهایی</td>
+<td>چه زمانی Seaborn/Matplotlib؛ workflow ترکیبی دو کتابخانه</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">در این جلسه نیامده<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>sns.pairplot</code>، <code>sns.PairGrid</code>، <code>sns.FacetGrid</code> و <code>sns.lmplot</code> اجرا نشده‌اند؛ فقط توضیح داده و معادل دستی/جایگزین معرفی شده‌اند (سلول‌های ۱۱۱ تا ۱۱۳).</li>
+<li><code>seaborn.objects</code> (API شیءگرا) پوشش داده نشده است (سلول ۱۱۳).</li>
+<li>pandas، scipy، statsmodels و sklearn استفاده نشده‌اند؛ تنها دادهٔ واقعی استفاده‌شده tips است (سلول ۱۷) و <code>get_dataset_names</code> و datasetهای دیگر بارگذاری نشده‌اند.</li>
+<li>رگرسیون به خطی ساده محدود مانده است؛ گزینه‌های <code>order</code>، <code>robust</code>، <code>logistic</code>، <code>lowess</code> و غیره فقط نام برده شده و اجرا نشده‌اند (سلول ۵۵).</li>
+<li>ذخیرهٔ شکل‌ها (savefig/export) و کار با دادهٔ واقعی چندمتغیره جز tips تدریس نشده است؛ همهٔ مثال‌ها روی دادهٔ مصنوعی NumPy‌اند.</li>
+<li>تمرین مستقلی در نوت‌بوک پیوست نشده است.</li>
+</ul>
+<h2 id="_10">تمرین‌های جلسه<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>تمرینی در فایل‌های این جلسه نیست.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../05/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۵ — مصورسازی داده با کتابخانه seaborn (بخش اول)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../07/" class="md-footer__link md-footer__link--next" aria-label="بعدی: جلسهٔ ۷ — شبیه سازی مونت کارلو">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                جلسهٔ ۷ — شبیه سازی مونت کارلو
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
